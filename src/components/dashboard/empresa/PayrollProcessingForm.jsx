@@ -14,33 +14,35 @@ const PayrollProcessingForm = () => {
   };
 
   return (
-    <div className="p-8 h-full bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div className="p-8 h-full bg-[#F5F9F6]">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
-            <span className="text-white text-2xl">💰</span>
+          <div className="w-16 h-16 bg-green-700 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-green-500/20">
+            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5h.01"></path>
+            </svg>
           </div>
-          <h2 className="text-3xl font-bold text-gray-800 mb-2">Procesamiento de Nómina</h2>
+          <h2 className="text-3xl font-bold text-green-900 mb-2">Procesamiento de Nómina</h2>
           <p className="text-gray-600">Procesa el pago de nómina para todos los empleados</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Panel de Control */}
-          <div className="lg:col-span-2 bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
-            <h3 className="text-xl font-semibold text-gray-800 mb-4">Panel de Control</h3>
+          <div className="lg:col-span-2 bg-white rounded-2xl shadow-lg p-6 border border-gray-200/60">
+            <h3 className="text-xl font-semibold text-green-900 mb-4">Panel de Control</h3>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <div className="bg-green-50 p-4 rounded-lg">
-                <div className="text-2xl font-bold text-green-600">156</div>
+              <div className="bg-green-50 p-4 rounded-lg border border-green-200/60">
+                <div className="text-2xl font-bold text-green-800">156</div>
                 <div className="text-sm text-green-700">Empleados Activos</div>
               </div>
-              <div className="bg-blue-50 p-4 rounded-lg">
-                <div className="text-2xl font-bold text-blue-600">$45,780.50</div>
-                <div className="text-sm text-blue-700">Total Nómina</div>
+              <div className="bg-green-50 p-4 rounded-lg border border-green-200/60">
+                <div className="text-2xl font-bold text-green-800">$45,780.50</div>
+                <div className="text-sm text-green-700">Total Nómina</div>
               </div>
-              <div className="bg-orange-50 p-4 rounded-lg">
-                <div className="text-2xl font-bold text-orange-600">15</div>
-                <div className="text-sm text-orange-700">Días Trabajados</div>
+              <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200/60">
+                <div className="text-2xl font-bold text-yellow-800">15</div>
+                <div className="text-sm text-yellow-700">Días Trabajados</div>
               </div>
             </div>
 
@@ -52,12 +54,12 @@ const PayrollProcessingForm = () => {
                 <div className="grid grid-cols-2 gap-4">
                   <input
                     type="date"
-                    className="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                     defaultValue="2024-11-01"
                   />
                   <input
                     type="date"
-                    className="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                     defaultValue="2024-11-30"
                   />
                 </div>
@@ -69,7 +71,7 @@ const PayrollProcessingForm = () => {
                 </label>
                 <input
                   type="text"
-                  className="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                   placeholder="Nómina Noviembre 2024"
                 />
               </div>
@@ -80,7 +82,7 @@ const PayrollProcessingForm = () => {
                 className={`w-full py-3 px-4 rounded-lg font-medium transition-all ${
                   isProcessing
                     ? 'bg-gray-400 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white'
+                    : 'bg-green-600 hover:bg-green-700 text-white'
                 }`}
               >
                 {isProcessing ? (
@@ -100,33 +102,33 @@ const PayrollProcessingForm = () => {
 
           {/* Información */}
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">Estado del Sistema</h3>
+            <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-200/60">
+              <h3 className="text-lg font-semibold text-green-900 mb-4">Estado del Sistema</h3>
               <div className="space-y-3">
                 <div className="flex items-center">
                   <div className="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
-                  <span className="text-sm">Conexión a Banco</span>
+                  <span className="text-sm text-gray-700">Conexión a Banco</span>
                 </div>
                 <div className="flex items-center">
                   <div className="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
-                  <span className="text-sm">Base de Datos</span>
+                  <span className="text-sm text-gray-700">Base de Datos</span>
                 </div>
                 <div className="flex items-center">
                   <div className="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
-                  <span className="text-sm">Servicios Activos</span>
+                  <span className="text-sm text-gray-700">Servicios Activos</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">Próximos Eventos</h3>
+            <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-200/60">
+              <h3 className="text-lg font-semibold text-green-900 mb-4">Próximos Eventos</h3>
               <div className="space-y-3">
                 <div className="text-sm">
-                  <div className="font-medium">Fin de Mes</div>
+                  <div className="font-medium text-gray-800">Fin de Mes</div>
                   <div className="text-gray-500">30 Nov 2024</div>
                 </div>
                 <div className="text-sm">
-                  <div className="font-medium">Pago Quincena</div>
+                  <div className="font-medium text-gray-800">Pago Quincena</div>
                   <div className="text-gray-500">15 Dic 2024</div>
                 </div>
               </div>

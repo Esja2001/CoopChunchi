@@ -48,7 +48,7 @@ const MultipleBeneficiaryAccounts = ({
   return (
     <div className="space-y-2">
       {showLabel && (
-        <label className="block text-sm font-medium text-slate-700">
+        <label className="block text-sm font-medium text-gray-700">
           Seleccionar Cuenta
         </label>
       )}
@@ -58,7 +58,7 @@ const MultipleBeneficiaryAccounts = ({
           value={selectedAccount}
           onChange={handleAccountChange}
           disabled={disabled}
-          className="w-full px-4 py-2 bg-white border border-slate-300 rounded-md text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full px-4 py-2 bg-white border border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <option value="">Selecciona una cuenta</option>
           {accounts.map((account) => (
@@ -70,7 +70,7 @@ const MultipleBeneficiaryAccounts = ({
 
         {/* Icono de múltiples cuentas */}
         <div className="absolute right-10 top-1/2 transform -translate-y-1/2 pointer-events-none">
-          <svg className="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="currentColor">
+          <svg className="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="currentColor">
             <path d="M19,5V7H15V5H19M9,5V11H5V5H9M19,13V19H15V13H19M9,17V19H5V17H9M21,3H13V9H21V3M11,3H3V13H11V3M21,11H13V21H21V11M11,15H3V21H11V15Z" />
           </svg>
         </div>
@@ -78,10 +78,10 @@ const MultipleBeneficiaryAccounts = ({
 
       {/* Información de la cuenta seleccionada */}
       {selectedAccount && (
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+        <div className="bg-green-50 border border-green-200 rounded-lg p-3">
           <div className="flex items-start space-x-3">
-            <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-              <svg className="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+            <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg className="w-4 h-4 text-green-600" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M20,18H4V8H20M20,6H12L10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6Z" />
               </svg>
             </div>
@@ -92,16 +92,16 @@ const MultipleBeneficiaryAccounts = ({
                 
                 return (
                   <div className="space-y-1">
-                    <p className="text-sm font-medium text-blue-800">
+                    <p className="text-sm font-medium text-green-800">
                       Cuenta: {account.accountNumber}
                     </p>
                     {account.bank && (
-                      <p className="text-xs text-blue-600">
+                      <p className="text-xs text-green-600">
                         Banco: {account.bank}
                       </p>
                     )}
                     {account.accountType && (
-                      <p className="text-xs text-blue-600">
+                      <p className="text-xs text-green-600">
                         Tipo: {account.accountType}
                       </p>
                     )}
@@ -119,7 +119,7 @@ const MultipleBeneficiaryAccounts = ({
       )}
 
       {/* Contador de cuentas */}
-      <div className="flex items-center justify-between text-xs text-slate-500">
+      <div className="flex items-center justify-between text-xs text-gray-500">
         <span>{accounts.length} cuentas disponibles</span>
         {selectedAccount && (
           <span className="text-green-600">✓ Cuenta seleccionada</span>

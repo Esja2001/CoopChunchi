@@ -4,7 +4,7 @@ import apiService from '../services/apiService';
 import backgroundImage from "/public/assets/images/onu.jpg";
 
 const backgroundStyle = {
-  backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.88) 50%, rgba(51, 65, 85, 0.92) 100%), url(${backgroundImage})`,
+  backgroundImage: `linear-gradient(135deg, rgba(20,83,45,0.35) 0%, rgba(22,101,52,0.30) 30%, rgba(34,119,68,0.25) 70%, rgba(46,125,75,0.20) 100%), url(${backgroundImage})`,
   backgroundSize: "cover",
   backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
@@ -285,13 +285,13 @@ const TwoFactorAuthPage = ({ twoFactorData, onTwoFactorSuccess, onBack }) => {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" style={backgroundStyle}>
+    <div className="min-h-screen relative overflow-hidden" style={{ ...backgroundStyle, backgroundColor: '#F5F9F6' }}>
       
-      {/* Elementos decorativos sutiles - IDÉNTICO A CODIGOPAGE */}
+      {/* Elementos decorativos sutiles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-blue-600/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-indigo-600/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }}></div>
-        <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-cyan-600/12 rounded-full blur-2xl animate-pulse" style={{ animationDelay: "4s" }}></div>
+        <div className="absolute top-20 left-10 w-32 h-32 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(20,83,45,0.1)' }}></div>
+        <div className="absolute bottom-20 right-10 w-40 h-40 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(180,83,9,0.08)', animationDelay: "2s" }}></div>
+        <div className="absolute top-1/2 left-1/4 w-24 h-24 rounded-full blur-2xl animate-pulse" style={{ backgroundColor: 'rgba(22,101,52,0.12)', animationDelay: "4s" }}></div>
       </div>
 
       <div className="min-h-screen flex items-center justify-center p-6 relative z-10">
@@ -312,12 +312,12 @@ const TwoFactorAuthPage = ({ twoFactorData, onTwoFactorSuccess, onBack }) => {
             </button>
           </div>
 
-          {/* Main card - IDÉNTICO A CODIGOPAGE */}
-          <div className="backdrop-blur-xl bg-white/95 rounded-2xl p-6 shadow-2xl border border-white/50 relative overflow-hidden">
+          {/* Main card */}
+          <div className="backdrop-blur-xl rounded-2xl p-6 shadow-2xl relative overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.95)', border: '1px solid rgba(255,255,255,0.5)' }}>
             
-            {/* Efectos de brillo sutiles - IDÉNTICO A CODIGOPAGE */}
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-transparent to-cyan-50/30 pointer-events-none rounded-2xl"></div>
-            <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600"></div>
+            {/* Efectos de brillo sutiles */}
+            <div className="absolute inset-0 pointer-events-none rounded-2xl" style={{ background: 'linear-gradient(135deg, rgba(245,249,246,0.5) 0%, transparent 50%, rgba(255,247,237,0.3) 100%)' }}></div>
+            <div className="absolute top-0 left-0 w-full h-0.5" style={{ background: 'linear-gradient(to right, #14532D, #22c55e, #16a34a)' }}></div>
             
             {/* Header - IDÉNTICO A CODIGOPAGE */}
             <div className="text-center mb-6 relative z-10">
@@ -327,7 +327,7 @@ const TwoFactorAuthPage = ({ twoFactorData, onTwoFactorSuccess, onBack }) => {
               <h2 className="text-2xl font-bold text-slate-800 mb-1">
                 Verificación de Seguridad
               </h2>
-              <div className="w-12 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full mx-auto mb-2"></div>
+              <div className="w-12 h-0.5 rounded-full mx-auto mb-2" style={{ background: 'linear-gradient(to right, #14532D, #22c55e)' }}></div>
               <p className="text-slate-600 text-xs font-medium">
                 Ingrese el código de 6 dígitos enviado a su celular
               </p>
@@ -388,7 +388,21 @@ const TwoFactorAuthPage = ({ twoFactorData, onTwoFactorSuccess, onBack }) => {
                       onChange={e => handleInputChange(index, e.target.value)}
                       onKeyDown={e => handleKeyDown(index, e)}
                       onPaste={handlePaste}
-                      className="w-12 h-12 text-center text-xl font-bold bg-white/90 border-2 border-slate-200/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-200 hover:border-slate-300/60 backdrop-blur-sm shadow-sm"
+                      className="w-12 h-12 text-center text-xl font-bold bg-white/90 border-2 border-slate-200/60 rounded-xl focus:outline-none transition-all duration-200 hover:border-slate-300/60 backdrop-blur-sm shadow-sm"
+                      style={{
+                        '&:focus': {
+                          borderColor: '#14532D',
+                          boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                        }
+                      }}
+                      onFocus={(e) => {
+                        e.target.style.borderColor = '#14532D';
+                        e.target.style.boxShadow = '0 0 0 2px rgba(20, 83, 45, 0.2)';
+                      }}
+                      onBlur={(e) => {
+                        e.target.style.borderColor = '';
+                        e.target.style.boxShadow = '';
+                      }}
                       disabled={isValidating}
                     />
                   ))}
@@ -406,7 +420,23 @@ const TwoFactorAuthPage = ({ twoFactorData, onTwoFactorSuccess, onBack }) => {
                 <button
                   type="submit"
                   disabled={isValidating || securityCode.length !== 6}
-                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white focus:outline-none focus:ring-4 transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 hover:from-blue-700 hover:via-blue-800 hover:to-indigo-800 focus:ring-blue-500/50"
+                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white focus:outline-none transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
+                  style={{
+                    background: 'linear-gradient(to right, #14532D, #166534, #22c55e)',
+                    boxShadow: isValidating ? 'none' : '0 4px 14px 0 rgba(20, 83, 45, 0.4)'
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isValidating) {
+                      e.target.style.background = 'linear-gradient(to right, #0f3a21, #14532D, #166534)';
+                      e.target.style.boxShadow = '0 6px 20px 0 rgba(20, 83, 45, 0.5)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isValidating) {
+                      e.target.style.background = 'linear-gradient(to right, #14532D, #166534, #22c55e)';
+                      e.target.style.boxShadow = '0 4px 14px 0 rgba(20, 83, 45, 0.4)';
+                    }
+                  }}
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-transparent rounded-lg"></div>
                   
@@ -435,8 +465,19 @@ const TwoFactorAuthPage = ({ twoFactorData, onTwoFactorSuccess, onBack }) => {
                     onClick={handleResendCode}
                     disabled={isValidating}
                     className={`w-full flex justify-center py-2 px-4 text-xs font-semibold transition-colors duration-200 hover:underline decoration-2 underline-offset-2 ${
-                      isValidating ? 'text-slate-400 cursor-not-allowed' : 'text-blue-600 hover:text-blue-800'
+                      isValidating ? 'text-slate-400 cursor-not-allowed' : ''
                     }`}
+                    style={{ color: isValidating ? '#94a3b8' : '#166534' }}
+                    onMouseEnter={(e) => {
+                      if (!isValidating) {
+                        e.target.style.color = '#14532D';
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (!isValidating) {
+                        e.target.style.color = '#166534';
+                      }
+                    }}
                   >
                     Reenviar código
                   </button>

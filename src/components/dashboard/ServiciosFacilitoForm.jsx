@@ -49,11 +49,11 @@ const ServiciosFacilitoForm = () => {
   // Estado de carga
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-full bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="flex items-center justify-center h-full bg-[#F5F9F6]">
         <div className="text-center p-8">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
-          <h3 className="text-lg font-semibold text-gray-700 mb-2">Verificando Servicios</h3>
-          <p className="text-gray-500">Conectando con la plataforma de pagos...</p>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mb-4"></div>
+          <h3 className="text-lg font-semibold text-gray-800 mb-2">Verificando Servicios</h3>
+          <p className="text-gray-600">Conectando con la plataforma de pagos...</p>
         </div>
       </div>
     );
@@ -62,27 +62,27 @@ const ServiciosFacilitoForm = () => {
   // Estado de error
   if (error) {
     return (
-      <div className="flex items-center justify-center h-full bg-gradient-to-br from-red-50 to-pink-100">
+      <div className="flex items-center justify-center h-full bg-red-50">
         <div className="text-center p-8 max-w-md">
           <div className="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
             <svg className="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
             </svg>
           </div>
-          <h3 className="text-lg font-semibold text-gray-700 mb-2">Error de Verificación</h3>
+          <h3 className="text-lg font-semibold text-gray-800 mb-2">Error de Verificación</h3>
           <p className="text-gray-600 mb-4">{error}</p>
           <div className="space-y-2">
             <button
               onClick={retryLoad}
-              className="w-full px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200"
+              className="w-full px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200"
             >
               Reintentar Verificación
             </button>
             <button
               onClick={openFacilito}
-              className="w-full px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200"
+              className="w-full px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors duration-200"
             >
-              Continuar a Facilito
+              Continuar a Facilito de todas formas
             </button>
           </div>
         </div>
@@ -92,9 +92,9 @@ const ServiciosFacilitoForm = () => {
 
   // Vista principal - Servicios disponibles
   return (
-    <div className="h-full bg-white flex flex-col">
+    <div className="h-full bg-[#F5F9F6] flex flex-col">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white flex-shrink-0">
+      <div className="bg-green-800 p-6 text-white flex-shrink-0">
         <div className="text-center">
           <div className="w-16 h-16 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -102,22 +102,22 @@ const ServiciosFacilitoForm = () => {
             </svg>
           </div>
           <h2 className="text-2xl font-bold mb-2">Pago de Servicios Básicos</h2>
-          <p className="text-blue-100">Plataforma Facilito - Pagos en línea</p>
+          <p className="text-green-100">Plataforma Facilito - Pagos en línea</p>
         </div>
       </div>
 
       {/* Información del cliente */}
       {clienteInfo && (
-        <div className="bg-blue-50 border-l-4 border-blue-400 p-4 m-6 flex-shrink-0 rounded-r-lg">
+        <div className="bg-green-50 border-l-4 border-green-500 p-4 m-6 flex-shrink-0 rounded-r-lg">
           <div className="flex items-center">
-            <svg className="w-5 h-5 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 text-green-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
             <div>
-              <p className="text-sm text-blue-700 font-medium">
+              <p className="text-sm text-green-900 font-medium">
                 Cliente: {clienteInfo.nommatri || 'Cooperativa Las Naves'}
               </p>
-              <p className="text-xs text-blue-600">Servicios de pago habilitados</p>
+              <p className="text-xs text-green-700">Servicios de pago habilitados</p>
             </div>
           </div>
         </div>
@@ -129,7 +129,7 @@ const ServiciosFacilitoForm = () => {
           {/* Card principal */}
           <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
             {/* Imagen/Icono de Facilito */}
-            <div className="bg-gradient-to-br from-green-500 to-blue-600 p-8 text-center">
+            <div className="bg-green-800 p-8 text-center">
               <div className="w-20 h-20 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
                 <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -170,7 +170,7 @@ const ServiciosFacilitoForm = () => {
 
               <button
                 onClick={openFacilito}
-                className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center justify-center space-x-2"
+                className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center justify-center space-x-2"
               >
                 <span>Acceder a Facilito</span>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -192,7 +192,7 @@ const ServiciosFacilitoForm = () => {
       </div>
 
       {/* Footer */}
-      <div className="bg-gray-50 border-t border-gray-200 p-4 flex-shrink-0">
+      <div className="bg-gray-100 border-t border-gray-200 p-4 flex-shrink-0">
         <div className="text-center">
           <p className="text-xs text-gray-500">
             🔒 Plataforma oficial de pagos Facilito | Cooperativa Las Naves

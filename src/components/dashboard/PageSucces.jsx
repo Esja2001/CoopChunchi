@@ -37,7 +37,7 @@ const PageSucces = ({ onComplete, transferType = 'internal' }) => {
   }, []); // ← Dependencias vacías para evitar re-ejecutar
 
   return (
-    <div className="w-full h-full bg-gradient-to-br from-slate-50 via-gray-50 to-white flex items-center justify-center relative overflow-hidden pl-8">
+    <div className="w-full h-full flex items-center justify-center relative overflow-hidden pl-8" style={{ backgroundColor: '#F5F9F6' }}>
       {/* Partículas de fondo animadas */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(20)].map((_, i) => (
@@ -104,16 +104,16 @@ const PageSucces = ({ onComplete, transferType = 'internal' }) => {
 
           {/* Íconos de cuentas */}
           <div className="absolute left-0 top-1/2 transform -translate-y-1/2">
-            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center animate-pulse shadow-lg">
-              <svg className="w-6 h-6 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+            <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center animate-pulse shadow-lg">
+              <svg className="w-6 h-6 text-green-600" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M5,6H23V18H5V6M14,9A3,3 0 0,1 17,12A3,3 0 0,1 14,15A3,3 0 0,1 11,12A3,3 0 0,1 14,9"/>
               </svg>
             </div>
           </div>
 
           <div className="absolute right-0 top-1/2 transform -translate-y-1/2">
-            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center animate-pulse animation-delay-300 shadow-lg">
-              <svg className="w-6 h-6 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+            <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center animate-pulse animation-delay-300 shadow-lg">
+              <svg className="w-6 h-6 text-green-600" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M5,6H23V18H5V6M14,9A3,3 0 0,1 17,12A3,3 0 0,1 14,15A3,3 0 0,1 11,12A3,3 0 0,1 14,9"/>
               </svg>
             </div>

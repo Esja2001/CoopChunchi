@@ -623,59 +623,59 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
 
   if (currentStep === 'success') {
     return (
-      <div className="p-6 h-full bg-gradient-to-br from-slate-50 via-blue-50 to-sky-100 overflow-auto">
+      <div className="p-6 h-full overflow-auto" style={{ backgroundColor: '#F5F9F6' }}>
         <div className="max-w-2xl mx-auto">
           <div className="text-center py-12">
             {/* Icono de éxito */}
-            <div className="w-20 h-20 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/20">
+            <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-500/20" style={{ backgroundColor: '#166534' }}>
               <svg className="w-10 h-10 text-white" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" />
               </svg>
             </div>
 
             {/* Título y mensaje */}
-            <h1 className="text-2xl font-bold text-slate-800 mb-2">¡Beneficiario registrado!</h1>
-            <p className="text-slate-600 mb-6">El beneficiario se ha guardado correctamente</p>
+            <h1 className="text-2xl font-bold text-gray-800 mb-2">¡Beneficiario registrado!</h1>
+            <p className="text-gray-600 mb-6">El beneficiario se ha guardado correctamente</p>
 
             {/* Información del contacto creado */}
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 mb-8 backdrop-blur-sm text-left">
-              <h3 className="text-lg font-semibold text-emerald-800 mb-4 text-center">Contacto registrado</h3>
+            <div className="bg-green-50 border border-green-200 rounded-xl p-6 mb-8 text-left">
+              <h3 className="text-lg font-semibold text-green-800 mb-4 text-center">Contacto registrado</h3>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-emerald-700 font-medium">Nombre:</span>
-                  <span className="text-slate-700">{createdContactData?.beneficiaryName || verificationResult?.beneficiaryName}</span>
+                  <span className="text-green-700 font-medium">Nombre:</span>
+                  <span className="text-gray-700">{createdContactData?.beneficiaryName || verificationResult?.beneficiaryName}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-emerald-700 font-medium">Identificación:</span>
-                  <span className="text-slate-700">{createdContactData?.identificationNumber || formData.identificationNumber}</span>
+                  <span className="text-green-700 font-medium">Identificación:</span>
+                  <span className="text-gray-700">{createdContactData?.identificationNumber || formData.identificationNumber}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-emerald-700 font-medium">Banco:</span>
-                  <span className="text-slate-700">{createdContactData?.bankName}</span>
+                  <span className="text-green-700 font-medium">Banco:</span>
+                  <span className="text-gray-700">{createdContactData?.bankName}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-emerald-700 font-medium">Cuenta:</span>
-                  <span className="text-slate-700">{createdContactData?.accountTypeName} - {createdContactData?.accountNumber || formData.accountNumber}</span>
+                  <span className="text-green-700 font-medium">Cuenta:</span>
+                  <span className="text-gray-700">{createdContactData?.accountTypeName} - {createdContactData?.accountNumber || formData.accountNumber}</span>
                 </div>
                 {createdContactData?.email && (
                   <div className="flex justify-between items-center">
-                    <span className="text-emerald-700 font-medium">Email:</span>
-                    <span className="text-slate-700">{createdContactData.email}</span>
+                    <span className="text-green-700 font-medium">Email:</span>
+                    <span className="text-gray-700">{createdContactData.email}</span>
                   </div>
                 )}
                 {createdContactData?.phone && (
                   <div className="flex justify-between items-center">
-                    <span className="text-emerald-700 font-medium">Teléfono:</span>
-                    <span className="text-slate-700">{formData.countryCode} {createdContactData.phone}</span>
+                    <span className="text-green-700 font-medium">Teléfono:</span>
+                    <span className="text-gray-700">{formData.countryCode} {createdContactData.phone}</span>
                   </div>
                 )}
               </div>
             </div>
 
             {/* Pregunta al usuario qué desea hacer */}
-            <div className="bg-blue-50/80 border border-blue-200 rounded-xl p-4 mb-6">
-              <h3 className="text-blue-800 font-medium mb-2">¿Qué deseas hacer ahora?</h3>
-              <p className="text-blue-700 text-sm">
+            <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-6">
+              <h3 className="text-green-800 font-medium mb-2">¿Qué deseas hacer ahora?</h3>
+              <p className="text-green-700 text-sm">
                 Puedes regresar al menú principal o proceder directamente a realizar una transferencia a este contacto
               </p>
             </div>
@@ -684,7 +684,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
                 onClick={handleBackToMenu}
-                className="flex items-center justify-center space-x-2 px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-medium rounded-xl transition-colors duration-300 backdrop-blur-sm"
+                className="flex items-center justify-center space-x-2 px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium rounded-xl transition-colors duration-300"
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
@@ -694,7 +694,8 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
 
               <button
                 onClick={handleProceedToTransfer}
-                className="flex items-center justify-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-medium rounded-xl transition-all duration-300 shadow-md shadow-blue-500/20"
+                className="flex items-center justify-center space-x-2 px-6 py-3 text-white font-medium rounded-xl transition-all duration-300 shadow-md shadow-green-500/20"
+                style={{ backgroundColor: '#166534' }}
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M2,10H20V8H2V10M2,16H20V14H2V16M4,4V6H22V4H4Z" />
@@ -704,7 +705,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
             </div>
 
             {/* Información adicional */}
-            <div className="mt-6 text-sm text-slate-500">
+            <div className="mt-6 text-sm text-gray-500">
               <p>El contacto se ha guardado y está disponible en tu lista de beneficiarios</p>
             </div>
           </div>
@@ -716,15 +717,15 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
   // Loading inicial
   if (isLoadingData) {
     return (
-      <div className="p-6 h-full bg-gradient-to-br from-slate-50 via-blue-50 to-sky-100 overflow-auto">
+      <div className="p-6 h-full overflow-auto" style={{ backgroundColor: '#F5F9F6' }}>
         <div className="max-w-2xl mx-auto">
           <div className="text-center py-12">
             <div className="inline-flex items-center space-x-3">
-              <svg className="animate-spin h-8 w-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <svg className="animate-spin h-8 w-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
-              <span className="text-lg text-slate-700">Cargando formulario...</span>
+              <span className="text-lg text-gray-700">Cargando formulario...</span>
             </div>
           </div>
         </div>
@@ -734,13 +735,13 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
 
   // Formulario principal
   return (
-    <div className="p-6 h-full bg-gradient-to-br from-slate-50 via-blue-50 to-sky-100 overflow-auto">
+    <div className="p-6 h-full overflow-auto" style={{ backgroundColor: '#F5F9F6' }}>
       <div className="max-w-2xl mx-auto">
         {/* Header mejorado con ícono */}
         <div className="flex items-center mb-6">
           <button
             onClick={onBack}
-            className="flex items-center space-x-2 text-slate-500 hover:text-slate-700 transition-colors duration-200 mr-4"
+            className="flex items-center space-x-2 text-gray-500 hover:text-gray-700 transition-colors duration-200 mr-4"
             disabled={isCreating || isValidatingId}
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -752,26 +753,26 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
 
         {/* Título con ícono consistente */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/20">
+          <div className="w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-green-500/20" style={{ backgroundColor: '#166534' }}>
             <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
               <path d="M15,14C12.33,14 7,15.33 7,18V20H23V18C23,15.33 17.67,14 15,14M6,10V7H4V10H1V12H4V15H6V12H9V10M15,12A4,4 0 0,0 19,8A4,4 0 0,0 15,4A4,4 0 0,0 11,8A4,4 0 0,0 15,12Z" />
             </svg>
           </div>
-          <h1 className="text-2xl font-bold text-slate-800 mb-2">Nuevo beneficiario</h1>
-          <p className="text-slate-600">Completa los datos del beneficiario</p>
+          <h1 className="text-2xl font-bold text-gray-800 mb-2">Nuevo beneficiario</h1>
+          <p className="text-gray-600">Completa los datos del beneficiario</p>
         </div>
 
         {/* Información de ayuda con colores actualizados */}
-        <div className="bg-blue-50/80 border border-blue-200/60 rounded-xl p-4 mb-6 backdrop-blur-sm">
+        <div className="bg-green-50 border border-green-200/60 rounded-xl p-4 mb-6">
           <div className="flex items-start space-x-3">
-            <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+            <div className="w-6 h-6 bg-green-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
               <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
               </svg>
             </div>
             <div className="flex-1">
-              <p className="text-blue-700 font-medium mb-1">Completa los datos bancarios</p>
-              <p className="text-blue-600 text-sm">
+              <p className="text-green-700 font-medium mb-1">Completa los datos bancarios</p>
+              <p className="text-green-600 text-sm">
                 Ingresa los datos bancarios y de identificación. Los campos personales se habilitarán automáticamente al ingresar un número de identificación válido.
               </p>
             </div>
@@ -779,16 +780,16 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
         </div>
 
   {/* Formulario con fondo (coherente con la calculadora) */}
-  <div className="bg-white/90 border border-slate-200/60 rounded-2xl overflow-hidden shadow-sm backdrop-blur-sm">
+  <div className="bg-white/90 border border-gray-200/60 rounded-2xl overflow-hidden shadow-sm">
           <div className="p-6 space-y-6">
 
             {/* ========== SECCIÓN 1: DATOS BANCARIOS ========== */}
             <div>
-              <h3 className="text-lg font-semibold text-slate-800 mb-4 border-b border-slate-200/60 pb-2">Datos bancarios</h3>
+              <h3 className="text-lg font-semibold text-gray-800 mb-4 border-b border-gray-200/60 pb-2">Datos bancarios</h3>
 
               {/* Banco de destino con búsqueda */}
               <div className="mb-4">
-                <label className="block text-sm font-medium text-slate-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Banco de destino *
                 </label>
 
@@ -800,22 +801,22 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                     onChange={handleBankSearchChange}
                     onFocus={() => setShowBankDropdown(true)}
                     placeholder="Buscar banco (ej: Pich, Las Naves)..."
-                    className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 backdrop-blur-sm ${errors.bankDestination ? 'border-red-500' : 'border-slate-300'
+                    className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.bankDestination ? 'border-red-500' : 'border-gray-300'
                       }`}
                   />
 
                   {/* Dropdown de resultados */}
                   {showBankDropdown && filteredBanks.length > 0 && (
-                    <div className="absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg max-h-60 overflow-y-auto">
+                    <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg max-h-60 overflow-y-auto">
                       {filteredBanks.map((bank) => (
                         <button
                           key={bank.code}
                           type="button"
                           onClick={() => handleBankSelect(bank)}
-                          className="w-full px-4 py-3 text-left hover:bg-slate-50 focus:bg-slate-50 focus:outline-none transition-colors duration-200 first:rounded-t-xl last:rounded-b-xl"
+                          className="w-full px-4 py-3 text-left hover:bg-gray-50 focus:bg-gray-50 focus:outline-none transition-colors duration-200 first:rounded-t-xl last:rounded-b-xl"
                         >
-                          <div className="font-medium text-slate-800">{bank.name}</div>
-                          <div className="text-sm text-slate-500">Código: {bank.code}</div>
+                          <div className="font-medium text-gray-800">{bank.name}</div>
+                          <div className="text-sm text-gray-500">Código: {bank.code}</div>
                         </button>
                       ))}
                     </div>
@@ -823,8 +824,8 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
 
                   {/* Mensaje si no hay resultados */}
                   {showBankDropdown && bankSearch.trim() && filteredBanks.length === 0 && (
-                    <div className="absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg p-4">
-                      <p className="text-slate-500 text-center">
+                    <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg p-4">
+                      <p className="text-gray-500 text-center">
                         No se encontraron bancos que coincidan con "{bankSearch}"
                       </p>
                     </div>
@@ -837,7 +838,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
 
                 {/* Indicador de selección actual */}
                 {formData.bankDestination && (
-                  <p className="text-emerald-600 text-sm mt-1">
+                  <p className="text-green-600 text-sm mt-1">
                     ✓ Banco seleccionado: {banks.find(b => b.code === formData.bankDestination)?.name}
                   </p>
                 )}
@@ -845,14 +846,14 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
 
               {/* Tipo de cuenta */}
               <div className="mb-4">
-                <label className="block text-sm font-medium text-slate-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Tipo de cuenta *
                 </label>
                 <select
                   name="accountType"
                   value={formData.accountType}
                   onChange={handleInputChange}
-                  className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 backdrop-blur-sm ${errors.accountType ? 'border-red-500' : 'border-slate-300'
+                  className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.accountType ? 'border-red-500' : 'border-gray-300'
                     }`}
                 >
                   <option value="">Selecciona una opción</option>
@@ -869,7 +870,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
 
               {/* Número de cuenta */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Número de cuenta *
                 </label>
                 <input
@@ -878,7 +879,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                   value={formData.accountNumber}
                   onChange={handleInputChange}
                   placeholder="Ingresa el número de cuenta"
-                  className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 backdrop-blur-sm ${errors.accountNumber ? 'border-red-500' : 'border-slate-300'
+                  className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.accountNumber ? 'border-red-500' : 'border-gray-300'
                     }`}
                 />
                 {errors.accountNumber && (
@@ -889,25 +890,25 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
 
             {/* ========== SECCIÓN 2: DATOS DE IDENTIFICACIÓN ========== */}
             <div>
-              <h3 className="text-lg font-semibold text-slate-800 mb-4 border-b border-slate-200/60 pb-2">Datos de identificación</h3>
+              <h3 className="text-lg font-semibold text-gray-800 mb-4 border-b border-gray-200/60 pb-2">Datos de identificación</h3>
 
               {/* Tipo de identificación */}
               <div className="mb-4">
-                <label className="block text-sm font-medium text-slate-700 mb-3">
+                <label className="block text-sm font-medium text-gray-700 mb-3">
                   Tipo de identificación *
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {identificationTypes.map((type) => (
-                    <label key={type.code} className="flex items-center p-3 border border-slate-200/60 rounded-xl hover:bg-white/70 cursor-pointer transition-colors duration-200 backdrop-blur-sm">
+                    <label key={type.code} className="flex items-center p-3 border border-gray-200/60 rounded-xl hover:bg-white/70 cursor-pointer transition-colors duration-200">
                       <input
                         type="radio"
                         name="identificationType"
                         value={type.code}
                         checked={formData.identificationType === type.code}
                         onChange={handleInputChange}
-                        className="w-4 h-4 text-green-600 bg-white border-slate-300 focus:ring-green-500 focus:ring-2"
+                        className="w-4 h-4 text-green-600 bg-white border-gray-300 focus:ring-green-500 focus:ring-2"
                       />
-                      <span className="ml-2 text-sm text-slate-700">{type.name}</span>
+                      <span className="ml-2 text-sm text-gray-700">{type.name}</span>
                     </label>
                   ))}
                 </div>
@@ -918,10 +919,10 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
 
               {/* Número de identificación */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Número de identificación *
                   {getSelectedIdTypeInfo()?.validationLength && (
-                    <span className="text-slate-500 font-normal ml-1">
+                    <span className="text-gray-500 font-normal ml-1">
                       ({getSelectedIdTypeInfo().validationLength.label})
                     </span>
                   )}
@@ -935,12 +936,12 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                     placeholder={`Ingresa el ${getSelectedIdTypeInfo()?.name.toLowerCase() || 'número de identificación'}`}
                     disabled={!formData.identificationType}
                     maxLength={getSelectedIdTypeInfo()?.validationLength?.max || 20}
-                    className={`flex-1 px-4 py-3 bg-white/90 border rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed backdrop-blur-sm ${errors.identificationNumber ? 'border-red-500' : 'border-slate-300'
+                    className={`flex-1 px-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.identificationNumber ? 'border-red-500' : 'border-gray-300'
                       }`}
                   />
                   {isValidatingId && (
                     <div className="flex items-center px-3">
-                      <svg className="animate-spin h-6 w-6 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <svg className="animate-spin h-6 w-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
@@ -948,7 +949,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                   )}
                   {isIdentificationValid && (
                     <div className="flex items-center px-3">
-                      <svg className="w-6 h-6 text-emerald-500" viewBox="0 0 24 24" fill="currentColor">
+                      <svg className="w-6 h-6 text-green-500" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" />
                       </svg>
                     </div>
@@ -967,7 +968,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                 )}
                 {
                   isIdentificationValid && !identificationError && (
-                    <p className="text-emerald-600 text-sm mt-1">✓ Identificación validada correctamente</p>
+                    <p className="text-green-600 text-sm mt-1">✓ Identificación validada correctamente</p>
                   )
                 }
               </div>
@@ -976,11 +977,11 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
             {/* ========== SECCIÓN 3: DATOS PERSONALES (SOLO SI IDENTIFICACIÓN ES VÁLIDA) ========== */}
             {isIdentificationValid && (
               <div>
-                <h3 className="text-lg font-semibold text-slate-800 mb-4 border-b border-slate-200/60 pb-2">Datos personales del beneficiario</h3>
+                <h3 className="text-lg font-semibold text-gray-800 mb-4 border-b border-gray-200/60 pb-2">Datos personales del beneficiario</h3>
 
                 {/* Nombre del beneficiario */}
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-slate-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
                     Nombre completo del beneficiario *
                   </label>
                   <input
@@ -989,7 +990,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                     value={formData.beneficiaryName}
                     onChange={handleInputChange}
                     placeholder="Ingresa el nombre completo"
-                    className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-300 backdrop-blur-sm ${errors.beneficiaryName ? 'border-red-500' : 'border-slate-300'
+                    className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.beneficiaryName ? 'border-red-500' : 'border-gray-300'
                       }`}
                   />
                   {errors.beneficiaryName && (
@@ -999,12 +1000,12 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
 
                 {/* Correo electrónico */}
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-slate-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
                     Correo electrónico (opcional)
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg className="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="currentColor">
+                      <svg className="w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z" />
                       </svg>
                     </div>
@@ -1014,19 +1015,19 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="ejemplo@correo.com"
-                      className={`w-full pl-10 pr-4 py-3 bg-white/90 border rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 backdrop-blur-sm ${errors.email ? 'border-red-500' : 'border-slate-300'
+                      className={`w-full pl-10 pr-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.email ? 'border-red-500' : 'border-gray-300'
                         }`}
                     />
                   </div>
                   {errors.email && (
                     <p className="text-red-500 text-sm mt-1">{errors.email}</p>
                   )}
-                  <p className="text-slate-500 text-sm mt-1">Debe contener @ y .com</p>
+                  <p className="text-gray-500 text-sm mt-1">Debe contener @ y .com</p>
                 </div>
 
                 {/* Número de teléfono */}
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
                     Número de teléfono celular (opcional)
                   </label>
                   <div className="flex space-x-3">
@@ -1035,12 +1036,12 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                       <button
                         type="button"
                         onClick={() => setShowCountryDropdown(!showCountryDropdown)}
-                        className="flex items-center space-x-2 px-3 py-3 bg-white/90 border border-slate-300 rounded-xl hover:border-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 backdrop-blur-sm min-w-[120px]"
+                        className="flex items-center space-x-2 px-3 py-3 bg-white/90 border border-gray-300 rounded-xl hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 min-w-[120px]"
                       >
                         <span className="text-lg">{getSelectedCountry()?.flag || '🌍'}</span>
-                        <span className="text-slate-700 font-medium text-sm">{getSelectedCountry()?.country.split(' ')[0]}</span>
-                        <span className="text-slate-500 text-sm">{formData.countryCode}</span>
-                        <svg className="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="currentColor">
+                        <span className="text-gray-700 font-medium text-sm">{getSelectedCountry()?.country.split(' ')[0]}</span>
+                        <span className="text-gray-500 text-sm">{formData.countryCode}</span>
+                        <svg className="w-4 h-4 text-gray-500" viewBox="0 0 24 24" fill="currentColor">
                           <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" />
                         </svg>
                       </button>
@@ -1049,11 +1050,11 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                       {showCountryDropdown && (
                         <div
                           ref={countryDropdownRef}
-                          className={`absolute z-50 w-80 bg-white border border-slate-200 rounded-xl shadow-lg max-h-60 overflow-y-auto ${dropdownPosition === 'top' ? 'bottom-full mb-2' : 'mt-1'
+                          className={`absolute z-50 w-80 bg-white border border-gray-200 rounded-xl shadow-lg max-h-60 overflow-y-auto ${dropdownPosition === 'top' ? 'bottom-full mb-2' : 'mt-1'
                             }`}
                         >
                           {filteredCountries.length === 0 ? (
-                            <div className="p-4 text-center text-slate-500">
+                            <div className="p-4 text-center text-gray-500">
                               No se encontraron países que coincidan con "{countrySearch}"
                             </div>
                           ) : (
@@ -1062,12 +1063,12 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                                 key={country.code}
                                 type="button"
                                 onClick={() => handleCountrySelect(country)}
-                                className="w-full px-4 py-3 text-left hover:bg-slate-50 focus:bg-slate-50 focus:outline-none transition-colors duration-200 first:rounded-t-xl last:rounded-b-xl"
+                                className="w-full px-4 py-3 text-left hover:bg-gray-50 focus:bg-gray-50 focus:outline-none transition-colors duration-200 first:rounded-t-xl last:rounded-b-xl"
                               >
                                 <div className="flex items-center space-x-3">
                                   <span className="text-lg">{country.flag}</span>
-                                  <span className="font-medium text-slate-800">{country.country}</span>
-                                  <span className="text-slate-500">{country.code}</span>
+                                  <span className="font-medium text-gray-800">{country.country}</span>
+                                  <span className="text-gray-500">{country.code}</span>
                                 </div>
                               </button>
                             ))
@@ -1081,14 +1082,14 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="999 999 999"
-                      className={`flex-1 px-4 py-3 bg-white/90 border rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 backdrop-blur-sm ${errors.phone ? 'border-red-500' : 'border-slate-300'
+                      className={`flex-1 px-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.phone ? 'border-red-500' : 'border-gray-300'
                         }`}
                     />
                   </div>
                   {errors.phone && (
                     <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
                   )}
-                  <p className="text-slate-500 text-sm mt-1">
+                  <p className="text-gray-500 text-sm mt-1">
                     Exactamente 10 dígitos ({formData.phone.length}/10)
                   </p>
                 </div>
@@ -1096,11 +1097,11 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
             )}
 
             {/* ========== BOTONES ========== */}
-            <div className="flex space-x-4 pt-6 border-t border-slate-200/60">
+            <div className="flex space-x-4 pt-6 border-t border-gray-200/60">
               <button
                 type="button"
                 onClick={onBack}
-                className="flex-1 bg-slate-200/80 hover:bg-slate-300/80 text-slate-800 font-medium py-3 px-6 rounded-xl transition-colors duration-300 backdrop-blur-sm"
+                className="flex-1 bg-gray-200/80 hover:bg-gray-300/80 text-gray-800 font-medium py-3 px-6 rounded-xl transition-colors duration-300"
                 disabled={isCreating || isValidatingId}
               >
                 Cancelar
@@ -1111,7 +1112,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                   type="button"
                   onClick={handleContinue}
                   disabled={isCreating}
-                  className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 disabled:from-slate-400 disabled:to-slate-500 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center shadow-md shadow-green-500/20"
+                  className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center shadow-md shadow-green-500/20"
                 >
                   {isCreating ? (
                     <>

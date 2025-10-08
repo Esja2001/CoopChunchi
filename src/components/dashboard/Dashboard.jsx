@@ -193,7 +193,19 @@ const FormPlaceholder = ({ title }) => (
           <button className="px-6 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors">
             Cancelar
           </button>
-          <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+          <button className="px-6 py-2 text-white rounded-lg transition-all duration-300"
+            style={{
+              background: 'linear-gradient(to right, #14532D, #166534)',
+              boxShadow: '0 4px 14px 0 rgba(20, 83, 45, 0.4)'
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.background = 'linear-gradient(to right, #0f3a21, #14532D)';
+              e.target.style.boxShadow = '0 6px 20px 0 rgba(20, 83, 45, 0.5)';
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.background = 'linear-gradient(to right, #14532D, #166534)';
+              e.target.style.boxShadow = '0 4px 14px 0 rgba(20, 83, 45, 0.4)';
+            }}>
             Guardar
           </button>
         </div>
@@ -207,81 +219,73 @@ const PRODUCT_DEFINITIONS = {
   'SavingsProductForm': {
     id: 'savings',
     name: 'Ahorros',
-    icon: '$',
-    color: 'emerald',
-    bgColor: 'bg-emerald-50',
-    hoverColor: 'hover:bg-emerald-100',
-    iconBg: 'bg-emerald-600',
+    icon: <path d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.92 13.63,13 12,13C10.37,13 9,11.92 9,10.5C9,9.42 10.37,8.5 12,8.5C13.63,8.5 15,9.42 15,10.5" />,
+    bgColor: 'rgba(20, 83, 45, 0.05)',
+    hoverColor: 'rgba(20, 83, 45, 0.1)',
+    iconBg: '#14532D',
     description: 'Gestiona tus cuentas de ahorro'
   },
   'CreditProductForm': {
     id: 'credits',
     name: 'Créditos',
-    icon: '📋',
-    color: 'blue',
-    bgColor: 'bg-blue-50',
-    hoverColor: 'hover:bg-blue-100',
-    iconBg: 'bg-blue-600',
+    icon: <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M8,12H16V14H8V12M8,16H16V18H8V16Z" />,
+    bgColor: 'rgba(22, 101, 52, 0.05)',
+    hoverColor: 'rgba(22, 101, 52, 0.1)',
+    iconBg: '#166534',
     description: 'Administra tus líneas de crédito'
   },
   'InvestmentProductForm': {
     id: 'investments',
     name: 'Inversiones',
-    icon: '📈',
-    color: 'purple',
-    bgColor: 'bg-purple-50',
-    hoverColor: 'hover:bg-purple-100',
-    iconBg: 'bg-purple-600',
+    icon: <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z" />,
+    bgColor: 'rgba(129, 140, 248, 0.05)',
+    hoverColor: 'rgba(129, 140, 248, 0.1)',
+    iconBg: '#4f46e5',
     description: 'Controla tu portafolio de inversión'
   },
   'InsuranceProductForm': {
     id: 'insurance',
     name: 'Seguros',
-    icon: '🛡️',
-    color: 'orange',
-    bgColor: 'bg-orange-50',
-    hoverColor: 'hover:bg-orange-100',
-    iconBg: 'bg-orange-600',
+    icon: <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1Z" />,
+    bgColor: 'rgba(249, 115, 22, 0.05)',
+    hoverColor: 'rgba(249, 115, 22, 0.1)',
+    iconBg: '#f97316',
     description: 'Protege tu patrimonio'
   },
   'CardsProductForm': {
     id: 'cards',
     name: 'Tarjetas',
-    icon: '💳',
-    color: 'pink',
-    bgColor: 'bg-pink-50',
-    hoverColor: 'hover:bg-pink-100',
-    iconBg: 'bg-pink-600',
+    icon: <path d="M20,4H4A2,2 0 0,0 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6A2,2 0 0,0 20,4M20,18H4V6H20V18M18,14H6V12H18V14Z" />,
+    bgColor: 'rgba(236, 72, 153, 0.05)',
+    hoverColor: 'rgba(236, 72, 153, 0.1)',
+    iconBg: '#ec4899',
     description: 'Gestiona tus tarjetas'
   },
   'InternalTransferForm': {
     id: 'internal-transfer',
     name: 'Transferencia Interna',
-    icon: '🏦',
-    color: 'green',
-    bgColor: 'bg-green-50',
-    hoverColor: 'hover:bg-green-100',
-    iconBg: 'bg-green-600',
+    icon: <path d="M15,14V11H18V9H15V6L11,10L15,14M10,10V12H3V10H10M21,2H7A2,2 0 0,0 5,4V14A2,2 0 0,0 7,16H12V20L16,17L20,20V16H21A2,2 0 0,0 23,14V4A2,2 0 0,0 21,2Z" />,
+    bgColor: 'rgba(20, 83, 45, 0.05)',
+    hoverColor: 'rgba(20, 83, 45, 0.1)',
+    iconBg: '#14532D',
     description: 'Transferencias entre cuentas propias'
   },
   'ExternalTransferForm': {
     id: 'external-transfer',
     name: 'Transferencia Externa',
-    icon: '🏛️',
-    color: 'blue',
-    bgColor: 'bg-blue-50',
-    hoverColor: 'hover:bg-blue-100',
-    iconBg: 'bg-blue-600',
+    icon: <path d="M4,15V9H12V15H4M10,13H6V11H10V13M22,15V17H2V15H22M18,5V7H15V5H18M20,3H13C13,1.9 12.1,1 11,1C9.9,1 9,1.9 9,3H2C0.9,3 0,3.9 0,5V7H2V19H14V7H22V5C22,3.9 21.1,3 20,3Z" />,
+    bgColor: 'rgba(22, 101, 52, 0.05)',
+    hoverColor: 'rgba(22, 101, 52, 0.1)',
+    iconBg: '#166534',
     description: 'Transferencias a otros bancos'
   },
   'InternationalTransferForm': {
     id: 'international-transfer',
     name: 'Transferencia Internacional',
-    icon: '🌍',
-    color: 'purple',
-    bgColor: 'bg-purple-50',
-    hoverColor: 'hover:bg-purple-100',
-    iconBg: 'bg-purple-600',
+    icon: <path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M11,19.93C7.05,19.44 4,16.08 4,12C4,11.38 4.08,10.79 4.21,10.21L9,15V16A1,1 0 0,0 10,17H14A1,1 0 0,0 15,16V15L19.79,10.21C19.92,10.79 20,11.38 20,12C20,16.08 16.95,19.44 13,19.93V18A1,1 0 0,0 12,17A1,1 0 0,0 11,18V19.93M12,4.07C13.13,4.07 14.2,4.27 15.17,4.63L12,7.8L8.83,4.63C9.8,4.27 10.87,4.07 12,4.07Z" />,
+    bgColor: 'rgba(129, 140, 248, 0.05)',
+    hoverColor: 'rgba(129, 140, 248, 0.1)',
+    iconBg: '#4f46e5',
     description: 'Transferencias internacionales'
   }
 };
@@ -332,7 +336,7 @@ const DashboardHomeContent = ({ recentProducts, onProductClick }) => {
   };
 
   return (
-    <div className="p-6 h-full overflow-auto bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div className="p-6 h-full overflow-auto" style={{ backgroundColor: '#F5F9F6' }}>
       <div className="max-w-7xl mx-auto">
 
         
@@ -359,14 +363,14 @@ const DashboardHomeContent = ({ recentProducts, onProductClick }) => {
                     <p className="text-2xl font-bold text-gray-800">
                       {financialData?.formatted?.balanceTotal || '$0.00'}
                     </p>
-                    <p className="text-sm text-green-600 mt-1">
+                    <p className="text-sm mt-1" style={{ color: '#166534' }}>
                       Disponible: {financialData?.formatted?.balanceDisponible || '$0.00'}
                     </p>
                   </div>
                 )}
               </div>
-              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                <svg className="w-6 h-6 text-green-600" viewBox="0 0 24 24" fill="currentColor">
+              <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(22, 101, 52, 0.1)' }}>
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" style={{ color: '#166534' }}>
                   <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
                 </svg>
               </div>
@@ -393,15 +397,15 @@ const DashboardHomeContent = ({ recentProducts, onProductClick }) => {
                     <p className="text-2xl font-bold text-gray-800">
                       {financialData?.formatted?.ahorrosTotal || '$0.00'}
                     </p>
-                    <p className="text-sm text-blue-600 mt-1">
+                    <p className="text-sm mt-1" style={{ color: '#14532D' }}>
                       Disponible: {financialData?.formatted?.ahorrosDisponible || '$0.00'}
                     </p>
                   </div>
                 )}
               </div>
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                <svg className="w-6 h-6 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M21,18V19A2,2 0 0,1 19,21H5C3.89,21 3,20.1 3,19V5A2,2 0 0,1 5,3H19A2,2 0 0,1 21,5V6H12C10.89,6 10,6.9 10,8V16A2,2 0 0,0 12,18" />
+              <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(20, 83, 45, 0.1)' }}>
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" style={{ color: '#14532D' }}>
+                  <path d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.92 13.63,13 12,13C10.37,13 9,11.92 9,10.5C9,9.42 10.37,8.5 12,8.5C13.63,8.5 15,9.42 15,10.5" />
                 </svg>
               </div>
             </div>
@@ -427,14 +431,14 @@ const DashboardHomeContent = ({ recentProducts, onProductClick }) => {
                     <p className="text-2xl font-bold text-gray-800">
                       {financialData?.formatted?.inversionesTotal || '$0.00'}
                     </p>
-                    <p className="text-sm text-purple-600 mt-1">
+                    <p className="text-sm mt-1" style={{ color: '#4f46e5' }}>
                       Disponible: {financialData?.formatted?.inversionesDisponible || '$0.00'}
                     </p>
                   </div>
                 )}
               </div>
-              <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                <svg className="w-6 h-6 text-purple-600" viewBox="0 0 24 24" fill="currentColor">
+              <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(129, 140, 248, 0.1)' }}>
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" style={{ color: '#4f46e5' }}>
                   <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6" />
                 </svg>
               </div>
@@ -461,15 +465,15 @@ const DashboardHomeContent = ({ recentProducts, onProductClick }) => {
                     <p className="text-2xl font-bold text-gray-800">
                       {financialData?.formatted?.gastosDelMes || '$0.00'}
                     </p>
-                    <p className="text-sm text-orange-600 mt-1">
+                    <p className="text-sm mt-1" style={{ color: '#B45309' }}>
                       {financialData?.formatted?.porcentajeGastos || '0%'} del total
                     </p>
                   </div>
                 )}
               </div>
-              <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
-                <svg className="w-6 h-6 text-orange-600" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.92 13.63,13 12,13C10.37,13 9,11.92 9,10.5C9,9.42 10.37,8.5 12,8.5C13.63,8.5 15,9.42 15,10.5" />
+              <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(254, 215, 170, 0.5)' }}>
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" style={{ color: '#B45309' }}>
+                  <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
                 </svg>
               </div>
             </div>
@@ -533,18 +537,34 @@ const DashboardHomeContent = ({ recentProducts, onProductClick }) => {
                   <button
                     key={product.component}
                     onClick={() => onProductClick(product)}
-                    className={`relative p-4 ${productData.bgColor} ${productData.hoverColor} rounded-xl transition-all duration-200 text-center group hover:shadow-md hover:scale-105`}
+                    className="relative p-4 rounded-xl transition-all duration-200 text-center group hover:shadow-md hover:scale-105"
+                    style={{ 
+                      backgroundColor: typeof productData.bgColor === 'string' && productData.bgColor.startsWith('bg-') ? undefined : productData.bgColor
+                    }}
+                    onMouseEnter={(e) => {
+                      if (typeof productData.hoverColor === 'string' && !productData.hoverColor.startsWith('hover:')) {
+                        e.target.style.backgroundColor = productData.hoverColor;
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (typeof productData.bgColor === 'string' && !productData.bgColor.startsWith('bg-')) {
+                        e.target.style.backgroundColor = productData.bgColor;
+                      }
+                    }}
                   >
                     {index === 0 && (
-                      <div className="absolute -top-2 -right-2 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
+                      <div className="absolute -top-2 -right-2 w-4 h-4 rounded-full flex items-center justify-center" style={{ backgroundColor: '#14532D' }}>
                         <div className="w-2 h-2 bg-white rounded-full"></div>
                       </div>
                     )}
 
-                    <div className={`w-8 h-8 ${productData.iconBg} rounded-full flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform duration-200`}>
-                      <span className="text-white text-lg font-bold">
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform duration-200"
+                    style={{
+                      backgroundColor: productData.iconBg
+                    }}>
+                      <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
                         {productData.icon}
-                      </span>
+                      </svg>
                     </div>
                     <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
                       {productData.name}
@@ -583,10 +603,21 @@ const DashboardHomeContent = ({ recentProducts, onProductClick }) => {
                 title: 'Transferencia Interna',
                 label: 'Transferencia Interna'
               })}
-              className="p-4 bg-blue-50 hover:bg-blue-100 rounded-xl transition-colors text-center"
+              className="p-4 rounded-xl transition-all duration-300 text-center"
+              style={{ backgroundColor: 'rgba(20, 83, 45, 0.05)' }}
+              onMouseEnter={(e) => {
+                const target = e.currentTarget;
+                target.style.backgroundColor = 'rgba(20, 83, 45, 0.1)';
+              }}
+              onMouseLeave={(e) => {
+                const target = e.currentTarget;
+                target.style.backgroundColor = 'rgba(20, 83, 45, 0.05)';
+              }}
             >
-              <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-2">
-                <span className="text-white text-lg">🏦</span>
+              <div className="w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-2" style={{ backgroundColor: '#14532D' }}>
+                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M15,14V11H18V9H15V6L11,10L15,14M10,10V12H3V10H10M21,2H7A2,2 0 0,0 5,4V14A2,2 0 0,0 7,16H12V20L16,17L20,20V16H21A2,2 0 0,0 23,14V4A2,2 0 0,0 21,2Z" />
+                </svg>
               </div>
               <span className="text-sm font-medium">Internas</span>
             </button>
@@ -597,10 +628,21 @@ const DashboardHomeContent = ({ recentProducts, onProductClick }) => {
                 title: 'Transferencia Externa',
                 label: 'Transferencia Externa'
               })}
-              className="p-4 bg-green-50 hover:bg-green-100 rounded-xl transition-colors text-center"
+              className="p-4 rounded-xl transition-all duration-300 text-center"
+              style={{ backgroundColor: 'rgba(22, 101, 52, 0.05)' }}
+              onMouseEnter={(e) => {
+                const target = e.currentTarget;
+                target.style.backgroundColor = 'rgba(22, 101, 52, 0.1)';
+              }}
+              onMouseLeave={(e) => {
+                const target = e.currentTarget;
+                target.style.backgroundColor = 'rgba(22, 101, 52, 0.05)';
+              }}
             >
-              <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-2">
-                <span className="text-white text-lg">🏛️</span>
+              <div className="w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-2" style={{ backgroundColor: '#166534' }}>
+                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4,15V9H12V15H4M10,13H6V11H10V13M22,15V17H2V15H22M18,5V7H15V5H18M20,3H13C13,1.9 12.1,1 11,1C9.9,1 9,1.9 9,3H2C0.9,3 0,3.9 0,5V7H2V19H14V7H22V5C22,3.9 21.1,3 20,3Z" />
+                </svg>
               </div>
               <span className="text-sm font-medium">Externas</span>
             </button>
@@ -611,10 +653,21 @@ const DashboardHomeContent = ({ recentProducts, onProductClick }) => {
                 title: 'Transferencia Internacional',
                 label: 'Transferencia Internacional'
               })}
-              className="p-4 bg-purple-50 hover:bg-purple-100 rounded-xl transition-colors text-center"
+              className="p-4 rounded-xl transition-all duration-300 text-center"
+              style={{ backgroundColor: 'rgba(129, 140, 248, 0.05)' }}
+              onMouseEnter={(e) => {
+                const target = e.currentTarget;
+                target.style.backgroundColor = 'rgba(129, 140, 248, 0.1)';
+              }}
+              onMouseLeave={(e) => {
+                const target = e.currentTarget;
+                target.style.backgroundColor = 'rgba(129, 140, 248, 0.05)';
+              }}
             >
-              <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-2">
-                <span className="text-white text-lg">🌍</span>
+              <div className="w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-2" style={{ backgroundColor: '#4f46e5' }}>
+                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M11,19.93C7.05,19.44 4,16.08 4,12C4,11.38 4.08,10.79 4.21,10.21L9,15V16A1,1 0 0,0 10,17H14A1,1 0 0,0 15,16V15L19.79,10.21C19.92,10.79 20,11.38 20,12C20,16.08 16.95,19.44 13,19.93V18A1,1 0 0,0 12,17A1,1 0 0,0 11,18V19.93M12,4.07C13.13,4.07 14.2,4.27 15.17,4.63L12,7.8L8.83,4.63C9.8,4.27 10.87,4.07 12,4.07Z" />
+                </svg>
               </div>
               <span className="text-sm font-medium">Internacional</span>
             </button>

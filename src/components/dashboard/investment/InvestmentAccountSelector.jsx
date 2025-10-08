@@ -28,12 +28,12 @@ const InvestmentAccountSelector = ({
     <div className="space-y-4">
       {/* Título de la sección */}
       <div className="flex items-center space-x-2 mb-3">
-        <MdAccountBalance className="text-indigo-600 text-xl" />
+        <MdAccountBalance className="text-green-700 text-xl" />
         <label className="block text-sm font-medium text-gray-700">
           Cuenta a debitar
         </label>
         {investmentAmount && (
-          <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
+          <span className="text-xs text-gray-600 bg-gray-100 px-2 py-1 rounded-full">
             Inversión: {formatCurrency(parseFloat(investmentAmount))}
           </span>
         )}
@@ -41,9 +41,9 @@ const InvestmentAccountSelector = ({
 
       {/* Estado: Cargando */}
       {accountsLoading && (
-        <div className="border-2 border-gray-300 rounded-lg p-6 bg-gray-50">
+        <div className="border-2 border-gray-200 rounded-lg p-6 bg-gray-50">
           <div className="flex items-center justify-center space-x-3">
-            <div className="w-5 h-5 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-5 h-5 border-2 border-green-600 border-t-transparent rounded-full animate-spin"></div>
             <span className="text-gray-600 text-sm">Verificando cuentas disponibles...</span>
           </div>
         </div>
@@ -51,9 +51,9 @@ const InvestmentAccountSelector = ({
 
       {/* Estado: Error */}
       {accountsError && (
-        <div className="border-2 border-red-300 rounded-lg p-4 bg-red-50">
+        <div className="border-2 border-red-200/60 rounded-lg p-4 bg-red-50">
           <div className="flex items-start space-x-3">
-            <MdErrorOutline className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+            <MdErrorOutline className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
             <div className="flex-1">
               <p className="text-sm font-medium text-red-800">Error al cargar cuentas</p>
               <p className="text-sm text-red-700 mt-1">{accountsError}</p>
@@ -72,9 +72,9 @@ const InvestmentAccountSelector = ({
 
       {/* Estado: Sin cuentas disponibles */}
       {!accountsLoading && !accountsError && investmentAccounts.length === 0 && showAccountSelector && (
-        <div className="border-2 border-yellow-300 rounded-lg p-4 bg-yellow-50">
+        <div className="border-2 border-yellow-300/80 rounded-lg p-4 bg-yellow-50">
           <div className="flex items-start space-x-3">
-            <MdInfo className="w-5 h-5 text-yellow-500 flex-shrink-0 mt-0.5" />
+            <MdInfo className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-medium text-yellow-800">Sin cuentas disponibles</p>
               <p className="text-sm text-yellow-700 mt-1">
@@ -94,8 +94,8 @@ const InvestmentAccountSelector = ({
               key={account.id}
               className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all duration-200 hover:shadow-md ${
                 selectedAccount === account.codigo
-                  ? 'border-indigo-500 bg-indigo-50 shadow-sm'
-                  : 'border-gray-300 hover:border-indigo-300 hover:bg-gray-50'
+                  ? 'border-green-600 bg-green-50/80 shadow-sm'
+                  : 'border-gray-200 hover:border-green-300 hover:bg-gray-50'
               }`}
             >
               {/* Input radio oculto */}
@@ -114,7 +114,7 @@ const InvestmentAccountSelector = ({
                   {/* Radio button personalizado */}
                   <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
                     selectedAccount === account.codigo
-                      ? 'border-indigo-500 bg-indigo-500'
+                      ? 'border-green-600 bg-green-600'
                       : 'border-gray-300'
                   }`}>
                     {selectedAccount === account.codigo && (
@@ -127,12 +127,12 @@ const InvestmentAccountSelector = ({
                   {/* Icono de cuenta */}
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
                     selectedAccount === account.codigo
-                      ? 'bg-indigo-100'
+                      ? 'bg-green-100'
                       : 'bg-gray-100'
                   }`}>
                     <MdAccountBalance className={`text-lg ${
                       selectedAccount === account.codigo
-                        ? 'text-indigo-600'
+                        ? 'text-green-700'
                         : 'text-gray-500'
                     }`} />
                   </div>
@@ -141,7 +141,7 @@ const InvestmentAccountSelector = ({
                   <div>
                     <p className={`font-medium ${
                       selectedAccount === account.codigo
-                        ? 'text-indigo-800'
+                        ? 'text-green-900'
                         : 'text-gray-800'
                     }`}>
                       {account.tipoProducto}
@@ -156,14 +156,14 @@ const InvestmentAccountSelector = ({
                 <div className="flex items-center space-x-2">
                   <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${
                     account.estado === 'ACTIVA' 
-                      ? 'bg-green-100 text-green-800 border border-green-200' 
+                      ? 'bg-green-100 text-green-800 border border-green-200/80' 
                       : 'bg-gray-100 text-gray-800 border border-gray-200'
                   }`}>
                     {account.estado}
                   </span>
                   
                   {selectedAccount === account.codigo && (
-                    <MdCheckCircle className="text-indigo-500 text-lg" />
+                    <MdCheckCircle className="text-green-600 text-lg" />
                   )}
                 </div>
               </div>
@@ -171,22 +171,22 @@ const InvestmentAccountSelector = ({
           ))}
           
           {/* Información adicional */}
-          <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+          <div className="mt-4 p-4 bg-green-50/80 border border-green-200/60 rounded-lg">
             <div className="flex items-start space-x-3">
-              <MdInfo className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-              <div className="text-sm text-blue-700">
+              <MdInfo className="w-5 h-5 text-green-700 flex-shrink-0 mt-0.5" />
+              <div className="text-sm text-green-800">
                 <p className="font-medium mb-2">Información importante:</p>
                 <ul className="space-y-1 text-xs">
                   <li className="flex items-start space-x-1">
-                    <span className="text-blue-500 mt-1">•</span>
+                    <span className="text-green-600 mt-1">•</span>
                     <span>Solo se muestran cuentas con fondos suficientes para la inversión</span>
                   </li>
                   <li className="flex items-start space-x-1">
-                    <span className="text-blue-500 mt-1">•</span>
+                    <span className="text-green-600 mt-1">•</span>
                     <span>El débito se realizará al momento de confirmar la inversión</span>
                   </li>
                   <li className="flex items-start space-x-1">
-                    <span className="text-blue-500 mt-1">•</span>
+                    <span className="text-green-600 mt-1">•</span>
                     <span>Los fondos quedarán comprometidos hasta el vencimiento</span>
                   </li>
                 </ul>
@@ -196,15 +196,15 @@ const InvestmentAccountSelector = ({
 
           {/* Resumen de selección */}
           {selectedAccount && (
-            <div className="mt-3 p-3 bg-green-50 border border-green-200 rounded-lg">
+            <div className="mt-3 p-3 bg-green-50/80 border border-green-200/60 rounded-lg">
               <div className="flex items-center space-x-2">
-                <MdCheckCircle className="text-green-600 text-lg" />
+                <MdCheckCircle className="text-green-700 text-lg" />
                 <div className="text-sm">
-                  <span className="text-green-700">Cuenta seleccionada:</span>
-                  <span className="font-medium text-green-800 ml-2">
+                  <span className="text-green-800">Cuenta seleccionada:</span>
+                  <span className="font-medium text-green-900 ml-2">
                     {investmentAccounts.find(acc => acc.codigo === selectedAccount)?.tipoProducto}
                   </span>
-                  <span className="text-green-600 font-mono text-xs ml-2">
+                  <span className="text-green-700 font-mono text-xs ml-2">
                     ({investmentAccounts.find(acc => acc.codigo === selectedAccount)?.numeroFormateado})
                   </span>
                 </div>

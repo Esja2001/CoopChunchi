@@ -3,6 +3,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Import Chunchi Cooperative theme */
+@import './styles/chunchi-theme.css';
+
 /* Reset and base styles */
 * {
   box-sizing: border-box;

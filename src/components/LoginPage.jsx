@@ -5,7 +5,7 @@ import backgroundImage from "/public/assets/images/onu.jpg";
 import lasNaveslogo1 from "/public/assets/images/logolasnaves_c.png";
 
 const backgroundStyle = {
-  backgroundImage: `linear-gradient(135deg, rgba(25,47,71,0.35) 0%, rgba(40,70,102,0.30) 30%, rgba(55,93,133,0.25) 70%, rgba(70,116,164,0.20) 100%), url(${backgroundImage})`,
+  backgroundImage: `linear-gradient(135deg, rgba(20,83,45,0.35) 0%, rgba(22,101,52,0.30) 30%, rgba(34,119,68,0.25) 70%, rgba(46,125,75,0.20) 100%), url(${backgroundImage})`,
   backgroundSize: "cover",
   backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
@@ -303,13 +303,13 @@ const LoginPage = ({
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" style={backgroundStyle}>
+    <div className="min-h-screen relative overflow-hidden" style={{ ...backgroundStyle, backgroundColor: '#F5F9F6' }}>
       
       {/* Elementos decorativos sutiles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-blue-600/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-indigo-600/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }}></div>
-        <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-cyan-600/12 rounded-full blur-2xl animate-pulse" style={{ animationDelay: "4s" }}></div>
+        <div className="absolute top-20 left-10 w-32 h-32 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(20,83,45,0.1)' }}></div>
+        <div className="absolute bottom-20 right-10 w-40 h-40 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(180,83,9,0.08)', animationDelay: "2s" }}></div>
+        <div className="absolute top-1/2 left-1/4 w-24 h-24 rounded-full blur-2xl animate-pulse" style={{ backgroundColor: 'rgba(22,101,52,0.12)', animationDelay: "4s" }}></div>
       </div>
 
       <div className="min-h-screen flex relative z-10">
@@ -325,7 +325,7 @@ const LoginPage = ({
               <img
                 src={lasNaveslogo1}
                 alt="Las Naves - Cooperativa de Ahorro y Crédito"
-                className="h-16 w-auto object-contain filter drop-shadow-2xl transition-all duration-500"
+                className="h-24 w-auto object-contain filter drop-shadow-2xl transition-all duration-500"
               />
             </div>
 
@@ -334,9 +334,9 @@ const LoginPage = ({
               <h1 className="text-4xl font-extrabold leading-tight" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
                 Tu futuro financiero,
                 <br />
-                <span className="text-blue-300">a un clic de distancia.</span>
+                <span style={{ color: '#22c55e' }}>a un clic de distancia.</span>
               </h1>
-              <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full shadow-lg my-4"></div>
+              <div className="w-24 h-1 rounded-full shadow-lg my-4" style={{ background: 'linear-gradient(to right, #22c55e, #16a34a)' }}></div>
               <p className="text-lg leading-relaxed max-w-md" style={{ textShadow: '0 1px 5px rgba(0,0,0,0.5)' }}>
                 Bienvenido a nuestra plataforma digital. Accede de forma segura y gestiona tus finanzas con total confianza y facilidad.
               </p>
@@ -345,13 +345,13 @@ const LoginPage = ({
             {/* Features con nuevo estilo */}
             <div className="pt-6 space-y-4 relative z-10">
               {[
-                { text: "Transferencias rápidas y seguras", icon: "M13 10V3L4 14h7v7l9-11h-7z", color: "text-green-400" },
-                { text: "Consulta de saldos en tiempo real", icon: "M3 6a3 3 0 013-3h12a3 3 0 013 3v12a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm3-1a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1V6a1 1 0 00-1-1H6z", color: "text-cyan-300" },
-                { text: "Atención y soporte 24/7", icon: "M18.364 5.636a9 9 0 010 12.728M12 18a6 6 0 010-12 6 6 0 010 12z", color: "text-slate-500" },
+                { text: "Transferencias rápidas y seguras", icon: "M13 10V3L4 14h7v7l9-11h-7z", color: "#22c55e" },
+                { text: "Consulta de saldos en tiempo real", icon: "M3 6a3 3 0 013-3h12a3 3 0 013 3v12a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm3-1a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1V6a1 1 0 00-1-1H6z", color: "#16a34a" },
+                { text: "Atención y soporte 24/7", icon: "M18.364 5.636a9 9 0 010 12.728M12 18a6 6 0 010-12 6 6 0 010 12z", color: "#B45309" },
               ].map((feature, index) => (
                 <div key={index} className="flex items-center space-x-3 group">
                   <div className="w-8 h-8 bg-white/10 backdrop-blur-sm rounded-lg flex items-center justify-center border border-white/20 shadow-lg">
-                    <svg className={`w-5 h-5 ${feature.color}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ color: feature.color }}>
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={feature.icon} />
                     </svg>
                   </div>
@@ -371,17 +371,17 @@ const LoginPage = ({
           }`}>
             
             {/* Formulario compacto */}
-            <div className="backdrop-blur-xl bg-white/95 rounded-2xl p-6 shadow-2xl border border-white/50 relative overflow-hidden">
+            <div className="backdrop-blur-xl rounded-2xl p-6 shadow-2xl relative overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.95)', border: '1px solid rgba(255,255,255,0.5)' }}>
               
               {/* Efectos de brillo sutiles */}
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-transparent to-cyan-50/30 pointer-events-none rounded-2xl"></div>
-              <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600"></div>
+              <div className="absolute inset-0 pointer-events-none rounded-2xl" style={{ background: 'linear-gradient(135deg, rgba(245,249,246,0.5) 0%, transparent 50%, rgba(255,247,237,0.3) 100%)' }}></div>
+              <div className="absolute top-0 left-0 w-full h-0.5" style={{ background: 'linear-gradient(to right, #14532D, #22c55e, #16a34a)' }}></div>
 
               <div className="text-center mb-6 relative z-10">
                 <h2 className="text-2xl font-bold text-slate-800 mb-1">
                   Acceder a su cuenta
                 </h2>
-                <div className="w-12 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full mx-auto mb-2"></div>
+                <div className="w-12 h-0.5 rounded-full mx-auto mb-2" style={{ background: 'linear-gradient(to right, #14532D, #22c55e)' }}></div>
                 <p className="text-slate-600 text-xs font-medium">
                   Ingrese sus credenciales para continuar
                 </p>
@@ -423,7 +423,7 @@ const LoginPage = ({
                   </label>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg className="h-4 w-4 text-slate-500 group-focus-within:text-blue-600 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
+                      <svg className="h-4 w-4 text-slate-500 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor" style={{ color: formData.username ? '#14532D' : '#64748b' }}>
                         <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
                       </svg>
                     </div>
@@ -437,9 +437,15 @@ const LoginPage = ({
                       placeholder="Ingrese su usuario"
                       autoComplete="username"
                       disabled={isLoading}
-                      className={`block w-full pl-10 pr-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
+                      className={`block w-full pl-10 pr-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
                         errors.username ? "border-red-400 ring-2 ring-red-200" : "border-slate-300 hover:border-slate-400"
                       }`}
+                      style={{
+                        ...(document.activeElement === usernameRef.current && {
+                          borderColor: '#14532D',
+                          boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                        })
+                      }}
                     />
                   </div>
                   {errors.username && (
@@ -461,9 +467,12 @@ const LoginPage = ({
                           onBlockUser();
                         }
                       }}
-                      className={`text-blue-600 hover:text-blue-800 transition-colors duration-300 font-semibold hover:underline decoration-2 underline-offset-2 ${
+                      className={`transition-colors duration-300 font-semibold hover:underline decoration-2 underline-offset-2 ${
                         isLoading ? "opacity-50 cursor-not-allowed" : ""
                       }`}
+                      style={{ color: '#166534' }}
+                      onMouseEnter={(e) => e.target.style.color = '#14532D'}
+                      onMouseLeave={(e) => e.target.style.color = '#166534'}
                     >
                       Bloqueo de usuario
                     </a>
@@ -477,7 +486,7 @@ const LoginPage = ({
                   </label>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg className="h-4 w-4 text-slate-500 group-focus-within:text-blue-600 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
+                      <svg className="h-4 w-4 text-slate-500 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor" style={{ color: formData.password ? '#14532D' : '#64748b' }}>
                         <path d="M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z" />
                       </svg>
                     </div>
@@ -491,16 +500,28 @@ const LoginPage = ({
                       placeholder="Ingrese su contraseña"
                       autoComplete="current-password"
                       disabled={isLoading}
-                      className={`block w-full pl-10 pr-12 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
+                      className={`block w-full pl-10 pr-12 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
                         errors.password ? "border-red-400 ring-2 ring-red-200" : "border-slate-300 hover:border-slate-400"
                       }`}
+                      style={{
+                        ...(document.activeElement === passwordRef.current && {
+                          borderColor: '#14532D',
+                          boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                        })
+                      }}
                     />
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                       <button
                         type="button"
                         onClick={togglePasswordVisibility}
                         disabled={isLoading}
-                        className="text-slate-500 hover:text-slate-700 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed p-1 rounded-lg hover:bg-slate-100"
+                        className="transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed p-1 rounded-lg"
+                        style={{ 
+                          color: '#14532D',
+                          backgroundColor: showPassword ? 'rgba(20, 83, 45, 0.1)' : 'transparent'
+                        }}
+                        onMouseEnter={(e) => e.target.style.backgroundColor = 'rgba(20, 83, 45, 0.1)'}
+                        onMouseLeave={(e) => e.target.style.backgroundColor = showPassword ? 'rgba(20, 83, 45, 0.1)' : 'transparent'}
                       >
                         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                           {showPassword ? (
@@ -531,9 +552,12 @@ const LoginPage = ({
                           onForgotPassword();
                         }
                       }}
-                      className={`text-blue-600 hover:text-blue-800 transition-colors duration-300 font-semibold hover:underline decoration-2 underline-offset-2 ${
+                      className={`transition-colors duration-300 font-semibold hover:underline decoration-2 underline-offset-2 ${
                         isLoading ? "opacity-50 cursor-not-allowed" : ""
                       }`}
+                      style={{ color: '#166534' }}
+                      onMouseEnter={(e) => e.target.style.color = '#14532D'}
+                      onMouseLeave={(e) => e.target.style.color = '#166534'}
                     >
                       ¿Olvidó su contraseña?
                     </a>
@@ -549,7 +573,10 @@ const LoginPage = ({
                       type="checkbox"
                       checked={formData.rememberMe}
                       onChange={handleInputChange}
-                      className="h-3 w-3 text-blue-600 focus:ring-blue-500 border-slate-300 rounded"
+                      className="h-3 w-3 border-slate-300 rounded"
+                      style={{
+                        accentColor: '#14532D'
+                      }}
                     />
                     <label htmlFor="rememberMe" className="ml-2 text-xs font-medium text-slate-700">
                       Recordar mi usuario
@@ -562,7 +589,23 @@ const LoginPage = ({
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 hover:from-blue-700 hover:via-blue-800 hover:to-indigo-800 focus:outline-none focus:ring-4 focus:ring-blue-500/50 transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
+                    className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white focus:outline-none transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
+                    style={{
+                      background: 'linear-gradient(to right, #14532D, #166534, #22c55e)',
+                      boxShadow: isLoading ? 'none' : '0 4px 14px 0 rgba(20, 83, 45, 0.4)'
+                    }}
+                    onMouseEnter={(e) => {
+                      if (!isLoading) {
+                        e.target.style.background = 'linear-gradient(to right, #0f3a21, #14532D, #166534)';
+                        e.target.style.boxShadow = '0 6px 20px 0 rgba(20, 83, 45, 0.5)';
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (!isLoading) {
+                        e.target.style.background = 'linear-gradient(to right, #14532D, #166534, #22c55e)';
+                        e.target.style.boxShadow = '0 4px 14px 0 rgba(20, 83, 45, 0.4)';
+                      }
+                    }}
                   >
                     <div className="absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-transparent rounded-lg"></div>
                     
@@ -596,9 +639,12 @@ const LoginPage = ({
                         onSecurityQuestionsRegister();
                       }
                     }}
-                    className={`inline-flex items-center space-x-1 text-blue-600 hover:text-blue-800 transition-colors duration-300 font-semibold hover:underline decoration-2 underline-offset-2 ${
+                    className={`inline-flex items-center space-x-1 transition-colors duration-300 font-semibold hover:underline decoration-2 underline-offset-2 ${
                       isLoading ? "opacity-50 cursor-not-allowed" : ""
                     }`}
+                    style={{ color: '#166534' }}
+                    onMouseEnter={(e) => e.target.style.color = '#14532D'}
+                    onMouseLeave={(e) => e.target.style.color = '#166534'}
                   >
                     <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
@@ -626,9 +672,24 @@ const LoginPage = ({
                           onRegister();
                         }
                       }}
-                      className={`text-blue-600 hover:text-blue-800 transition-colors duration-300 font-semibold hover:underline decoration-2 underline-offset-2 ${
+                      className={`transition-colors duration-300 font-semibold hover:underline decoration-2 underline-offset-2 ${
                         isLoading ? "opacity-50 cursor-not-allowed" : ""
                       }`}
+                      style={{ 
+                        color: '#B45309',
+                        background: 'linear-gradient(to right, rgba(180, 83, 9, 0.1), rgba(255, 247, 237, 0.3))',
+                        padding: '2px 8px',
+                        borderRadius: '6px',
+                        border: '1px solid rgba(254, 215, 170, 0.5)'
+                      }}
+                      onMouseEnter={(e) => {
+                        e.target.style.color = '#92400e';
+                        e.target.style.background = 'linear-gradient(to right, rgba(180, 83, 9, 0.15), rgba(255, 247, 237, 0.5))';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.target.style.color = '#B45309';
+                        e.target.style.background = 'linear-gradient(to right, rgba(180, 83, 9, 0.1), rgba(255, 247, 237, 0.3))';
+                      }}
                     >
                       Regístrese aquí
                     </a>
@@ -637,13 +698,25 @@ const LoginPage = ({
 
                 {/* Enlaces de servicio compactos */}
                 <div className="flex justify-center space-x-4 text-xs pt-2">
-                  <a href="#" className="text-blue-600 hover:text-blue-800 font-semibold transition-colors duration-200 hover:underline decoration-2 underline-offset-2">
+                  <a href="#" 
+                     className="font-semibold transition-colors duration-200 hover:underline decoration-2 underline-offset-2"
+                     style={{ color: '#166534' }}
+                     onMouseEnter={(e) => e.target.style.color = '#14532D'}
+                     onMouseLeave={(e) => e.target.style.color = '#166534'}>
                     Ayuda
                   </a>
-                  <a href="#" className="text-blue-600 hover:text-blue-800 font-semibold transition-colors duration-200 hover:underline decoration-2 underline-offset-2">
+                  <a href="#" 
+                     className="font-semibold transition-colors duration-200 hover:underline decoration-2 underline-offset-2"
+                     style={{ color: '#166534' }}
+                     onMouseEnter={(e) => e.target.style.color = '#14532D'}
+                     onMouseLeave={(e) => e.target.style.color = '#166534'}>
                     Privacidad
                   </a>
-                  <a href="#" className="text-blue-600 hover:text-blue-800 font-semibold transition-colors duration-200 hover:underline decoration-2 underline-offset-2">
+                  <a href="#" 
+                     className="font-semibold transition-colors duration-200 hover:underline decoration-2 underline-offset-2"
+                     style={{ color: '#166534' }}
+                     onMouseEnter={(e) => e.target.style.color = '#14532D'}
+                     onMouseLeave={(e) => e.target.style.color = '#166534'}>
                     Términos
                   </a>
                 </div>
@@ -653,11 +726,11 @@ const LoginPage = ({
             {/* Footer compacto */}
             <div className="text-center">
               <div className="flex items-center justify-center space-x-2">
-                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full shadow-sm"></div>
+                <div className="w-1.5 h-1.5 rounded-full shadow-sm" style={{ backgroundColor: '#14532D' }}></div>
                 <p className="text-xs text-white font-semibold drop-shadow-md">
                   © 2024 Cooperativa Las Naves. Todos los derechos reservados.
                 </p>
-                <div className="w-1.5 h-1.5 bg-cyan-500 rounded-full shadow-sm"></div>
+                <div className="w-1.5 h-1.5 rounded-full shadow-sm" style={{ backgroundColor: '#22c55e' }}></div>
               </div>
             </div>
           </div>

@@ -45,7 +45,7 @@ const CancelComponent = ({ onComplete, errorMessage = 'Error en la transferencia
   };
 
   return (
-    <div className="w-full h-full bg-gradient-to-br from-red-50 via-orange-50 to-yellow-50 flex items-center justify-center relative overflow-hidden pl-8">
+    <div className="w-full h-full bg-gradient-to-br from-red-50 via-orange-50 to-yellow-50 flex items-center justify-center relative overflow-hidden pl-8" style={{ backgroundColor: '#F5F9F6' }}>
       {/* Partículas de fondo animadas */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(15)].map((_, i) => (

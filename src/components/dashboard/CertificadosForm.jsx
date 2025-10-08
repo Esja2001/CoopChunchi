@@ -75,20 +75,20 @@ const CertificadosForm = () => {
 
   // Vista de confirmación para consolidado
   const ConsolidadoConfirmation = () => (
-    <div className="min-h-full bg-blue-50">
+    <div className="min-h-full" style={{ backgroundColor: '#F5F9F6' }}>
       <div className="max-w-4xl mx-auto p-6">
         <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-emerald-500 to-teal-600 px-8 py-6">
+          <div className="bg-gradient-to-r from-emerald-800 to-green-800 px-8 py-6" style={{ backgroundColor: '#14532D' }}>
             <h1 className="text-2xl font-bold text-white">Certificado Bancario</h1>
             <p className="text-emerald-100">Confirmar detalles del certificado</p>
           </div>
 
           <div className="p-8">
             {/* Información del costo */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 flex items-start space-x-3">
-              <MdWarning className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-              <p className="text-blue-800">
+            <div className="rounded-lg p-4 mb-6 flex items-start space-x-3" style={{ backgroundColor: 'rgba(20, 83, 45, 0.05)', border: '1px solid rgba(20, 83, 45, 0.1)' }}>
+              <MdWarning className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: '#14532D' }} />
+              <p style={{ color: '#0F172A' }}>
                 Este documento tiene un costo de <strong>$2.59</strong> incluido IVA.
               </p>
             </div>
@@ -98,17 +98,17 @@ const CertificadosForm = () => {
               <div>
                 <h3 className="text-lg font-semibold text-gray-800 mb-4">Detalles del certificado</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="bg-gray-50 rounded-lg p-4" style={{ backgroundColor: '#F5F9F6' }}>
                     <label className="text-sm text-gray-600">Tipo</label>
                     <p className="font-semibold text-gray-800">Consolidado</p>
                   </div>
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="bg-gray-50 rounded-lg p-4" style={{ backgroundColor: '#F5F9F6' }}>
                     <label className="text-sm text-gray-600">Visualización</label>
                     <p className="font-semibold text-gray-800">
                       {formData.consolidado.tipoVisualizacion === 'saldo' ? 'En saldo' : 'En cifras'}
                     </p>
                   </div>
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="bg-gray-50 rounded-lg p-4" style={{ backgroundColor: '#F5F9F6' }}>
                     <label className="text-sm text-gray-600">Costo</label>
                     <p className="font-semibold text-gray-800">$2.59</p>
                   </div>
@@ -118,7 +118,7 @@ const CertificadosForm = () => {
               {/* Información de pago */}
               <div>
                 <h3 className="text-lg font-semibold text-gray-800 mb-4">Información de pago</h3>
-                <div className="bg-gray-50 rounded-lg p-4">
+                <div className="bg-gray-50 rounded-lg p-4" style={{ backgroundColor: '#F5F9F6' }}>
                   <p className="text-sm text-gray-600 mb-1">{userInfo.nombre}</p>
                   <p className="font-semibold text-gray-800">
                     Cuenta De Ahorros Nacional Nro. {formData.consolidado.cuentaPago}
@@ -127,13 +127,13 @@ const CertificadosForm = () => {
               </div>
 
               {/* Información de envío */}
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-start space-x-3">
-                <MdEmail className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+              <div className="rounded-lg p-4 flex items-start space-x-3" style={{ backgroundColor: 'rgba(20, 83, 45, 0.05)', border: '1px solid rgba(20, 83, 45, 0.1)' }}>
+                <MdEmail className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: '#14532D' }} />
                 <div>
-                  <p className="text-blue-800">
+                  <p style={{ color: '#0F172A' }}>
                     El documento se enviará al correo electrónico:
                   </p>
-                  <p className="font-semibold text-blue-900">{userInfo.email}</p>
+                  <p className="font-semibold" style={{ color: '#14532D' }}>{userInfo.email}</p>
                 </div>
               </div>
             </div>
@@ -148,7 +148,8 @@ const CertificadosForm = () => {
               </button>
               <button
                 onClick={handleConfirm}
-                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium transition-colors"
+                className="px-6 py-3 text-white rounded-lg font-medium transition-colors"
+                style={{ backgroundColor: '#166534' }}
               >
                 Continuar
               </button>
@@ -161,20 +162,20 @@ const CertificadosForm = () => {
 
   // Vista de confirmación para cuentas
   const CuentasConfirmation = () => (
-    <div className="min-h-full bg-blue-50">
+    <div className="min-h-full" style={{ backgroundColor: '#F5F9F6' }}>
       <div className="max-w-4xl mx-auto p-6">
         <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-emerald-500 to-teal-600 px-8 py-6">
+          <div className="bg-gradient-to-r from-emerald-800 to-green-800 px-8 py-6" style={{ backgroundColor: '#14532D' }}>
             <h1 className="text-2xl font-bold text-white">Certificado Bancario</h1>
             <p className="text-emerald-100">Confirmar detalles del certificado</p>
           </div>
 
           <div className="p-8">
             {/* Información del costo */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 flex items-start space-x-3">
-              <MdWarning className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-              <p className="text-blue-800">
+            <div className="rounded-lg p-4 mb-6 flex items-start space-x-3" style={{ backgroundColor: 'rgba(20, 83, 45, 0.05)', border: '1px solid rgba(20, 83, 45, 0.1)' }}>
+              <MdWarning className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: '#14532D' }} />
+              <p style={{ color: '#0F172A' }}>
                 Este documento tiene un costo de <strong>$2.59</strong> incluido IVA.
               </p>
             </div>
@@ -184,11 +185,11 @@ const CertificadosForm = () => {
               <div>
                 <h3 className="text-lg font-semibold text-gray-800 mb-4">Detalles del certificado</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="bg-gray-50 rounded-lg p-4" style={{ backgroundColor: '#F5F9F6' }}>
                     <label className="text-sm text-gray-600">Tipo</label>
                     <p className="font-semibold text-gray-800">Cuentas o Tarjetas</p>
                   </div>
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="bg-gray-50 rounded-lg p-4" style={{ backgroundColor: '#F5F9F6' }}>
                     <label className="text-sm text-gray-600">Visualización</label>
                     <p className="font-semibold text-gray-800">
                       {formData.cuentas.tipoVisualizacion === 'saldo' ? 'En saldo' : 'En cifras'}
@@ -196,7 +197,7 @@ const CertificadosForm = () => {
                   </div>
                 </div>
                 
-                <div className="mt-4 bg-gray-50 rounded-lg p-4">
+                <div className="mt-4 bg-gray-50 rounded-lg p-4" style={{ backgroundColor: '#F5F9F6' }}>
                   <label className="text-sm text-gray-600">Cuenta seleccionada</label>
                   <p className="font-semibold text-gray-800">
                     Cuenta De Ahorros Nacional Nro. {formData.cuentas.cuentaSeleccionada}
@@ -207,7 +208,7 @@ const CertificadosForm = () => {
               {/* Información de pago */}
               <div>
                 <h3 className="text-lg font-semibold text-gray-800 mb-4">Información de pago</h3>
-                <div className="bg-gray-50 rounded-lg p-4">
+                <div className="bg-gray-50 rounded-lg p-4" style={{ backgroundColor: '#F5F9F6' }}>
                   <p className="text-sm text-gray-600 mb-1">{userInfo.nombre}</p>
                   <p className="font-semibold text-gray-800">
                     Cuenta De Ahorros Nacional Nro. {formData.cuentas.cuentaPago}
@@ -216,13 +217,13 @@ const CertificadosForm = () => {
               </div>
 
               {/* Información de envío */}
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-start space-x-3">
-                <MdEmail className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+              <div className="rounded-lg p-4 flex items-start space-x-3" style={{ backgroundColor: 'rgba(20, 83, 45, 0.05)', border: '1px solid rgba(20, 83, 45, 0.1)' }}>
+                <MdEmail className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: '#14532D' }} />
                 <div>
-                  <p className="text-blue-800">
+                  <p style={{ color: '#0F172A' }}>
                     El documento se enviará al correo electrónico:
                   </p>
-                  <p className="font-semibold text-blue-900">{userInfo.email}</p>
+                  <p className="font-semibold" style={{ color: '#14532D' }}>{userInfo.email}</p>
                 </div>
               </div>
             </div>
@@ -237,7 +238,8 @@ const CertificadosForm = () => {
               </button>
               <button
                 onClick={handleConfirm}
-                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium transition-colors"
+                className="px-6 py-3 text-white rounded-lg font-medium transition-colors"
+                style={{ backgroundColor: '#166534' }}
               >
                 Continuar
               </button>
@@ -250,11 +252,11 @@ const CertificadosForm = () => {
 
   // Vista del formulario principal
   const FormView = () => (
-    <div className="min-h-full bg-blue-50">
+    <div className="min-h-full" style={{ backgroundColor: '#F5F9F6' }}>
       <div className="max-w-6xl mx-auto p-6">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+          <div className="w-16 h-16 bg-gradient-to-r from-emerald-800 to-green-800 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg" style={{ backgroundColor: '#14532D' }}>
             <MdDescription className="text-white text-3xl" />
           </div>
           <h1 className="text-4xl font-bold text-gray-800 mb-3">Certificados Bancarios</h1>
@@ -271,9 +273,14 @@ const CertificadosForm = () => {
                 onClick={() => setActiveTab('consolidado')}
                 className={`flex-1 px-6 py-4 text-center font-medium transition-colors ${
                   activeTab === 'consolidado'
-                    ? 'text-emerald-600 border-b-2 border-emerald-600 bg-emerald-50'
+                    ? 'border-b-2 bg-emerald-50'
                     : 'text-gray-500 hover:text-gray-700'
                 }`}
+                style={{ 
+                  color: activeTab === 'consolidado' ? '#14532D' : '',
+                  borderColor: activeTab === 'consolidado' ? '#14532D' : 'transparent',
+                  backgroundColor: activeTab === 'consolidado' ? 'rgba(20, 83, 45, 0.05)' : ''
+                }}
               >
                 Consolidado
               </button>
@@ -281,9 +288,14 @@ const CertificadosForm = () => {
                 onClick={() => setActiveTab('cuentas')}
                 className={`flex-1 px-6 py-4 text-center font-medium transition-colors ${
                   activeTab === 'cuentas'
-                    ? 'text-emerald-600 border-b-2 border-emerald-600 bg-emerald-50'
+                    ? 'border-b-2 bg-emerald-50'
                     : 'text-gray-500 hover:text-gray-700'
                 }`}
+                style={{ 
+                  color: activeTab === 'cuentas' ? '#14532D' : '',
+                  borderColor: activeTab === 'cuentas' ? '#14532D' : 'transparent',
+                  backgroundColor: activeTab === 'cuentas' ? 'rgba(20, 83, 45, 0.05)' : ''
+                }}
               >
                 Cuentas o Tarjetas
               </button>
@@ -292,9 +304,9 @@ const CertificadosForm = () => {
 
           <div className="p-8">
             {/* Información del costo */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8 flex items-start space-x-3">
-              <MdWarning className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-              <p className="text-blue-800">
+            <div className="rounded-lg p-4 mb-8 flex items-start space-x-3" style={{ backgroundColor: 'rgba(20, 83, 45, 0.05)', border: '1px solid rgba(20, 83, 45, 0.1)' }}>
+              <MdWarning className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: '#14532D' }} />
+              <p style={{ color: '#0F172A' }}>
                 Este documento tiene un costo de <strong>$2.59</strong> incluido IVA.
               </p>
             </div>
@@ -318,7 +330,8 @@ const CertificadosForm = () => {
                             value="saldo"
                             checked={formData.consolidado.tipoVisualizacion === 'saldo'}
                             onChange={(e) => handleInputChange('consolidado', 'tipoVisualizacion', e.target.value)}
-                            className="w-4 h-4 text-emerald-600 border-gray-300 focus:ring-emerald-500"
+                            className="w-4 h-4 border-gray-300 focus:ring-emerald-500"
+                            style={{ color: '#166534' }}
                           />
                           <span className="ml-2 text-gray-700">En saldo</span>
                         </label>
@@ -328,7 +341,8 @@ const CertificadosForm = () => {
                             value="cifras"
                             checked={formData.consolidado.tipoVisualizacion === 'cifras'}
                             onChange={(e) => handleInputChange('consolidado', 'tipoVisualizacion', e.target.value)}
-                            className="w-4 h-4 text-emerald-600 border-gray-300 focus:ring-emerald-500"
+                            className="w-4 h-4 border-gray-300 focus:ring-emerald-500"
+                            style={{ color: '#166534' }}
                           />
                           <span className="ml-2 text-gray-700">En cifras</span>
                         </label>
@@ -341,7 +355,8 @@ const CertificadosForm = () => {
                           type="checkbox"
                           checked={formData.consolidado.conoceTipos}
                           onChange={(e) => handleInputChange('consolidado', 'conoceTipos', e.target.checked)}
-                          className="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500"
+                          className="w-4 h-4 border-gray-300 rounded focus:ring-emerald-500"
+                          style={{ color: '#166534' }}
                         />
                         <span className="ml-2 text-sm text-gray-700">
                           Conoce sobre los tipos de visualización
@@ -370,7 +385,7 @@ const CertificadosForm = () => {
                       </select>
                     </div>
 
-                    <div className="bg-gray-50 rounded-lg p-4">
+                    <div className="bg-gray-50 rounded-lg p-4" style={{ backgroundColor: '#F5F9F6' }}>
                       <p className="text-sm text-gray-600 mb-1">Cuenta seleccionada</p>
                       <p className="font-semibold text-gray-800">
                         Cuenta De Ahorros Nacional Nro. {formData.consolidado.cuentaPago} | Saldo {formData.consolidado.saldoPago}
@@ -400,7 +415,8 @@ const CertificadosForm = () => {
                             value="saldo"
                             checked={formData.cuentas.tipoVisualizacion === 'saldo'}
                             onChange={(e) => handleInputChange('cuentas', 'tipoVisualizacion', e.target.value)}
-                            className="w-4 h-4 text-emerald-600 border-gray-300 focus:ring-emerald-500"
+                            className="w-4 h-4 border-gray-300 focus:ring-emerald-500"
+                            style={{ color: '#166534' }}
                           />
                           <span className="ml-2 text-gray-700">En saldo</span>
                         </label>
@@ -410,7 +426,8 @@ const CertificadosForm = () => {
                             value="cifras"
                             checked={formData.cuentas.tipoVisualizacion === 'cifras'}
                             onChange={(e) => handleInputChange('cuentas', 'tipoVisualizacion', e.target.value)}
-                            className="w-4 h-4 text-emerald-600 border-gray-300 focus:ring-emerald-500"
+                            className="w-4 h-4 border-gray-300 focus:ring-emerald-500"
+                            style={{ color: '#166534' }}
                           />
                           <span className="ml-2 text-gray-700">En cifras</span>
                         </label>
@@ -423,7 +440,8 @@ const CertificadosForm = () => {
                           type="checkbox"
                           checked={formData.cuentas.conoceTipos}
                           onChange={(e) => handleInputChange('cuentas', 'conoceTipos', e.target.checked)}
-                          className="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500"
+                          className="w-4 h-4 border-gray-300 rounded focus:ring-emerald-500"
+                          style={{ color: '#166534' }}
                         />
                         <span className="ml-2 text-sm text-gray-700">
                           Conoce sobre los tipos de visualización
@@ -469,7 +487,7 @@ const CertificadosForm = () => {
                       </select>
                     </div>
 
-                    <div className="bg-gray-50 rounded-lg p-4">
+                    <div className="bg-gray-50 rounded-lg p-4" style={{ backgroundColor: '#F5F9F6' }}>
                       <p className="text-sm text-gray-600 mb-1">Cuenta seleccionada para pago</p>
                       <p className="font-semibold text-gray-800">
                         Cuenta De Ahorros Nacional Nro. {formData.cuentas.cuentaPago} | Saldo {formData.cuentas.saldoPago}
@@ -484,7 +502,8 @@ const CertificadosForm = () => {
             <div className="flex justify-end mt-8">
               <button
                 onClick={handleContinue}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-lg font-medium transition-colors shadow-sm hover:shadow-md"
+                className="text-white px-8 py-3 rounded-lg font-medium transition-colors shadow-sm hover:shadow-md"
+                style={{ backgroundColor: '#166534' }}
               >
                 Continuar
               </button>

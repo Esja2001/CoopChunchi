@@ -443,46 +443,46 @@ const InternaTransferWindow = ({ openWindow }) => {
 
   // Vista principal optimizada para modal con fondos elegantes
   return (
-    <div className="min-h-full bg-blue-50">
+    <div className="min-h-full" style={{ backgroundColor: '#F5F9F6' }}>
       <div className="max-w-7xl mx-auto p-6">
         {/* Header Section */}
         <div className="text-center mb-8">
-          <div className="w-14 h-14 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg" style={{ backgroundColor: '#14532D' }}>
             <svg className="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
               <path d="M11,8C11,9.66 9.66,11 8,11C6.34,11 5,9.66 5,8C5,6.34 6.34,5 8,5C9.66,5 11,6.34 11,8M14,20H2V18C2,15.79 4.69,14 8,14C11.31,14 14,15.79 14,18V20M22,12V14H13V12H22M22,8V10H13V8H22M22,4V6H13V4H22Z" />
             </svg>
           </div>
-          <h1 className="text-3xl font-bold text-gray-800">Transferencias</h1>
+          <h1 className="text-3xl font-bold text-gray-900">Transferencias</h1>
         </div>
 
         {/* Opciones principales */}
         <div className="flex justify-center gap-4 mb-8">
           <button
             onClick={() => setCurrentView('newContact')}
-            className="flex items-center gap-3 px-5 py-2.5 bg-white rounded-lg shadow-md border border-gray-200 hover:shadow-lg hover:border-blue-400 transition-all duration-300"
+            className="flex items-center gap-3 px-5 py-2.5 bg-white rounded-lg shadow-md border border-gray-200 hover:shadow-lg hover:border-green-400 transition-all duration-300"
           >
-            <div className="w-9 h-9 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center shadow-md">
+            <div className="w-9 h-9 rounded-lg flex items-center justify-center shadow-md" style={{ backgroundColor: '#14532D' }}>
               <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M15,14C12.33,14 7,15.33 7,18V20H23V18C23,15.33 17.67,14 15,14M6,10V7H4V10H1V12H4V15H6V12H9V10M15,12A4,4 0 0,0 19,8A4,4 0 0,0 15,4A4,4 0 0,0 11,8A4,4 0 0,0 15,12Z" />
               </svg>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-gray-800">Nuevo Contacto</h3>
+              <h3 className="text-sm font-semibold text-gray-900">Nuevo Contacto</h3>
               <p className="text-xs text-gray-500">Añadir un beneficiario</p>
             </div>
           </button>
 
           <button
             onClick={() => setCurrentView('sameAccounts')}
-            className="flex items-center gap-3 px-5 py-2.5 bg-white rounded-lg shadow-md border border-gray-200 hover:shadow-lg hover:border-blue-400 transition-all duration-300"
+            className="flex items-center gap-3 px-5 py-2.5 bg-white rounded-lg shadow-md border border-gray-200 hover:shadow-lg hover:border-green-400 transition-all duration-300"
           >
-            <div className="w-9 h-9 bg-gradient-to-r from-gray-700 to-gray-800 rounded-lg flex items-center justify-center shadow-md">
+            <div className="w-9 h-9 bg-gray-500 rounded-lg flex items-center justify-center shadow-md">
               <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M5,6H23V18H5V6M14,9A3,3 0 0,1 17,12A3,3 0 0,1 14,15A3,3 0 0,1 11,12A3,3 0 0,1 14,9M9,8A2,2 0 0,1 7,10V14A2,2 0 0,1 9,16H19A2,2 0 0,1 21,14V10A2,2 0 0,1 19,8H9Z" />
               </svg>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-gray-800">Mis Cuentas</h3>
+              <h3 className="text-sm font-semibold text-gray-900">Mis Cuentas</h3>
               <p className="text-xs text-gray-500">Transferir entre propias</p>
             </div>
           </button>
@@ -491,8 +491,8 @@ const InternaTransferWindow = ({ openWindow }) => {
         {/* Área de contenido principal */}
         <div className="bg-white rounded-2xl shadow-xl border border-gray-200">
           {/* Header de la lista y búsqueda */}
-          <div className="px-6 py-4 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-gray-800">Mis Beneficiarios</h2>
+          <div className="px-6 py-4 bg-gray-100 border-b border-gray-200 flex items-center justify-between">
+            <h2 className="text-lg font-bold text-gray-900">Mis Beneficiarios</h2>
             <div className="w-1/3">
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -505,7 +505,7 @@ const InternaTransferWindow = ({ openWindow }) => {
                   placeholder="Buscar contacto..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                  className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors"
                 />
               </div>
             </div>
@@ -516,18 +516,18 @@ const InternaTransferWindow = ({ openWindow }) => {
             {loading ? (
               // Estado de carga
               <div className="p-10 text-center">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600 mx-auto mb-4"></div>
                 <p className="text-gray-600 text-sm">Cargando beneficiarios...</p>
               </div>
             ) : error ? (
               // Estado de error
               <div className="p-10 text-center">
-                <div className="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md mx-auto">
-                  <div className="text-red-600 mb-2 text-sm">⚠️ Error al cargar</div>
-                  <p className="text-red-700 mb-4 text-sm">{error}</p>
+                <div className="bg-red-100 border border-red-300 rounded-lg p-6 max-w-md mx-auto">
+                  <div className="text-red-800 mb-2 text-sm">⚠️ Error al cargar</div>
+                  <p className="text-red-800 mb-4 text-sm">{error}</p>
                   <button
                     onClick={handleRetry}
-                    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-colors text-sm"
+                    className="bg-red-700 hover:bg-red-800 text-white px-4 py-2 rounded-lg font-medium transition-colors text-sm"
                   >
                     Reintentar
                   </button>
@@ -544,7 +544,7 @@ const InternaTransferWindow = ({ openWindow }) => {
                     <div className="flex items-center space-x-4">
                       {/* Avatar */}
                       <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-md flex-shrink-0 shadow-md ${isCoopLasNaves(contact)
-                          ? 'bg-gradient-to-r from-blue-500 to-indigo-600'
+                          ? 'bg-green-700'
                           : 'bg-gradient-to-r from-gray-600 to-gray-700'
                         }`}>
                         {contact.avatar}
@@ -553,7 +553,7 @@ const InternaTransferWindow = ({ openWindow }) => {
                       {/* Información del contacto */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <p className="text-sm font-semibold text-gray-800 truncate group-hover:text-blue-600 transition-colors">
+                          <p className="text-sm font-semibold text-gray-800 truncate group-hover:text-green-600 transition-colors">
                             {contact.name}
                           </p>
                           <span className="text-xs text-gray-500 ml-4 flex-shrink-0 font-mono">
@@ -571,7 +571,8 @@ const InternaTransferWindow = ({ openWindow }) => {
                       <div className="flex items-center space-x-2 flex-shrink-0">
                         <button
                           onClick={(e) => { e.stopPropagation(); handleTransferToContact(contact); }}
-                          className="px-3 py-1.5 bg-blue-600 text-white text-xs font-medium rounded-md hover:bg-blue-700 transition-colors shadow-sm"
+                          className="px-3 py-1.5 text-white text-xs font-medium rounded-md hover:bg-green-700 transition-colors shadow-sm"
+                          style={{ backgroundColor: '#166534' }}
                           title="Transferir"
                         >
                           Transferir
@@ -601,7 +602,7 @@ const InternaTransferWindow = ({ openWindow }) => {
                                   onClick={() => handleEditContact(contact)}
                                   className="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-gray-100 flex items-center space-x-3"
                                 >
-                                  <svg className="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="currentColor"><path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z" /></svg>
+                                  <svg className="w-4 h-4 text-green-600" viewBox="0 0 24 24" fill="currentColor"><path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z" /></svg>
                                   <span>Editar</span>
                                 </button>
                                 <button
@@ -649,7 +650,7 @@ const InternaTransferWindow = ({ openWindow }) => {
 
           {/* Controles de paginación */}
           {paginationData.pagination.totalPages > 1 && (
-            <div className="px-6 py-3 bg-gray-50 border-t border-gray-200">
+            <div className="px-6 py-3 bg-gray-100 border-t border-gray-200">
               <div className="flex items-center justify-between">
                 <div className="text-xs text-gray-600">
                   Mostrando {paginationData.pagination.startIndex} - {paginationData.pagination.endIndex} de {paginationData.pagination.totalItems} beneficiarios
@@ -659,7 +660,7 @@ const InternaTransferWindow = ({ openWindow }) => {
                   <button
                     onClick={() => handlePageChange(currentPage - 1)}
                     disabled={!paginationData.pagination.hasPreviousPage}
-                    className="px-3 py-1.5 border border-gray-300 rounded-lg text-xs text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-3 py-1.5 border border-gray-300 rounded-lg text-xs text-gray-600 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     Anterior
                   </button>
@@ -670,8 +671,8 @@ const InternaTransferWindow = ({ openWindow }) => {
                         key={`page-${page}`}
                         onClick={() => handlePageChange(page)}
                         className={`px-3 py-1.5 rounded-lg text-xs transition-colors ${page === currentPage
-                            ? 'bg-blue-600 text-white font-semibold'
-                            : 'border border-gray-300 text-gray-600 hover:bg-gray-100'
+                            ? 'bg-green-600 text-white font-semibold'
+                            : 'border border-gray-300 text-gray-600 hover:bg-gray-200'
                           }`}
                       >
                         {page}
@@ -682,7 +683,7 @@ const InternaTransferWindow = ({ openWindow }) => {
                   <button
                     onClick={() => handlePageChange(currentPage + 1)}
                     disabled={!paginationData.pagination.hasNextPage}
-                    className="px-3 py-1.5 border border-gray-300 rounded-lg text-xs text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-3 py-1.5 border border-gray-300 rounded-lg text-xs text-gray-600 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     Siguiente
                   </button>

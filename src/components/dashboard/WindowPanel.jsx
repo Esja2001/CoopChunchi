@@ -132,16 +132,17 @@ const WindowPanel = ({
     >
       {/* Barra de título */}
       <div
-        className="bg-gray-50 border-b border-gray-200 px-4 py-3 cursor-move select-none flex items-center justify-between"
+        className="border-b px-4 py-2 cursor-move select-none flex items-center justify-between"
         onMouseDown={handleMouseDown}
+        style={{ backgroundColor: '#F5F9F6', borderColor: 'rgba(20, 83, 45, 0.1)' }}
       >
         <div className="flex items-center space-x-3">
-          <div className="w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
+          <div className="w-4 h-4 rounded-full flex items-center justify-center" style={{ backgroundColor: '#14532D' }}>
             <svg className="w-2 h-2 text-white" viewBox="0 0 24 24" fill="currentColor">
               <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
             </svg>
           </div>
-          <span className="font-semibold text-gray-800 text-sm">{window.title}</span>
+          <span className="font-semibold text-sm" style={{ color: '#14532D' }}>{window.title}</span>
         </div>
 
         {/* Controles de ventana */}
@@ -151,10 +152,13 @@ const WindowPanel = ({
               e.stopPropagation();
               onMinimize(window.id);
             }}
-            className="w-8 h-8 rounded-md hover:bg-gray-200 flex items-center justify-center transition-colors duration-150"
+            className="w-8 h-8 rounded-md flex items-center justify-center transition-colors duration-150"
+            style={{ color: '#14532D' }}
+            onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'rgba(20, 83, 45, 0.1)'}
+            onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
             title="Minimizar"
           >
-            <svg className="w-4 h-4 text-gray-500" viewBox="0 0 24 24" fill="currentColor">
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20,14H4V10H20"/>
             </svg>
           </button>
@@ -163,15 +167,18 @@ const WindowPanel = ({
               e.stopPropagation();
               onMaximize(window.id);
             }}
-            className="w-8 h-8 rounded-md hover:bg-gray-200 flex items-center justify-center transition-colors duration-150"
+            className="w-8 h-8 rounded-md flex items-center justify-center transition-colors duration-150"
+            style={{ color: '#14532D' }}
+            onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'rgba(20, 83, 45, 0.1)'}
+            onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
             title={window.isMaximized ? "Restaurar" : "Maximizar"}
           >
             {window.isMaximized ? (
-              <svg className="w-4 h-4 text-gray-500" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M4,8H8V4H20V16H16V20H4V8M16,8V14H18V6H10V8H16M6,12V18H14V12H6Z"/>
               </svg>
             ) : (
-              <svg className="w-4 h-4 text-gray-500" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M4,4H20V20H4V4M6,8V18H18V8H6Z"/>
               </svg>
             )}
@@ -181,10 +188,13 @@ const WindowPanel = ({
               e.stopPropagation();
               onClose(window.id);
             }}
-            className="w-8 h-8 rounded-md hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors duration-150"
+            className="w-8 h-8 rounded-md flex items-center justify-center transition-colors duration-150"
+            style={{ color: '#14532D' }}
+            onMouseOver={(e) => { e.currentTarget.style.backgroundColor = '#FECACA'; e.currentTarget.style.color = '#DC2626'; }}
+            onMouseOut={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#14532D'; }}
             title="Cerrar"
           >
-            <svg className="w-4 h-4 text-gray-500" viewBox="0 0 24 24" fill="currentColor">
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
             </svg>
           </button>
@@ -192,7 +202,7 @@ const WindowPanel = ({
       </div>
 
       {/* Contenido de la ventana */}
-      <div className="flex-1 overflow-auto bg-white" style={{ height: 'calc(100% - 52px)' }}>
+      <div className="flex-1 overflow-auto bg-white" style={{ height: 'calc(100% - 41px)' }}>
         {children}
       </div>
 
@@ -213,7 +223,8 @@ const WindowPanel = ({
             onMouseDown={(e) => handleResizeStart(e, 'bottom-left')}
           />
           <div
-            className="absolute bottom-0 right-0 w-2 h-2 cursor-se-resize resize-handle bg-gray-300 opacity-50 hover:opacity-100"
+            className="absolute bottom-0 right-0 w-3 h-3 cursor-se-resize resize-handle rounded-tl-full"
+            style={{ backgroundColor: 'rgba(20, 83, 45, 0.2)'}}
             onMouseDown={(e) => handleResizeStart(e, 'bottom-right')}
           />
 

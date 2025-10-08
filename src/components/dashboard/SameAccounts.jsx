@@ -468,10 +468,10 @@ const SameAccounts = ({ onBack, openWindow }) => {
   // Renderizar pantalla de éxito con colores coherentes
   if (currentStep === 'success') {
     return (
-      <div className="p-6 h-full bg-gradient-to-br from-slate-50 via-blue-50 to-sky-100 overflow-auto">
+      <div className="p-6 h-full bg-[#F5F9F6] overflow-auto">
         <div className="max-w-2xl mx-auto">
-          <div className="bg-white/90 border border-emerald-200/60 rounded-2xl p-8 text-center shadow-lg backdrop-blur-sm">
-            <div className="w-20 h-20 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/20">
+          <div className="bg-white border border-green-200/60 rounded-2xl p-8 text-center shadow-lg">
+            <div className="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-500/20">
               <svg className="w-10 h-10 text-white" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" />
               </svg>
@@ -480,41 +480,41 @@ const SameAccounts = ({ onBack, openWindow }) => {
             <div className="mb-4">
               <img src="/assets/images/logolasnaves_c.png" alt="Las Naves" className="mx-auto h-16" />
             </div>
-            <h2 className="text-2xl font-bold text-slate-800 mb-4">¡Transferencia Exitosa!</h2>
-            <p className="text-slate-600 mb-6">Tu transferencia entre cuentas propias se ha procesado correctamente</p>
+            <h2 className="text-2xl font-bold text-green-900 mb-4">¡Transferencia Exitosa!</h2>
+            <p className="text-gray-600 mb-6">Tu transferencia entre cuentas propias se ha procesado correctamente</p>
 
             {transferResult && (
-              <div className="bg-emerald-50/80 border border-emerald-200/60 rounded-xl p-4 mb-6 backdrop-blur-sm">
-                <h3 className="font-semibold text-slate-800 mb-3">Detalles de la transferencia</h3>
+              <div className="bg-green-50/80 border border-green-200/60 rounded-xl p-4 mb-6">
+                <h3 className="font-semibold text-green-900 mb-3">Detalles de la transferencia</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-emerald-700 font-medium">Monto:</span>
-                    <span className="text-emerald-700 font-bold">
+                    <span className="text-green-800 font-medium">Monto:</span>
+                    <span className="text-green-800 font-bold">
                       {formatCurrency(transferResult.transferencia?.monto)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-emerald-700 font-medium">De:</span>
-                    <span className="text-emerald-700">
+                    <span className="text-green-800 font-medium">De:</span>
+                    <span className="text-green-800">
                       {transferResult.transferencia?.cuentaOrigen}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-emerald-700 font-medium">Para:</span>
-                    <span className="text-emerald-700">
+                    <span className="text-green-800 font-medium">Para:</span>
+                    <span className="text-green-800">
                       {transferResult.transferencia?.cuentaDestino}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-emerald-700 font-medium">Descripción:</span>
-                    <span className="text-emerald-700">
+                    <span className="text-green-800 font-medium">Descripción:</span>
+                    <span className="text-green-800">
                       {transferResult.transferencia?.descripcion}
                     </span>
                   </div>
                   {transferResult.transferencia?.numeroReferencia && (
                     <div className="flex justify-between">
-                      <span className="text-emerald-700 font-medium">Referencia:</span>
-                      <span className="text-emerald-700 font-mono text-xs">
+                      <span className="text-green-800 font-medium">Referencia:</span>
+                      <span className="text-green-800 font-mono text-xs">
                         {transferResult.transferencia.numeroReferencia}
                       </span>
                     </div>
@@ -526,19 +526,19 @@ const SameAccounts = ({ onBack, openWindow }) => {
             <div className="space-y-3">
               <button
                 onClick={handlePrintReceipt}
-                className="w-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 font-medium py-3 px-6 rounded-xl transition-colors duration-200"
+                className="w-full bg-white border border-gray-200 hover:bg-gray-50 text-gray-800 font-medium py-3 px-6 rounded-xl transition-colors duration-200"
               >
                 Imprimir comprobante
               </button>
               <button
                 onClick={handleNewTransfer}
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 shadow-md shadow-blue-500/20"
+                className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 shadow-md shadow-green-500/20"
               >
                 Nueva Transferencia
               </button>
               <button
                 onClick={onBack}
-                className="w-full bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 font-medium py-3 px-6 rounded-xl transition-colors duration-300 backdrop-blur-sm"
+                className="w-full bg-gray-200/80 hover:bg-gray-300/80 text-gray-700 font-medium py-3 px-6 rounded-xl transition-colors duration-300"
               >
                 Regresar al Menú
               </button>
@@ -551,13 +551,13 @@ const SameAccounts = ({ onBack, openWindow }) => {
 
   // Renderizar formulario principal con diseño compacto
   return (
-    <div className="p-4 md:p-6 h-full bg-gray-50 overflow-auto">
+    <div className="p-4 md:p-6 h-full bg-[#F5F9F6] overflow-auto">
       <div className="max-w-2xl mx-auto">
         {/* Header con botón de regreso */}
         <div className="flex items-center mb-4">
           <button
             onClick={onBack}
-            className="flex items-center space-x-2 text-slate-500 hover:text-slate-700 transition-colors duration-200"
+            className="flex items-center space-x-2 text-gray-500 hover:text-gray-700 transition-colors duration-200"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
@@ -568,15 +568,15 @@ const SameAccounts = ({ onBack, openWindow }) => {
 
         {/* Título y Stepper */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-800">Transferencias entre Cuentas Propias</h1>
-          <p className="text-slate-500 mb-4">Transfiere dinero entre tus cuentas</p>
+          <h1 className="text-2xl font-bold text-green-900">Transferencias entre Cuentas Propias</h1>
+          <p className="text-gray-500 mb-4">Transfiere dinero entre tus cuentas</p>
 
           {/* Stepper */}
           <div className="flex items-center">
             {/* Paso 1 - ACTIVO */}
-            <div className="flex items-center text-blue-600">
-              <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</div>
-              <span className="ml-2 text-sm font-medium text-blue-600">Formulario</span>
+            <div className="flex items-center text-green-600">
+              <div className="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center font-bold text-sm">1</div>
+              <span className="ml-2 text-sm font-medium text-green-600">Formulario</span>
             </div>
 
             {/* Línea conectora 1-2 */}
@@ -609,9 +609,9 @@ const SameAccounts = ({ onBack, openWindow }) => {
                 value="same-bank"
                 checked={transferType === 'same-bank'}
                 onChange={(e) => handleTransferTypeChange(e.target.value)}
-                className="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500 focus:ring-2"
+                className="w-4 h-4 text-green-600 border-gray-300 focus:ring-green-500 focus:ring-2"
               />
-              <span className="ml-2 text-sm text-slate-800 font-medium">Cuentas prestatadas</span>
+              <span className="ml-2 text-sm text-gray-800 font-medium">Cuentas prestatadas</span>
             </label>
 
             <label className="flex items-center cursor-pointer">
@@ -621,9 +621,9 @@ const SameAccounts = ({ onBack, openWindow }) => {
                 value="other-banks"
                 checked={transferType === 'other-banks'}
                 onChange={(e) => handleTransferTypeChange(e.target.value)}
-                className="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500 focus:ring-2"
+                className="w-4 h-4 text-green-600 border-gray-300 focus:ring-green-500 focus:ring-2"
               />
-              <span className="ml-2 text-sm text-slate-800 font-medium">Cuentas en otros bancos</span>
+              <span className="ml-2 text-sm text-gray-800 font-medium">Cuentas en otros bancos</span>
             </label>
           </div>
         </div>
@@ -644,12 +644,12 @@ const SameAccounts = ({ onBack, openWindow }) => {
         {loading && (
           <div className="text-center py-12">
             <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
-              <svg className="animate-spin h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24">
+              <svg className="animate-spin h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
               </svg>
             </div>
-            <p className="text-slate-600">Cargando cuentas...</p>
+            <p className="text-gray-600">Cargando cuentas...</p>
           </div>
         )}
 
@@ -660,7 +660,7 @@ const SameAccounts = ({ onBack, openWindow }) => {
             {selectedFromAccount && selectedToAccount && (
               <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
                 <div className="flex items-center">
-                  <div className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-lg font-bold text-white mr-4">
+                  <div className="w-12 h-12 rounded-full bg-green-600 flex items-center justify-center text-lg font-bold text-white mr-4">
                     <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M5,6H23V18H5V6M14,9A3,3 0 0,1 17,12A3,3 0 0,1 14,15A3,3 0 0,1 11,12A3,3 0 0,1 14,9M9,8A2,2 0 0,1 7,10V14A2,2 0 0,1 9,16H19A2,2 0 0,1 21,14V10A2,2 0 0,1 19,8H9Z" />
                     </svg>
@@ -677,19 +677,19 @@ const SameAccounts = ({ onBack, openWindow }) => {
               <form onSubmit={handleSubmit} className="p-6 space-y-6">
                 {/* Ingresa los datos */}
                 <div className="border-t border-gray-200 pt-6">
-                  <h3 className="text-lg font-semibold text-slate-800 mb-4">Ingresa los datos</h3>
+                  <h3 className="text-lg font-semibold text-green-900 mb-4">Ingresa los datos</h3>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Cuenta de origen */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
                         Cuenta de origen
                       </label>
                       <select
                         name="fromAccount"
                         value={formData.fromAccount}
                         onChange={handleInputChange}
-                        className={`w-full px-4 py-2 bg-white border rounded-md text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-300 ${errors.fromAccount ? 'border-red-500' : 'border-slate-300'
+                        className={`w-full px-4 py-2 bg-white border rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.fromAccount ? 'border-red-500' : 'border-gray-300'
                           }`}
                       >
                         <option value="">Selecciona una opción</option>
@@ -706,7 +706,7 @@ const SameAccounts = ({ onBack, openWindow }) => {
 
                     {/* Cuenta de destino */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
                         Cuenta de destino
                       </label>
                       <select
@@ -714,7 +714,7 @@ const SameAccounts = ({ onBack, openWindow }) => {
                         value={formData.toAccount}
                         onChange={handleInputChange}
                         disabled={!formData.fromAccount}
-                        className={`w-full px-4 py-2 bg-white border rounded-md text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.toAccount ? 'border-red-500' : 'border-slate-300'
+                        className={`w-full px-4 py-2 bg-white border rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.toAccount ? 'border-red-500' : 'border-gray-300'
                           }`}
                       >
                         <option value="">
@@ -734,11 +734,11 @@ const SameAccounts = ({ onBack, openWindow }) => {
 
                   {/* Monto */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
                       Monto a transferir
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500">$</span>
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
                       <input
                         type="text"
                         name="amount"
@@ -746,7 +746,7 @@ const SameAccounts = ({ onBack, openWindow }) => {
                         onChange={handleInputChange}
                         placeholder="0.00"
                         disabled={!formData.fromAccount || !formData.toAccount}
-                        className={`w-full pl-7 pr-4 py-2 bg-white border rounded-md text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.amount ? 'border-red-500' : 'border-slate-300'
+                        className={`w-full pl-7 pr-4 py-2 bg-white border rounded-md text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.amount ? 'border-red-500' : 'border-gray-300'
                           }`}
                       />
                     </div>
@@ -757,7 +757,7 @@ const SameAccounts = ({ onBack, openWindow }) => {
 
                   {/* Descripción */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
                       Descripción
                     </label>
                     <input
@@ -767,7 +767,7 @@ const SameAccounts = ({ onBack, openWindow }) => {
                       onChange={handleInputChange}
                       placeholder="Transferencia entre cuentas propias"
                       maxLength="40"
-                      className={`w-full px-4 py-2 bg-white border rounded-md text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-300 ${errors.description ? 'border-red-500' : 'border-slate-300'
+                      className={`w-full px-4 py-2 bg-white border rounded-md text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.description ? 'border-red-500' : 'border-gray-300'
                         }`}
                     />
                     {errors.description && (
@@ -788,7 +788,7 @@ const SameAccounts = ({ onBack, openWindow }) => {
                       !formData.description ||
                       hasInsufficientFundsError()
                     }
-                    className="w-full md:w-auto flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-medium py-2 px-6 rounded-md transition-all duration-300 flex items-center justify-center"
+                    className="w-full md:w-auto flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white font-medium py-2 px-6 rounded-md transition-all duration-300 flex items-center justify-center"
                   >
                     {validatingFunds ? (
                       <>
@@ -805,7 +805,7 @@ const SameAccounts = ({ onBack, openWindow }) => {
                   <button
                     type="button"
                     onClick={onBack}
-                    className="w-full md:w-auto flex-1 bg-transparent border border-gray-300 hover:bg-gray-100 text-slate-800 font-medium py-2 px-6 rounded-md transition-colors duration-300"
+                    className="w-full md:w-auto flex-1 bg-transparent border border-gray-300 hover:bg-gray-100 text-gray-800 font-medium py-2 px-6 rounded-md transition-colors duration-300"
                     disabled={validatingFunds}
                   >
                     Cancelar
@@ -821,19 +821,19 @@ const SameAccounts = ({ onBack, openWindow }) => {
           <div className="bg-white rounded-lg border border-gray-200 shadow-sm">
             <div className="p-6">
               <div className="text-center">
-                <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-amber-600" viewBox="0 0 24 24" fill="currentColor">
+                <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-8 h-8 text-yellow-600" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z" />
                   </svg>
                 </div>
-                <h3 className="text-lg font-semibold text-slate-800 mb-2">
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">
                   Funcionalidad en desarrollo
                 </h3>
-                <p className="text-slate-600 mb-4">
+                <p className="text-gray-600 mb-4">
                   Las transferencias entre cuentas de diferentes bancos estarán disponibles próximamente.
                 </p>
-                <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-left">
-                  <p className="text-xs text-amber-700">
+                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 text-left">
+                  <p className="text-xs text-yellow-800">
                     <strong>Próximamente:</strong> Podrás transferir entre tus cuentas de Las Naves y otros bancos del sistema financiero.
                   </p>
                 </div>

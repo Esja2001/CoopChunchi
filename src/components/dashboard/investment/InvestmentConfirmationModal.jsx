@@ -422,8 +422,8 @@ const InvestmentConfirmationModal = ({
               </div>
 
               {/* Proyección de ganancias */}
-              <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-xl">
-                <h4 className="font-semibold text-blue-800 mb-3 flex items-center">
+              <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl">
+                <h4 className="font-semibold text-green-800 mb-3 flex items-center">
                   <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M7,10L12,15L17,10H7Z"/>
                   </svg>
@@ -432,24 +432,24 @@ const InvestmentConfirmationModal = ({
                 
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-blue-700">Intereses brutos:</span>
-                    <span className="font-semibold text-blue-800">
+                    <span className="text-green-700">Intereses brutos:</span>
+                    <span className="font-semibold text-green-800">
                       +{formatCurrency(investmentResult?.data?.inversion?.interes || 0)}
                     </span>
                   </div>
                   
                   {investmentResult?.data?.inversion?.retencion > 0 && (
                     <div className="flex justify-between">
-                      <span className="text-blue-700">Retención:</span>
+                      <span className="text-green-700">Retención:</span>
                       <span className="font-semibold text-red-600">
                         -{formatCurrency(investmentResult?.data?.inversion?.retencion || 0)}
                       </span>
                     </div>
                   )}
                   
-                  <div className="flex justify-between items-center pt-2 border-t border-blue-200">
-                    <span className="text-blue-700 font-semibold">Total a recibir:</span>
-                    <span className="font-bold text-blue-900 text-lg">
+                  <div className="flex justify-between items-center pt-2 border-t border-green-200">
+                    <span className="text-green-700 font-semibold">Total a recibir:</span>
+                    <span className="font-bold text-green-900 text-lg">
                       {formatCurrency(investmentResult?.data?.inversion?.montoRecibir || 0)}
                     </span>
                   </div>
@@ -479,7 +479,7 @@ const InvestmentConfirmationModal = ({
                 <button
                   onClick={generateInvestmentPDF}
                   disabled={isGeneratingPdf}
-                  className="w-full flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium py-3 px-4 rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                  className="w-full flex items-center justify-center space-x-2 bg-gray-700 hover:bg-gray-800 disabled:bg-gray-400 text-white font-medium py-3 px-4 rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
                 >
                   {isGeneratingPdf ? (
                     <>

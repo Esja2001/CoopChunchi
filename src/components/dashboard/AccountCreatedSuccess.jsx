@@ -25,7 +25,7 @@ const AccountCreatedSuccess = ({
   };
 
   return (
-    <div className="p-4 md:p-6 h-full bg-gray-50 overflow-auto">
+    <div className="p-4 md:p-6 h-full bg-[#F5F9F6] overflow-auto">
       <div className="max-w-2xl mx-auto">
         
         {/* Header con icono de éxito */}
@@ -46,7 +46,7 @@ const AccountCreatedSuccess = ({
           <div className="p-6">
             {/* Información del beneficiario */}
             <div className="flex items-center mb-6">
-              <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-xl font-bold text-blue-600 mr-4">
+              <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center text-xl font-bold text-green-800 mr-4">
                 {beneficiaryData.avatar || beneficiaryData.name?.charAt(0).toUpperCase()}
               </div>
               <div>
@@ -86,7 +86,7 @@ const AccountCreatedSuccess = ({
                     </span>
                   )}
                   {!isInternalAccount && (
-                    <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 mt-2">
+                    <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800 mt-2">
                       <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                       </svg>
@@ -118,7 +118,7 @@ const AccountCreatedSuccess = ({
               {/* Botón principal: Transferir a esta cuenta */}
               <button
                 onClick={handleTransfer}
-                className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-4 px-6 rounded-lg transition-all duration-300 flex items-center justify-center space-x-3 shadow-sm hover:shadow-md"
+                className="w-full bg-[#166534] hover:bg-[#14532D] text-white font-medium py-4 px-6 rounded-lg transition-all duration-300 flex items-center justify-center space-x-3 shadow-sm hover:shadow-md"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
@@ -133,17 +133,17 @@ const AccountCreatedSuccess = ({
               <div className={`p-4 rounded-lg border-l-4 ${
                 isInternalAccount 
                   ? 'bg-green-50 border-green-400' 
-                  : 'bg-blue-50 border-blue-400'
+                  : 'bg-gray-50 border-gray-400'
               }`}>
                 <div className="flex items-start">
                   <svg className={`w-5 h-5 mt-0.5 mr-3 ${
-                    isInternalAccount ? 'text-green-600' : 'text-blue-600'
+                    isInternalAccount ? 'text-green-600' : 'text-gray-600'
                   }`} fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd"></path>
                   </svg>
                   <div>
                     <p className={`text-sm font-medium ${
-                      isInternalAccount ? 'text-green-800' : 'text-blue-800'
+                      isInternalAccount ? 'text-green-800' : 'text-gray-800'
                     }`}>
                       {isInternalAccount 
                         ? 'Transferencia Interna - Las Naves' 
@@ -151,7 +151,7 @@ const AccountCreatedSuccess = ({
                       }
                     </p>
                     <p className={`text-xs mt-1 ${
-                      isInternalAccount ? 'text-green-700' : 'text-blue-700'
+                      isInternalAccount ? 'text-green-700' : 'text-gray-700'
                     }`}>
                       {isInternalAccount 
                         ? 'Procesamiento inmediato, sin comisiones adicionales'

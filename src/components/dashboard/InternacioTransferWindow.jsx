@@ -107,24 +107,24 @@ const InternacioTransferWindow = () => {
 
   if (showSuccess) {
     return (
-      <div className="p-6 h-full bg-gradient-to-br from-purple-50 to-purple-100 overflow-auto">
+      <div className="p-6 h-full bg-[#F5F9F6] overflow-auto">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-white rounded-2xl p-8 shadow-lg border border-purple-200 text-center">
-            <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="bg-white rounded-2xl p-8 shadow-lg border border-green-200 text-center">
+            <div className="w-20 h-20 bg-[#166534] rounded-full flex items-center justify-center mx-auto mb-6">
               <svg className="w-10 h-10 text-white" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z"/>
               </svg>
             </div>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">¡Transferencia Internacional Enviada!</h2>
             <p className="text-gray-600 mb-6">Tu transferencia será procesada en 2-5 días hábiles</p>
-            <div className="bg-purple-50 rounded-lg p-4 mb-6">
-              <p className="text-sm text-purple-800">
+            <div className="bg-green-50 rounded-lg p-4 mb-6">
+              <p className="text-sm text-green-800">
                 <strong>Monto:</strong> ${parseFloat(formData.amount || 0).toFixed(2)} USD
               </p>
-              <p className="text-sm text-purple-800">
+              <p className="text-sm text-green-800">
                 <strong>Beneficiario:</strong> {formData.beneficiaryName}
               </p>
-              <p className="text-sm text-purple-800">
+              <p className="text-sm text-green-800">
                 <strong>País:</strong> {selectedCountry?.name}
               </p>
             </div>
@@ -135,18 +135,18 @@ const InternacioTransferWindow = () => {
   }
 
   return (
-    <div className="p-6 h-full bg-gradient-to-br from-purple-50 to-purple-100 overflow-auto">
+    <div className="p-6 h-full bg-[#F5F9F6] overflow-auto">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
-          <div className="w-20 h-20 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+          <div className="w-20 h-20 bg-gradient-to-r from-[#166534] to-[#14532D] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
             <span className="text-white text-3xl">🌍</span>
           </div>
           <h1 className="text-4xl font-bold text-gray-800 mb-3">Transferencias Internacionales</h1>
           <p className="text-gray-600 text-lg">Envía dinero al extranjero de forma segura</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg border border-purple-200 overflow-hidden">
-          <div className="bg-purple-50 px-6 py-4 border-b border-purple-200">
+        <div className="bg-white rounded-2xl shadow-lg border border-green-200 overflow-hidden">
+          <div className="bg-green-50 px-6 py-4 border-b border-green-200">
             <h2 className="text-xl font-bold text-gray-800">Nueva Transferencia Internacional</h2>
           </div>
 
@@ -161,7 +161,7 @@ const InternacioTransferWindow = () => {
                 value={formData.fromAccount}
                 onChange={handleInputChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
               >
                 <option value="">Selecciona cuenta de origen</option>
                 {ownAccounts.map((account) => (
@@ -182,7 +182,7 @@ const InternacioTransferWindow = () => {
                 value={formData.country}
                 onChange={handleInputChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
               >
                 <option value="">Selecciona el país</option>
                 {countries.map((country) => (
@@ -209,7 +209,7 @@ const InternacioTransferWindow = () => {
                   onChange={handleInputChange}
                   placeholder="Nombre completo del banco"
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
               </div>
 
@@ -225,7 +225,7 @@ const InternacioTransferWindow = () => {
                   onChange={handleInputChange}
                   placeholder="Ej: ABCDUS33XXX"
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
               </div>
             </div>
@@ -246,7 +246,7 @@ const InternacioTransferWindow = () => {
                   onChange={handleInputChange}
                   placeholder="Número de cuenta del beneficiario"
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
               </div>
 
@@ -262,7 +262,7 @@ const InternacioTransferWindow = () => {
                   onChange={handleInputChange}
                   placeholder="Nombre completo tal como aparece en la cuenta"
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
               </div>
 
@@ -278,7 +278,7 @@ const InternacioTransferWindow = () => {
                   placeholder="Dirección completa del beneficiario"
                   rows="3"
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none"
                 />
               </div>
             </div>
@@ -300,7 +300,7 @@ const InternacioTransferWindow = () => {
                   min="0.01"
                   max={selectedFromAccount?.balance || 999999}
                   required
-                  className="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
               </div>
               {selectedFromAccount && (
@@ -309,11 +309,11 @@ const InternacioTransferWindow = () => {
                 </p>
               )}
               {exchangeRate && formData.amount && (
-                <div className="mt-2 p-3 bg-purple-50 rounded-lg border border-purple-200">
-                  <p className="text-sm text-purple-800">
+                <div className="mt-2 p-3 bg-green-50 rounded-lg border border-green-200">
+                  <p className="text-sm text-green-800">
                     <strong>Tasa de cambio:</strong> 1 USD = {(1/exchangeRate).toFixed(4)} {formData.currency}
                   </p>
-                  <p className="text-sm text-purple-800">
+                  <p className="text-sm text-green-800">
                     <strong>El beneficiario recibirá:</strong> {(parseFloat(formData.amount) / exchangeRate).toFixed(2)} {formData.currency}
                   </p>
                 </div>
@@ -330,7 +330,7 @@ const InternacioTransferWindow = () => {
                 value={formData.purpose}
                 onChange={handleInputChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
               >
                 <option value="">Selecciona el propósito</option>
                 {purposes.map((purpose, index) => (
@@ -353,7 +353,7 @@ const InternacioTransferWindow = () => {
                 onChange={handleInputChange}
                 placeholder="correo@ejemplo.com"
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
               />
             </div>
 
@@ -375,12 +375,12 @@ const InternacioTransferWindow = () => {
 
             {/* Resumen */}
             {formData.fromAccount && formData.amount && formData.beneficiaryName && selectedCountry && (
-              <div className="bg-purple-50 rounded-lg p-4 border border-purple-200">
+              <div className="bg-green-50 rounded-lg p-4 border border-green-200">
                 <h3 className="font-medium text-gray-800 mb-3">Resumen de la Transferencia</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Monto a enviar:</span>
-                    <span className="font-bold text-purple-600">${parseFloat(formData.amount).toFixed(2)} USD</span>
+                    <span className="font-bold text-green-600">${parseFloat(formData.amount).toFixed(2)} USD</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Comisión:</span>
@@ -394,10 +394,10 @@ const InternacioTransferWindow = () => {
                     <span className="text-gray-600">IVA:</span>
                     <span className="font-medium">$4.80</span>
                   </div>
-                  <hr className="border-purple-200"/>
+                  <hr className="border-green-200"/>
                   <div className="flex justify-between">
                     <span className="text-gray-800 font-medium">Total a debitar:</span>
-                    <span className="font-bold text-purple-600">${(parseFloat(formData.amount || 0) + 44.80).toFixed(2)} USD</span>
+                    <span className="font-bold text-green-600">${(parseFloat(formData.amount || 0) + 44.80).toFixed(2)} USD</span>
                   </div>
                   {exchangeRate && (
                     <div className="flex justify-between">
@@ -437,7 +437,7 @@ const InternacioTransferWindow = () => {
                 type="button"
                 disabled={isProcessing || !formData.fromAccount || !formData.country || !formData.bankName || !formData.swiftCode || !formData.accountNumber || !formData.beneficiaryName || !formData.amount || !formData.purpose}
                 onClick={handleSubmit}
-                className="flex-1 bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-medium py-3 px-6 rounded-lg transition-colors flex items-center justify-center"
+                className="flex-1 bg-gradient-to-r from-[#166534] to-[#14532D] hover:from-green-600 hover:to-green-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-medium py-3 px-6 rounded-lg transition-colors flex items-center justify-center"
               >
                 {isProcessing ? (
                   <>

@@ -329,12 +329,25 @@ const InvestmentProductForm = () => {
 
   // Vista principal (lista de inversiones)
   return (
-    <div className="min-h-full bg-blue-50">
+    <div className="min-h-full bg-[#F5F9F6]">
       <div className="max-w-7xl mx-auto p-6">
         {/* Header Section */}
         <div className="text-center mb-10">
-          <div className="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <span className="text-white text-3xl font-bold">📈</span>
+          <div className="w-16 h-16 bg-[#14532D] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <svg
+              className="w-8 h-8 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+              />
+            </svg>
           </div>
           <h1 className="text-4xl font-bold text-gray-800 mb-3"> Mis Inversiones</h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -363,14 +376,14 @@ const InvestmentProductForm = () => {
               <button 
                 onClick={handleStartSimulator}
                 disabled={plazosLoading}
-                className="flex items-center justify-center space-x-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-all shadow-sm hover:shadow-md disabled:opacity-50"
+                className="flex items-center justify-center space-x-2 bg-[#166534] hover:bg-[#14532D] text-white px-6 py-3 rounded-lg font-medium transition-all shadow-sm hover:shadow-md disabled:opacity-50"
               >
                 <MdCalculate className="text-lg" />
                 <span>{plazosLoading ? 'Cargando...' : 'Simulador de Inversión'}</span>
               </button>
               <button 
                 onClick={loadInvestmentTypes}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-medium transition-all shadow-sm hover:shadow-md"
+                className="bg-[#166534] hover:bg-[#14532D] text-white px-6 py-3 rounded-lg font-medium transition-all shadow-sm hover:shadow-md"
               >
                 {typesLoading ? 'Cargando...' : 'Explorar Opciones de Inversión'}
               </button>

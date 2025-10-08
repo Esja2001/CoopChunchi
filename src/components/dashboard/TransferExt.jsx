@@ -582,10 +582,10 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
   // Renderizar pantalla de éxito
   if (currentStep === 'success') {
     return (
-      <div className="p-6 h-full bg-gradient-to-br from-slate-50 via-blue-50 to-sky-100 overflow-auto">
+      <div className="p-6 h-full bg-[#F5F9F6] overflow-auto">
         <div className="max-w-2xl mx-auto">
-          <div className="bg-white/90 border border-emerald-200/60 rounded-2xl p-8 text-center shadow-lg backdrop-blur-sm">
-            <div className="w-20 h-20 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/20">
+          <div className="bg-white border border-green-200/60 rounded-2xl p-8 text-center shadow-lg">
+            <div className="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-500/20">
               <svg className="w-10 h-10 text-white" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" />
               </svg>
@@ -594,47 +594,47 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
             <div className="mb-4">
               <img src="/assets/images/logolasnaves_c.png" alt="Las Naves" className="mx-auto h-16" />
             </div>
-            <h2 className="text-2xl font-bold text-slate-800 mb-4">¡Transferencia Exitosa!</h2>
-            <p className="text-slate-600 mb-6">Tu transferencia interbancaria se ha procesado correctamente</p>
+            <h2 className="text-2xl font-bold text-green-900 mb-4">¡Transferencia Exitosa!</h2>
+            <p className="text-gray-600 mb-6">Tu transferencia interbancaria se ha procesado correctamente</p>
 
             {transferResult && (
-              <div className="bg-emerald-50/80 border border-emerald-200/60 rounded-xl p-4 mb-6 backdrop-blur-sm">
-                <h3 className="font-semibold text-slate-800 mb-3">Detalles de la transferencia</h3>
+              <div className="bg-green-50/80 border border-green-200/60 rounded-xl p-4 mb-6">
+                <h3 className="font-semibold text-green-900 mb-3">Detalles de la transferencia</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-emerald-700 font-medium">Monto:</span>
-                    <span className="text-emerald-700 font-bold">
+                    <span className="text-green-800 font-medium">Monto:</span>
+                    <span className="text-green-800 font-bold">
                       {formatCurrency(transferResult.transferencia?.monto)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-emerald-700 font-medium">Para:</span>
-                    <span className="text-emerald-700">
+                    <span className="text-green-800 font-medium">Para:</span>
+                    <span className="text-green-800">
                       {transferData?.beneficiario?.name}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-emerald-700 font-medium">Banco destino:</span>
-                    <span className="text-emerald-700">
+                    <span className="text-green-800 font-medium">Banco destino:</span>
+                    <span className="text-green-800">
                       {transferData?.beneficiario?.bank}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-emerald-700 font-medium">Cuenta destino:</span>
-                    <span className="text-emerald-700">
+                    <span className="text-green-800 font-medium">Cuenta destino:</span>
+                    <span className="text-green-800">
                       {transferResult.transferencia?.cuentaDestino}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-emerald-700 font-medium">Descripción:</span>
-                    <span className="text-emerald-700">
+                    <span className="text-green-800 font-medium">Descripción:</span>
+                    <span className="text-green-800">
                       {transferResult.transferencia?.descripcion}
                     </span>
                   </div>
                   {transferResult.transferencia?.numeroReferencia && (
                     <div className="flex justify-between">
-                      <span className="text-emerald-700 font-medium">Referencia:</span>
-                      <span className="text-emerald-700 font-mono text-xs">
+                      <span className="text-green-800 font-medium">Referencia:</span>
+                      <span className="text-green-800 font-mono text-xs">
                         {transferResult.transferencia.numeroReferencia}
                       </span>
                     </div>
@@ -646,19 +646,19 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
             <div className="space-y-3">
               <button
                 onClick={handlePrintReceipt}
-                className="w-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 font-medium py-3 px-6 rounded-xl transition-colors duration-200"
+                className="w-full bg-white border border-gray-200 hover:bg-gray-50 text-gray-800 font-medium py-3 px-6 rounded-xl transition-colors duration-200"
               >
                 Imprimir comprobante
               </button>
               <button
                 onClick={handleNewTransfer}
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 shadow-md shadow-blue-500/20"
+                className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 shadow-md shadow-green-500/20"
               >
                 Nueva Transferencia
               </button>
               <button
                 onClick={onBack}
-                className="w-full bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 font-medium py-3 px-6 rounded-xl transition-colors duration-300 backdrop-blur-sm"
+                className="w-full bg-gray-200/80 hover:bg-gray-300/80 text-gray-700 font-medium py-3 px-6 rounded-xl transition-colors duration-300"
               >
                 Regresar al Menú
               </button>
@@ -671,13 +671,13 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
 
   // Renderizar formulario principal
   return (
-    <div className="p-4 md:p-6 h-full bg-gray-50 overflow-auto">
+    <div className="p-4 md:p-6 h-full bg-[#F5F9F6] overflow-auto">
       <div className="max-w-2xl mx-auto">
         {/* Header con botón de regreso */}
         <div className="flex items-center mb-4">
           <button
             onClick={onBack}
-            className="flex items-center space-x-2 text-slate-500 hover:text-slate-700 transition-colors duration-200"
+            className="flex items-center space-x-2 text-gray-500 hover:text-gray-700 transition-colors duration-200"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
@@ -688,14 +688,14 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
 
         {/* Título y Stepper */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-800">Transferencia Externa</h1>
+          <h1 className="text-2xl font-bold text-green-900">Transferencia Externa</h1>
 
           {/* Stepper */}
           <div className="flex items-center">
             {/* Paso 1 - ACTIVO */}
-            <div className="flex items-center text-blue-600">
-              <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</div>
-              <span className="ml-2 text-sm font-medium text-blue-600">Formulario</span>
+            <div className="flex items-center text-green-600">
+              <div className="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center font-bold text-sm">1</div>
+              <span className="ml-2 text-sm font-medium text-green-600">Formulario</span>
             </div>
 
             {/* Línea conectora 1-2 */}
@@ -734,12 +734,12 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
         {loading && (
           <div className="text-center py-12">
             <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
-              <svg className="animate-spin h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24">
+              <svg className="animate-spin h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
               </svg>
             </div>
-            <p className="text-slate-600">Cargando datos...</p>
+            <p className="text-gray-600">Cargando datos...</p>
           </div>
         )}
 
@@ -765,7 +765,7 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
               <form onSubmit={handleSubmit} className="p-6 space-y-6">
                 {/* Cuenta de destino */}
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
                     Cuenta de destino
                   </label>
                   <select
@@ -773,8 +773,8 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
                     value={formData.beneficiary}
                     onChange={handleInputChange}
                     disabled={beneficiaries.length === 0 || Boolean(lockedBeneficiaryId)}
-                    className={`w-full px-4 py-2 bg-white border rounded-md text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.beneficiary ? 'border-red-500' : 'border-slate-300'
-                      } ${preselectedContact || lockedBeneficiaryId ? 'border-blue-400 bg-blue-50/20' : ''}`}
+                    className={`w-full px-4 py-2 bg-white border rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.beneficiary ? 'border-red-500' : 'border-gray-300'
+                      } ${preselectedContact || lockedBeneficiaryId ? 'border-green-400 bg-green-50/20' : ''}`}
                   >
                     <option value="">
                       {beneficiaries.length === 0
@@ -792,9 +792,9 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
                     <p className="text-red-500 text-sm mt-1 font-medium">{errors.beneficiary}</p>
                   )}
                   {beneficiaries.length === 0 && (
-                    <div className="mt-2 p-3 bg-amber-50 border border-amber-200 rounded-lg">
-                      <p className="text-sm text-amber-700">
-                        � Necesitas tener beneficiarios de otros bancos registrados para realizar transferencias interbancarias
+                    <div className="mt-2 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <p className="text-sm text-yellow-800">
+                        💡 Necesitas tener beneficiarios de otros bancos registrados para realizar transferencias interbancarias
                       </p>
                     </div>
                   )}
@@ -804,7 +804,7 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
                   <button
                     type="button"
                     onClick={handleAddAccount}
-                    className="flex items-center text-blue-600 hover:text-blue-700 text-sm font-medium transition-colors duration-200"
+                    className="flex items-center text-green-600 hover:text-green-700 text-sm font-medium transition-colors duration-200"
                   >
                     <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 1H5C3.89 1 3 1.89 3 3V21C3 22.11 3.89 23 5 23H19C20.11 23 21 22.11 21 21V9M19 9H14V4H5V21H19V9Z" />
@@ -812,7 +812,7 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
                     Agregar cuenta de destino
                   </button>
                   {formData.beneficiary === '' && !lockedBeneficiaryId && (
-                    <p className="text-xs text-amber-600 mt-1">
+                    <p className="text-xs text-yellow-700 mt-1">
                       💡 Selecciona un beneficiario primero para agregarle una nueva cuenta
                     </p>
                   )}
@@ -820,16 +820,16 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
 
                 {/* Ingresa los datos */}
                 <div className="border-t border-gray-200 pt-6">
-                  <h3 className="text-lg font-semibold text-slate-800 mb-4">Ingresa los datos</h3>
+                  <h3 className="text-lg font-semibold text-green-900 mb-4">Ingresa los datos</h3>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Monto */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
                         Monto a transferir
                       </label>
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500">$</span>
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
                         <input
                           type="text"
                           name="amount"
@@ -837,7 +837,7 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
                           onChange={handleInputChange}
                           placeholder="0.00"
                           disabled={!formData.beneficiary}
-                          className={`w-full pl-7 pr-4 py-2 bg-white border rounded-md text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.amount ? 'border-red-500' : 'border-slate-300'}`}
+                          className={`w-full pl-7 pr-4 py-2 bg-white border rounded-md text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.amount ? 'border-red-500' : 'border-gray-300'}`}
                         />
                       </div>
                       {errors.amount && (
@@ -847,14 +847,14 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
 
                     {/* Cuenta de origen */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
                         Cuenta de origen
                       </label>
                       <select
                         name="fromAccount"
                         value={formData.fromAccount}
                         onChange={handleInputChange}
-                        className={`w-full px-4 py-2 bg-white border rounded-md text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-300 ${errors.fromAccount ? 'border-red-500' : 'border-slate-300'}`}
+                        className={`w-full px-4 py-2 bg-white border rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.fromAccount ? 'border-red-500' : 'border-gray-300'}`}
                       >
                         <option value="">Selecciona una opción</option>
                         {accounts.map((account) => (
@@ -871,7 +871,7 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
 
                   {/* Descripción */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
                       Descripción
                     </label>
                     <input
@@ -881,7 +881,7 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
                       onChange={handleInputChange}
                       placeholder="Transferencia Externa"
                       maxLength="40"
-                      className={`w-full px-4 py-2 bg-white border rounded-md text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-300 ${errors.description ? 'border-red-500' : 'border-slate-300'}`}
+                      className={`w-full px-4 py-2 bg-white border rounded-md text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.description ? 'border-red-500' : 'border-gray-300'}`}
                     />
                     {errors.description && (
                       <p className="text-red-500 text-sm mt-1">{errors.description}</p>
@@ -902,7 +902,7 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
                       hasInsufficientFundsError() ||
                       beneficiaries.length === 0
                     }
-                    className="w-full md:w-auto flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-medium py-2 px-6 rounded-md transition-all duration-300 flex items-center justify-center"
+                    className="w-full md:w-auto flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white font-medium py-2 px-6 rounded-md transition-all duration-300 flex items-center justify-center"
                   >
                     {validatingFunds ? (
                       <>
@@ -919,7 +919,7 @@ const TransferExt = ({ onBack, preselectedContact = null, onShowAddAccount }) =>
                   <button
                     type="button"
                     onClick={onBack}
-                    className="w-full md:w-auto flex-1 bg-transparent border border-gray-300 hover:bg-gray-100 text-slate-800 font-medium py-2 px-6 rounded-md transition-colors duration-300"
+                    className="w-full md:w-auto flex-1 bg-transparent border border-gray-300 hover:bg-gray-100 text-gray-800 font-medium py-2 px-6 rounded-md transition-colors duration-300"
                     disabled={validatingFunds}
                   >
                     Cancelar

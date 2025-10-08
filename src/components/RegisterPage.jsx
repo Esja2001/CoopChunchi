@@ -287,7 +287,23 @@ const RegisterPage = ({ onNext, onBack }) => {
                 <button
                   type="submit"
                   disabled={isLoading || !cedula || (cedula.length !== 10 && cedula.length !== 13)}
-                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 hover:from-blue-700 hover:via-blue-800 hover:to-blue-900 focus:outline-none focus:ring-4 focus:ring-blue-500/50 transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
+                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white focus:outline-none transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
+                  style={{
+                    background: 'linear-gradient(to right, #14532D, #166534, #22c55e)',
+                    boxShadow: isLoading ? 'none' : '0 4px 14px 0 rgba(20, 83, 45, 0.4)'
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isLoading) {
+                      e.target.style.background = 'linear-gradient(to right, #0f3a21, #14532D, #166534)';
+                      e.target.style.boxShadow = '0 6px 20px 0 rgba(20, 83, 45, 0.5)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isLoading) {
+                      e.target.style.background = 'linear-gradient(to right, #14532D, #166534, #22c55e)';
+                      e.target.style.boxShadow = '0 4px 14px 0 rgba(20, 83, 45, 0.4)';
+                    }
+                  }}
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-transparent rounded-lg"></div>
                   {isLoading ? (

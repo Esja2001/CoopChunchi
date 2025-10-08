@@ -79,24 +79,24 @@ const ExternaTransferWindow = () => {
 
   if (showSuccess) {
     return (
-      <div className="p-6 h-full bg-gradient-to-br from-blue-50 to-blue-100 overflow-auto">
+      <div className="p-6 h-full bg-[#F5F9F6] overflow-auto">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-white rounded-2xl p-8 shadow-lg border border-blue-200 text-center">
-            <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="bg-white rounded-2xl p-8 shadow-lg border border-green-200 text-center">
+            <div className="w-20 h-20 bg-[#166534] rounded-full flex items-center justify-center mx-auto mb-6">
               <svg className="w-10 h-10 text-white" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z"/>
               </svg>
             </div>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">¡Transferencia Externa Enviada!</h2>
             <p className="text-gray-600 mb-6">Tu transferencia será procesada en las próximas 24 horas</p>
-            <div className="bg-blue-50 rounded-lg p-4 mb-6">
-              <p className="text-sm text-blue-800">
+            <div className="bg-green-50 rounded-lg p-4 mb-6">
+              <p className="text-sm text-green-800">
                 <strong>Monto:</strong> ${parseFloat(formData.amount || 0).toFixed(2)}
               </p>
-              <p className="text-sm text-blue-800">
+              <p className="text-sm text-green-800">
                 <strong>Beneficiario:</strong> {formData.beneficiaryName}
               </p>
-              <p className="text-sm text-blue-800">
+              <p className="text-sm text-green-800">
                 <strong>Banco:</strong> {selectedBank?.name}
               </p>
             </div>
@@ -107,18 +107,18 @@ const ExternaTransferWindow = () => {
   }
 
   return (
-    <div className="p-6 h-full bg-gradient-to-br from-blue-50 to-blue-100 overflow-auto">
+    <div className="p-6 h-full bg-[#F5F9F6] overflow-auto">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
-          <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+          <div className="w-20 h-20 bg-gradient-to-r from-[#166534] to-[#14532D] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
             <span className="text-white text-3xl">🏛️</span>
           </div>
           <h1 className="text-4xl font-bold text-gray-800 mb-3">Transferencias Externas</h1>
           <p className="text-gray-600 text-lg">Transfiere dinero a otros bancos</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg border border-blue-200 overflow-hidden">
-          <div className="bg-blue-50 px-6 py-4 border-b border-blue-200">
+        <div className="bg-white rounded-2xl shadow-lg border border-green-200 overflow-hidden">
+          <div className="bg-green-50 px-6 py-4 border-b border-green-200">
             <h2 className="text-xl font-bold text-gray-800">Nueva Transferencia Externa</h2>
           </div>
 
@@ -133,7 +133,7 @@ const ExternaTransferWindow = () => {
                 value={formData.fromAccount}
                 onChange={handleInputChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
               >
                 <option value="">Selecciona cuenta de origen</option>
                 {ownAccounts.map((account) => (
@@ -158,7 +158,7 @@ const ExternaTransferWindow = () => {
                   value={formData.bankCode}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 >
                   <option value="">Selecciona el banco</option>
                   {banks.map((bank) => (
@@ -181,7 +181,7 @@ const ExternaTransferWindow = () => {
                   onChange={handleInputChange}
                   placeholder="Ingresa el número de cuenta"
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
               </div>
 
@@ -195,7 +195,7 @@ const ExternaTransferWindow = () => {
                   value={formData.accountType}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 >
                   <option value="">Selecciona tipo de cuenta</option>
                   <option value="AHORRO">Cuenta de Ahorro</option>
@@ -215,7 +215,7 @@ const ExternaTransferWindow = () => {
                   onChange={handleInputChange}
                   placeholder="Nombre completo del beneficiario"
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
               </div>
 
@@ -231,7 +231,7 @@ const ExternaTransferWindow = () => {
                   onChange={handleInputChange}
                   placeholder="Número de cédula"
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
               </div>
             </div>
@@ -253,7 +253,7 @@ const ExternaTransferWindow = () => {
                   min="0.01"
                   max={selectedFromAccount?.balance || 999999}
                   required
-                  className="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
               </div>
               {selectedFromAccount && (
@@ -275,7 +275,7 @@ const ExternaTransferWindow = () => {
                 placeholder="Concepto de la transferencia..."
                 rows="3"
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none"
               />
             </div>
 
@@ -290,18 +290,18 @@ const ExternaTransferWindow = () => {
                 value={formData.email}
                 onChange={handleInputChange}
                 placeholder="correo@ejemplo.com"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
               />
             </div>
 
             {/* Resumen */}
             {formData.fromAccount && formData.amount && formData.beneficiaryName && (
-              <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
+              <div className="bg-green-50 rounded-lg p-4 border border-green-200">
                 <h3 className="font-medium text-gray-800 mb-3">Resumen de la Transferencia</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Monto:</span>
-                    <span className="font-bold text-blue-600">${parseFloat(formData.amount).toFixed(2)}</span>
+                    <span className="font-bold text-green-600">${parseFloat(formData.amount).toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Comisión:</span>
@@ -311,10 +311,10 @@ const ExternaTransferWindow = () => {
                     <span className="text-gray-600">IVA:</span>
                     <span className="font-medium">$0.30</span>
                   </div>
-                  <hr className="border-blue-200"/>
+                  <hr className="border-green-200"/>
                   <div className="flex justify-between">
                     <span className="text-gray-800 font-medium">Total a debitar:</span>
-                    <span className="font-bold text-blue-600">${(parseFloat(formData.amount || 0) + 2.80).toFixed(2)}</span>
+                    <span className="font-bold text-green-600">${(parseFloat(formData.amount || 0) + 2.80).toFixed(2)}</span>
                   </div>
                 </div>
               </div>
@@ -343,7 +343,7 @@ const ExternaTransferWindow = () => {
                 type="button"
                 disabled={isProcessing || !formData.fromAccount || !formData.bankCode || !formData.accountNumber || !formData.beneficiaryName || !formData.amount}
                 onClick={handleSubmit}
-                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-medium py-3 px-6 rounded-lg transition-colors flex items-center justify-center"
+                className="flex-1 bg-gradient-to-r from-[#166534] to-[#14532D] hover:from-green-600 hover:to-green-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-medium py-3 px-6 rounded-lg transition-colors flex items-center justify-center"
               >
                 {isProcessing ? (
                   <>

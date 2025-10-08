@@ -219,7 +219,7 @@ const InvestmentCalculator = ({
   };
 
   return (
-    <div className="min-h-full bg-blue-50">
+    <div className="min-h-full bg-[#F5F9F6]">
       <div className="max-w-4xl mx-auto p-6">
         {/* Header Navigation */}
         <div className="flex items-center justify-between mb-8">
@@ -227,7 +227,7 @@ const InvestmentCalculator = ({
             onClick={handleCloseCalculator}
             className="flex items-center space-x-3 text-gray-500 hover:text-gray-700 transition-colors group"
           >
-            <div className="p-2 rounded-full bg-white/10 shadow-sm group-hover:shadow-md transition-all">
+            <div className="p-2 rounded-full bg-white shadow-sm group-hover:shadow-md transition-all">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
               </svg>
@@ -236,17 +236,17 @@ const InvestmentCalculator = ({
           </button>
 
           <div className="flex items-center space-x-2">
-            <MdCalculate className="text-indigo-600 text-xl" />
+            <MdCalculate className="text-green-600 text-xl" />
             <h1 className="text-xl font-bold text-gray-800">Calculadora de Inversión</h1>
           </div>
         </div>
 
         {/* Estado de carga de parámetros */}
         {paramsLoading && (
-          <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+          <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
             <div className="flex items-center space-x-3">
-              <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-              <span className="text-blue-700 text-sm font-medium">
+              <div className="w-5 h-5 border-2 border-green-500 border-t-transparent rounded-full animate-spin"></div>
+              <span className="text-green-700 text-sm font-medium">
                 Cargando parámetros de inversión...
               </span>
             </div>
@@ -254,8 +254,8 @@ const InvestmentCalculator = ({
         )}
 
         {/* Calculator Card */}
-        <div className="bg-white/10 backdrop-blur-sm rounded-2xl shadow-xl border border-gray-300 overflow-hidden">
-          <div className="bg-gradient-to-r from-green-500 to-emerald-600 px-8 py-6">
+        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+          <div className="bg-gradient-to-r from-green-600 to-emerald-700 px-8 py-6">
             <div className="text-center text-white">
               <MdAttachMoney className="text-4xl mx-auto mb-2" />
               <h2 className="text-2xl font-bold">Calcula tu Inversión</h2>
@@ -281,7 +281,7 @@ const InvestmentCalculator = ({
                       placeholder="2500.00"
                       className={`w-full pl-10 pr-4 py-4 text-xl font-semibold border-2 rounded-lg focus:outline-none transition-colors ${!amountValidation.isValid
                           ? 'border-red-300 focus:border-red-500'
-                          : 'border-gray-300 focus:border-indigo-500'
+                          : 'border-gray-300 focus:border-green-500'
                         }`}
                       onKeyPress={(e) => {
                         if (e.key === 'Enter' && canCalculate()) {
@@ -332,8 +332,8 @@ const InvestmentCalculator = ({
                         key={plazo.cod}
                         onClick={() => handleCalculatorChange('selectedDays', plazo.dias.toString())}
                         className={`py-3 px-4 rounded-lg font-medium text-center transition-all transform hover:scale-105 ${calculatorData.selectedDays === plazo.dias.toString()
-                            ? 'bg-indigo-600 text-white shadow-lg ring-2 ring-indigo-300'
-                            : 'bg-white border-2 border-gray-300 text-gray-700 hover:border-indigo-300 hover:bg-indigo-50'
+                            ? 'bg-green-600 text-white shadow-lg ring-2 ring-green-300'
+                            : 'bg-white border-2 border-gray-300 text-gray-700 hover:border-green-300 hover:bg-green-50'
                           }`}
                       >
                         <div className="text-lg font-bold">{plazo.dias}</div>
@@ -363,8 +363,8 @@ const InvestmentCalculator = ({
                           }
                         }}
                         className={`w-full py-3 px-4 rounded-lg font-medium transition-all ${calculatorData.selectedDays === '9999' && isCustomInputVisible
-                            ? 'bg-indigo-600 text-white shadow-lg'
-                            : 'bg-white border-2 border-gray-300 text-gray-700 hover:border-indigo-300'
+                            ? 'bg-green-600 text-white shadow-lg'
+                            : 'bg-white border-2 border-gray-300 text-gray-700 hover:border-green-300'
                           }`}
                       >
                         <div className="flex items-center justify-center space-x-2">
@@ -384,7 +384,7 @@ const InvestmentCalculator = ({
                             value={customDays}
                             className={`w-full py-3 px-4 border-2 rounded-lg focus:outline-none text-center ${!periodValidation.isValid && calculatorData.selectedDays !== '9999'
                                 ? 'border-red-300 focus:border-red-500'
-                                : 'border-indigo-300 focus:border-indigo-500'
+                                : 'border-green-300 focus:border-green-500'
                               }`}
                             onChange={handleCustomDaysChange}
                             onBlur={() => {
@@ -447,10 +447,10 @@ const InvestmentCalculator = ({
 
                   {/* Información del plazo seleccionado */}
                   {calculatorData.selectedDays && calculatorData.selectedDays !== '9999' && (
-                    <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div className="mt-3 p-3 bg-green-50 border border-green-200 rounded-lg">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-blue-700">Plazo seleccionado:</span>
-                        <span className="font-semibold text-blue-800">
+                        <span className="text-green-700">Plazo seleccionado:</span>
+                        <span className="font-semibold text-green-800">
                           {calculatorData.selectedDays} días ({Math.round(parseInt(calculatorData.selectedDays) / 30)} meses aprox.)
                         </span>
                       </div>
@@ -468,7 +468,7 @@ const InvestmentCalculator = ({
                     {paymentTypesLoading ? (
                       <div className="border border-gray-300 rounded-lg p-4 bg-gray-50">
                         <div className="flex items-center justify-center space-x-3">
-                          <div className="w-4 h-4 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+                          <div className="w-4 h-4 border-2 border-green-500 border-t-transparent rounded-full animate-spin"></div>
                           <span className="text-gray-600 text-sm">Cargando tipos de pago...</span>
                         </div>
                       </div>
@@ -478,8 +478,8 @@ const InvestmentCalculator = ({
                           <label
                             key={tipo.code}
                             className={`flex items-center p-3 border rounded-lg cursor-pointer transition-all ${selectedPaymentType === tipo.code
-                                ? 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-200'
-                                : 'border-gray-300 hover:bg-gray-50 hover:border-indigo-300'
+                                ? 'border-green-500 bg-green-50 ring-1 ring-green-200'
+                                : 'border-gray-300 hover:bg-gray-50 hover:border-green-300'
                               }`}
                           >
                             <input
@@ -488,10 +488,10 @@ const InvestmentCalculator = ({
                               value={tipo.code}
                               checked={selectedPaymentType === tipo.code}
                               onChange={(e) => setSelectedPaymentType(e.target.value)}
-                              className="mr-3 text-indigo-600 focus:ring-indigo-500"
+                              className="mr-3 text-green-600 focus:ring-green-500"
                             />
                             <div className="flex-1">
-                              <div className={`font-medium ${selectedPaymentType === tipo.code ? 'text-indigo-800' : 'text-gray-800'
+                              <div className={`font-medium ${selectedPaymentType === tipo.code ? 'text-green-800' : 'text-gray-800'
                                 }`}>
                                 {tipo.description}
                               </div>
@@ -657,20 +657,20 @@ const InvestmentCalculator = ({
 
                         <div className="flex justify-between items-center py-2 border-b border-gray-200">
                           <span className="text-gray-600">Tasa efectiva del período:</span>
-                          <span className="font-semibold text-blue-600">{(calculatorData.result.effectiveRate || 0).toFixed(2)}%</span>
+                          <span className="font-semibold text-green-600">{(calculatorData.result.effectiveRate || 0).toFixed(2)}%</span>
                         </div>
 
                         {calculatorData.result.effectiveAnnualRate && (
                           <div className="flex justify-between items-center py-2 border-b border-gray-200">
                             <span className="text-gray-600">Tasa efectiva anual:</span>
-                            <span className="font-semibold text-purple-600">{(calculatorData.result.effectiveAnnualRate || 0).toFixed(2)}%</span>
+                            <span className="font-semibold text-green-600">{(calculatorData.result.effectiveAnnualRate || 0).toFixed(2)}%</span>
                           </div>
                         )}
 
                         {calculatorData.result.monthlyReturn && (
                           <div className="flex justify-between items-center py-2">
                             <span className="text-gray-600">Rendimiento mensual promedio:</span>
-                            <span className="font-semibold text-indigo-600">{formatCurrency(calculatorData.result.monthlyReturn || 0)}</span>
+                            <span className="font-semibold text-green-600">{formatCurrency(calculatorData.result.monthlyReturn || 0)}</span>
                           </div>
                         )}
                       </div>
@@ -678,14 +678,14 @@ const InvestmentCalculator = ({
 
                     {/* Información del Tipo de Pago - Mejorado */}
                     {selectedPaymentType && paymentTypes.length > 0 && (
-                      <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                      <div className="bg-green-50 border border-green-200 rounded-xl p-4">
                         <div className="flex items-center space-x-2 mb-2">
-                          <svg className="w-5 h-5 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                          <svg className="w-5 h-5 text-green-600" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
                           </svg>
-                          <h4 className="font-semibold text-blue-800">Modalidad de Pago</h4>
+                          <h4 className="font-semibold text-green-800">Modalidad de Pago</h4>
                         </div>
-                        <div className="text-blue-700 text-sm space-y-1">
+                        <div className="text-green-700 text-sm space-y-1">
                           <p className="font-medium">{paymentTypes.find(p => p.code === selectedPaymentType)?.description || 'Tipo de pago seleccionado'}</p>
                           <p className="text-xs">Código: {selectedPaymentType}</p>
                         </div>
@@ -709,25 +709,25 @@ const InvestmentCalculator = ({
                     )}
 
                     {/* Mensaje de Rentabilidad - Mejorado */}
-                    <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-5">
+                    <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-5">
                       <div className="flex items-start space-x-3">
                         <div className="flex-shrink-0">
-                          <svg className="w-6 h-6 text-blue-600 mt-1" viewBox="0 0 24 24" fill="currentColor">
+                          <svg className="w-6 h-6 text-green-600 mt-1" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
                           </svg>
                         </div>
                         <div className="flex-1">
-                          <h4 className="font-bold text-blue-800 mb-2">Resumen de tu inversión</h4>
-                          <p className="text-blue-700 text-sm mb-2">
+                          <h4 className="font-bold text-green-800 mb-2">Resumen de tu inversión</h4>
+                          <p className="text-green-700 text-sm mb-2">
                             Al invertir <strong>{formatCurrency(calculatorData.result.capital || calculatorData.result.principal || 0)}</strong> por <strong>{calculatorData.result.days || calculatorData.result.dias || 0} días</strong>,
                             ganarás <strong>{formatCurrency(calculatorData.result.interes || calculatorData.result.interest || 0)}</strong> en intereses brutos.
                           </p>
                           {calculatorData.result.retencion && parseFloat(calculatorData.result.retencion) > 0 && (
-                            <p className="text-blue-700 text-sm mb-2">
+                            <p className="text-green-700 text-sm mb-2">
                               Después de retenciones: <strong>{formatCurrency((calculatorData.result.interes || calculatorData.result.interest || 0) - (calculatorData.result.retencion || 0))}</strong> netos.
                             </p>
                           )}
-                          <p className="text-blue-600 text-xs">
+                          <p className="text-green-600 text-xs">
                             Esto representa un incremento del <strong>{(calculatorData.result.effectiveRate || 0).toFixed(2)}%</strong> sobre tu capital inicial.
                           </p>
                         </div>
