@@ -368,9 +368,9 @@ const ForgotPassword = ({ onBackToLogin }) => {
     <div className="min-h-screen relative overflow-hidden" style={backgroundStyle}>
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-blue-500/10 rounded-full animate-pulse"></div>
-        <div className="absolute top-1/3 right-16 w-24 h-24 bg-blue-400/5 rounded-lg rotate-45 animate-pulse" style={{animationDelay: '2s'}}></div>
-        <div className="absolute bottom-1/4 left-1/4 w-20 h-20 bg-blue-500/10 rounded-full animate-pulse" style={{animationDelay: '4s'}}></div>
+        <div className="absolute top-20 left-10 w-32 h-32 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(20,83,45,0.1)' }}></div>
+        <div className="absolute top-1/3 right-16 w-24 h-24 rounded-lg rotate-45 animate-pulse" style={{ backgroundColor: 'rgba(180,83,9,0.05)', animationDelay: '2s' }}></div>
+        <div className="absolute bottom-1/4 left-1/4 w-20 h-20 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(22,101,52,0.12)', animationDelay: '4s' }}></div>
       </div>
 
       <div className="min-h-screen flex items-center justify-center p-6 relative z-10">
@@ -398,11 +398,15 @@ const ForgotPassword = ({ onBackToLogin }) => {
                 <div key={step} className="flex items-center">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
                     internalView === step
-                      ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
+                      ? 'text-white shadow-lg'
                       : index < ['password', 'identity'].indexOf(internalView)
-                        ? 'bg-green-500 text-white'
+                        ? 'text-white'
                         : 'bg-white/20 text-white/60'
-                  }`}>
+                  }`} style={{
+                    backgroundColor: internalView === step ? '#14532D' : 
+                                   index < ['password', 'identity'].indexOf(internalView) ? '#22c55e' : undefined,
+                    boxShadow: internalView === step ? '0 4px 14px 0 rgba(20, 83, 45, 0.3)' : undefined
+                  }}>
                     {index < ['password', 'identity'].indexOf(internalView) ? (
                       <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/>
@@ -412,11 +416,9 @@ const ForgotPassword = ({ onBackToLogin }) => {
                     )}
                   </div>
                   {index < 1 && (
-                    <div className={`w-12 h-0.5 mx-2 transition-all duration-300 ${
-                      index < ['password', 'identity'].indexOf(internalView)
-                        ? 'bg-green-500'
-                        : 'bg-white/20'
-                    }`}></div>
+                    <div className={`w-12 h-0.5 mx-2 transition-all duration-300`} style={{
+                      backgroundColor: index < ['password', 'identity'].indexOf(internalView) ? '#22c55e' : 'rgba(255,255,255,0.2)'
+                    }}></div>
                   )}
                 </div>
               ))}
@@ -427,8 +429,8 @@ const ForgotPassword = ({ onBackToLogin }) => {
           <div className="backdrop-blur-xl bg-white/95 rounded-2xl p-6 shadow-2xl border border-white/50 relative overflow-hidden">
             
             {/* Efectos de brillo sutiles */}
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-transparent to-cyan-50/30 pointer-events-none rounded-2xl"></div>
-            <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600"></div>
+            <div className="absolute inset-0 pointer-events-none rounded-2xl" style={{ background: 'linear-gradient(135deg, rgba(245,249,246,0.5) 0%, transparent 50%, rgba(255,247,237,0.3) 100%)' }}></div>
+            <div className="absolute top-0 left-0 w-full h-0.5" style={{ background: 'linear-gradient(to right, #14532D, #22c55e, #16a34a)' }}></div>
             
             {/* Header - ESTILO ACTUALIZADO COMO LOGINPAGE */}
             <div className="text-center mb-6 relative z-10">
@@ -436,7 +438,7 @@ const ForgotPassword = ({ onBackToLogin }) => {
               <h2 className="text-2xl font-bold text-slate-800 mb-1">
                 {stepInfo.title}
               </h2>
-              <div className="w-12 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full mx-auto mb-2"></div>
+              <div className="w-12 h-0.5 rounded-full mx-auto mb-2" style={{ background: 'linear-gradient(to right, #14532D, #22c55e)' }}></div>
               <p className="text-slate-600 text-xs font-medium">
                 {stepInfo.subtitle}
               </p>
@@ -446,7 +448,7 @@ const ForgotPassword = ({ onBackToLogin }) => {
             {alert && (
               <div className="mb-6">
                 <div className={`p-4 rounded-lg border transition-all duration-300 ${
-                  alert.type === 'success' ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'
+                  alert.type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-red-50 border-red-200 text-red-800'
                 }`}>
                   <div className="flex items-center">
                     <svg className="w-5 h-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
@@ -481,38 +483,44 @@ const ForgotPassword = ({ onBackToLogin }) => {
                       value={formData.username}
                       onChange={handleInputChange}
                       placeholder="Ej: usuario123"
-                      className={`block w-full pl-10 pr-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
-                        usernameStatus === 'valid' ? 'border-blue-400 ring-2 ring-blue-200' :
+                      className={`block w-full pl-10 pr-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
+                        usernameStatus === 'valid' ? 'border-emerald-400 ring-2 ring-emerald-200' :
                         usernameStatus === 'invalid' ? 'border-red-400 ring-2 ring-red-200' :
                         'border-slate-300 hover:border-slate-400'
                       }`}
+                      style={{
+                        ...(document.activeElement?.id === 'username' && usernameStatus !== 'valid' && usernameStatus !== 'invalid' && {
+                          borderColor: '#14532D',
+                          boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                        })
+                      }}
                     />
                   </div>
                   {usernameStatus === 'checking' && (
-                    <p className="text-blue-600 text-xs">Validando usuario...</p>
+                    <p className="text-xs" style={{ color: '#166534' }}>Validando usuario...</p>
                   )}
                   {usernameStatus === 'invalid' && (
                     <p className="text-red-600 text-xs">Usuario no encontrado o inválido</p>
                   )}
                   {usernameStatus === 'valid' && (
-                    <p className="text-blue-600 text-xs">Usuario válido ✓</p>
+                    <p className="text-xs" style={{ color: '#166534' }}>Usuario válido ✓</p>
                   )}
                 </div>
 
                 {/* Información del usuario validado automáticamente */}
                 {usernameStatus === 'valid' && userInfo?.cliente?.[0] && (
-                  <div className="bg-blue-50/80 border-blue-200/60 text-blue-800 rounded-lg p-3 border backdrop-blur-sm">
+                  <div className="bg-emerald-50 border-emerald-200 text-emerald-800 rounded-lg p-3 border">
                     <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-blue-100/80 rounded-lg flex items-center justify-center backdrop-blur-sm">
-                        <svg className="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                      <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center">
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" style={{ color: '#14532D' }}>
                           <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,16.5L18,9.5L16.59,8.09L11,13.67L7.91,10.59L6.5,12L11,16.5Z"/>
                         </svg>
                       </div>
                       <div>
-                        <p className="text-blue-800 font-semibold text-sm">
+                        <p className="text-emerald-800 font-semibold text-sm">
                           {userInfo.cliente[0].nomcli} {userInfo.cliente[0].apecli}
                         </p>
-                        <p className="text-blue-600 text-xs">
+                        <p className="text-emerald-600 text-xs">
                           Usuario: {formData.username}
                         </p>
                       </div>
@@ -534,7 +542,13 @@ const ForgotPassword = ({ onBackToLogin }) => {
                         value={formData.newPassword}
                         onChange={handleInputChange}
                         placeholder="Ingrese su nueva contraseña"
-                        className="block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
+                        className="block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
+                        style={{
+                          ...(document.activeElement?.id === 'newPassword' && {
+                            borderColor: '#14532D',
+                            boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                          })
+                        }}
                       />
                     </div>
 
@@ -549,15 +563,21 @@ const ForgotPassword = ({ onBackToLogin }) => {
                         value={formData.confirmPassword}
                         onChange={handleInputChange}
                         placeholder="Confirme su nueva contraseña"
-                        className="block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
+                        className="block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
+                        style={{
+                          ...(document.activeElement?.id === 'confirmPassword' && {
+                            borderColor: '#14532D',
+                            boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                          })
+                        }}
                       />
                     </div>
 
                     {/* Indicador de coincidencia de contraseñas */}
                     {formData.newPassword && formData.confirmPassword && (
-                      <div className={`text-xs ${
-                        formData.newPassword === formData.confirmPassword ? 'text-green-400' : 'text-red-400'
-                      }`}>
+                      <div className="text-xs" style={{
+                        color: formData.newPassword === formData.confirmPassword ? '#22c55e' : '#ef4444'
+                      }}>
                         {formData.newPassword === formData.confirmPassword ? 
                           '✓ Las contraseñas coinciden' : 
                           '✗ Las contraseñas no coinciden'
@@ -566,9 +586,9 @@ const ForgotPassword = ({ onBackToLogin }) => {
                     )}
 
                     {/* Requisitos de contraseña */}
-                    <div className="bg-blue-50/80 rounded-lg p-3 border border-blue-200/60 backdrop-blur-sm">
-                      <p className="text-blue-800 text-sm font-medium mb-2">Requisitos de la contraseña:</p>
-                      <ul className="text-blue-700 text-xs space-y-1">
+                    <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
+                      <p className="text-emerald-800 text-sm font-medium mb-2">Requisitos de la contraseña:</p>
+                      <ul className="text-emerald-700 text-xs space-y-1">
                         <li>• Al menos 8 caracteres</li>
                         <li>• Una letra mayúscula</li>
                         <li>• Una letra minúscula</li>
@@ -580,11 +600,23 @@ const ForgotPassword = ({ onBackToLogin }) => {
                     <button
                       type="submit"
                       disabled={isLoading || usernameStatus !== 'valid'}
-                      className={`group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed ${
-                        isLoading || usernameStatus !== 'valid'
-                          ? 'bg-slate-400'
-                          : 'bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 hover:from-blue-700 hover:via-blue-800 hover:to-blue-900 focus:outline-none focus:ring-4 focus:ring-blue-500/50'
-                      }`}
+                      className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
+                      style={{
+                        backgroundColor: (isLoading || usernameStatus !== 'valid') ? '#94a3b8' : '#14532D',
+                        boxShadow: (isLoading || usernameStatus !== 'valid') ? 'none' : '0 4px 14px 0 rgba(20, 83, 45, 0.4)'
+                      }}
+                      onMouseEnter={(e) => {
+                        if (!isLoading && usernameStatus === 'valid') {
+                          e.target.style.backgroundColor = '#0f3a21';
+                          e.target.style.boxShadow = '0 6px 20px 0 rgba(20, 83, 45, 0.5)';
+                        }
+                      }}
+                      onMouseLeave={(e) => {
+                        if (!isLoading && usernameStatus === 'valid') {
+                          e.target.style.backgroundColor = '#14532D';
+                          e.target.style.boxShadow = '0 4px 14px 0 rgba(20, 83, 45, 0.4)';
+                        }
+                      }}
                     >
                       {isLoading ? (
                         <>
@@ -597,7 +629,7 @@ const ForgotPassword = ({ onBackToLogin }) => {
                       ) : usernameStatus !== 'valid' ? (
                         'Ingrese un usuario válido para continuar'
                       ) : (
-                        ' CONTINUAR'
+                        <span className="relative z-10 tracking-wide font-bold uppercase text-sm">CONTINUAR</span>
                       )}
                     </button>
                   </form>
@@ -605,8 +637,8 @@ const ForgotPassword = ({ onBackToLogin }) => {
 
                 {/* Mensaje si el usuario no es válido aún */}
                 {usernameStatus !== 'valid' && formData.username && (
-                  <div className="bg-blue-50/80 rounded-lg p-3 border border-blue-200/60 backdrop-blur-sm">
-                    <p className="text-blue-800 text-sm font-bold">
+                  <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
+                    <p className="text-emerald-800 text-sm font-bold">
                       {usernameStatus === 'checking' ? 
                         'Validando usuario...' : 
                         'Complete un nombre de usuario válido para continuar con las contraseñas.'
@@ -622,18 +654,18 @@ const ForgotPassword = ({ onBackToLogin }) => {
               <div className="space-y-6">
                 {/* Información del usuario */}
                 {userInfo?.cliente?.[0] && (
-                  <div className="bg-blue-50/80 border-blue-200/60 text-blue-800 rounded-lg p-3 border backdrop-blur-sm">
+                  <div className="bg-emerald-50 border-emerald-200 text-emerald-800 rounded-lg p-3 border">
                     <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-blue-100/80 rounded-lg flex items-center justify-center backdrop-blur-sm">
-                        <svg className="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                      <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center">
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" style={{ color: '#14532D' }}>
                           <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
                         </svg>
                       </div>
                       <div>
-                        <p className="text-blue-800 font-semibold text-sm">
+                        <p className="text-emerald-800 font-semibold text-sm">
                           {userInfo.cliente[0].nomcli} {userInfo.cliente[0].apecli}
                         </p>
-                        <p className="text-blue-600 text-xs">
+                        <p className="text-emerald-600 text-xs">
                           Usuario: {formData.username} | Contraseña validada ✓
                         </p>
                       </div>
@@ -654,7 +686,13 @@ const ForgotPassword = ({ onBackToLogin }) => {
                       onChange={handleInputChange}
                       placeholder="Ej: 1723456789"
                       maxLength="10"
-                      className="block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
+                      className="block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
+                      style={{
+                        ...(document.activeElement?.id === 'cedula' && {
+                          borderColor: '#14532D',
+                          boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                        })
+                      }}
                     />
                     <p className="text-slate-600 text-xs">
                       Debe coincidir con la cédula registrada para el usuario {formData.username}
@@ -673,12 +711,18 @@ const ForgotPassword = ({ onBackToLogin }) => {
                         value={formData.respuesta}
                         onChange={handleInputChange}
                         placeholder="Ingrese su respuesta..."
-                        className="block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
+                        className="block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
+                        style={{
+                          ...(document.activeElement?.id === 'respuesta' && {
+                            borderColor: '#14532D',
+                            boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                          })
+                        }}
                       />
                     </div>
                   ) : (
                     <div className="text-center py-4">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-2"></div>
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 mx-auto mb-2" style={{ borderColor: '#14532D' }}></div>
                       <p className="text-slate-600 text-sm">Cargando pregunta de seguridad...</p>
                     </div>
                   )}
@@ -694,9 +738,23 @@ const ForgotPassword = ({ onBackToLogin }) => {
                     <button
                       type="submit"
                       disabled={isLoading || !securityQuestion}
-                      className={`group relative flex-1 flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed ${
-                        (isLoading || !securityQuestion) ? 'bg-slate-400' : 'bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 hover:from-blue-700 hover:via-blue-800 hover:to-blue-900 focus:outline-none focus:ring-4 focus:ring-blue-500/50'
-                      }`}
+                      className="group relative flex-1 flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
+                      style={{
+                        backgroundColor: (isLoading || !securityQuestion) ? '#94a3b8' : '#14532D',
+                        boxShadow: (isLoading || !securityQuestion) ? 'none' : '0 4px 14px 0 rgba(20, 83, 45, 0.4)'
+                      }}
+                      onMouseEnter={(e) => {
+                        if (!isLoading && securityQuestion) {
+                          e.target.style.backgroundColor = '#0f3a21';
+                          e.target.style.boxShadow = '0 6px 20px 0 rgba(20, 83, 45, 0.5)';
+                        }
+                      }}
+                      onMouseLeave={(e) => {
+                        if (!isLoading && securityQuestion) {
+                          e.target.style.backgroundColor = '#14532D';
+                          e.target.style.boxShadow = '0 4px 14px 0 rgba(20, 83, 45, 0.4)';
+                        }
+                      }}
                     >
                       {isLoading ? (
                         <>

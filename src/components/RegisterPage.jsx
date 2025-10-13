@@ -175,9 +175,9 @@ const RegisterPage = ({ onNext, onBack }) => {
     <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" style={backgroundStyle}>
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-blue-500/10 rounded-full animate-pulse"></div>
-        <div className="absolute top-1/3 right-16 w-24 h-24 bg-blue-400/5 rounded-lg rotate-45 animate-pulse" style={{animationDelay: '2s'}}></div>
-        <div className="absolute bottom-1/4 left-1/4 w-20 h-20 bg-blue-500/10 rounded-full animate-pulse" style={{animationDelay: '4s'}}></div>
+        <div className="absolute top-20 left-10 w-32 h-32 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(20,83,45,0.1)' }}></div>
+        <div className="absolute top-1/3 right-16 w-24 h-24 rounded-lg rotate-45 animate-pulse" style={{ backgroundColor: 'rgba(180,83,9,0.05)', animationDelay: '2s' }}></div>
+        <div className="absolute bottom-1/4 left-1/4 w-20 h-20 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(22,101,52,0.12)', animationDelay: '4s' }}></div>
       </div>
 
       <div className="min-h-screen flex items-center justify-center p-6 relative z-10">
@@ -203,8 +203,8 @@ const RegisterPage = ({ onNext, onBack }) => {
           <div className="backdrop-blur-xl bg-white/95 rounded-2xl p-6 shadow-2xl border border-white/50 relative overflow-hidden">
             
             {/* Efectos de brillo sutiles */}
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-transparent to-cyan-50/30 pointer-events-none rounded-2xl"></div>
-            <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600"></div>
+            <div className="absolute inset-0 pointer-events-none rounded-2xl" style={{ background: 'linear-gradient(135deg, rgba(245,249,246,0.5) 0%, transparent 50%, rgba(255,247,237,0.3) 100%)' }}></div>
+            <div className="absolute top-0 left-0 w-full h-0.5" style={{ background: 'linear-gradient(to right, #14532D, #22c55e, #16a34a)' }}></div>
             
             {/* Header - ESTILO ACTUALIZADO COMO LOGINPAGE */}
             <div className="text-center mb-6 relative z-10">
@@ -214,7 +214,7 @@ const RegisterPage = ({ onNext, onBack }) => {
               <h2 className="text-2xl font-bold text-slate-800 mb-1">
                 Registrar Nuevo Usuario
               </h2>
-              <div className="w-12 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full mx-auto mb-2"></div>
+              <div className="w-12 h-0.5 rounded-full mx-auto mb-2" style={{ background: 'linear-gradient(to right, #14532D, #22c55e)' }}></div>
               <p className="text-slate-600 text-xs font-medium">
                 Paso 1 de 4: Validar tu identidad
               </p>
@@ -223,14 +223,14 @@ const RegisterPage = ({ onNext, onBack }) => {
             {/* Alert - ESTILO ACTUALIZADO COMO LOGINPAGE */}
             {alert && (
               <div className="mb-4 relative z-10">
-                <div className={`p-3 rounded-lg border transition-all duration-500 backdrop-blur-sm ${
+                <div className={`p-3 rounded-lg border transition-all duration-500 ${
                   alert.type === 'success'
-                    ? "bg-blue-50/80 border-blue-200/60 text-blue-800"
-                    : "bg-red-50/80 border-red-200/60 text-red-800"
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                    : "bg-red-50 border-red-200 text-red-800"
                 }`}>
                   <div className="flex items-center">
-                    <div className={`w-6 h-6 rounded-lg flex items-center justify-center mr-2 backdrop-blur-sm ${
-                      alert.type === 'success' ? "bg-blue-100/80" : "bg-red-100/80"
+                    <div className={`w-6 h-6 rounded-lg flex items-center justify-center mr-2 ${
+                      alert.type === 'success' ? "bg-emerald-100" : "bg-red-100"
                     }`}>
                       <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
                         {alert.type === 'success' ? (
@@ -259,11 +259,17 @@ const RegisterPage = ({ onNext, onBack }) => {
                   onChange={handleIdentificacionChange}
                   placeholder="Ingrese su cédula (10 dígitos) o RUC (13 dígitos)"
                   disabled={isLoading}
-                  className={`block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
+                  className={`block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
                     errors.cedula 
                       ? 'border-red-400 ring-2 ring-red-200' 
                       : 'border-slate-300 hover:border-slate-400'
                   }`}
+                  style={{
+                    ...(document.activeElement?.id === 'cedula' && !errors.cedula && {
+                      borderColor: '#14532D',
+                      boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                    })
+                  }}
                 />
                 {errors.cedula && (
                   <p className="text-red-600 text-xs mt-1">{errors.cedula}</p>
@@ -272,11 +278,11 @@ const RegisterPage = ({ onNext, onBack }) => {
                   <div className="mt-2">
                     <p className="text-slate-600 text-xs">
                       Dígitos ingresados: {cedula.length}/13
-                      {cedula.length === 10 && <span className="text-blue-600 ml-2 font-medium">→ Cédula</span>}
-                      {cedula.length === 13 && <span className="text-blue-600 ml-2 font-medium">→ RUC</span>}
+                      {cedula.length === 10 && <span className="font-medium ml-2" style={{ color: '#14532D' }}>→ Cédula</span>}
+                      {cedula.length === 13 && <span className="font-medium ml-2" style={{ color: '#14532D' }}>→ RUC</span>}
                     </p>
                     {(cedula.length === 10 || cedula.length === 13) && !errors.cedula && (
-                      <p className="text-blue-600 text-xs font-medium">✓ Formato válido</p>
+                      <p className="text-xs font-medium" style={{ color: '#14532D' }}>✓ Formato válido</p>
                     )}
                   </div>
                 )}
@@ -289,23 +295,22 @@ const RegisterPage = ({ onNext, onBack }) => {
                   disabled={isLoading || !cedula || (cedula.length !== 10 && cedula.length !== 13)}
                   className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white focus:outline-none transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
                   style={{
-                    background: 'linear-gradient(to right, #14532D, #166534, #22c55e)',
-                    boxShadow: isLoading ? 'none' : '0 4px 14px 0 rgba(20, 83, 45, 0.4)'
+                    backgroundColor: (isLoading || !cedula || (cedula.length !== 10 && cedula.length !== 13)) ? '#94a3b8' : '#14532D',
+                    boxShadow: (isLoading || !cedula || (cedula.length !== 10 && cedula.length !== 13)) ? 'none' : '0 4px 14px 0 rgba(20, 83, 45, 0.4)'
                   }}
                   onMouseEnter={(e) => {
-                    if (!isLoading) {
-                      e.target.style.background = 'linear-gradient(to right, #0f3a21, #14532D, #166534)';
+                    if (!isLoading && cedula && (cedula.length === 10 || cedula.length === 13)) {
+                      e.target.style.backgroundColor = '#0f3a21';
                       e.target.style.boxShadow = '0 6px 20px 0 rgba(20, 83, 45, 0.5)';
                     }
                   }}
                   onMouseLeave={(e) => {
-                    if (!isLoading) {
-                      e.target.style.background = 'linear-gradient(to right, #14532D, #166534, #22c55e)';
+                    if (!isLoading && cedula && (cedula.length === 10 || cedula.length === 13)) {
+                      e.target.style.backgroundColor = '#14532D';
                       e.target.style.boxShadow = '0 4px 14px 0 rgba(20, 83, 45, 0.4)';
                     }
                   }}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-transparent rounded-lg"></div>
                   {isLoading ? (
                     <>
                       <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -315,7 +320,7 @@ const RegisterPage = ({ onNext, onBack }) => {
                       <span className="relative z-10 tracking-wide text-xs">Validando...</span>
                     </>
                   ) : (
-                    <span className="relative z-10 tracking-wide font-bold uppercase text-sm">Continuar</span>
+                    <span className="relative z-10 tracking-wide font-bold uppercase text-sm">CONTINUAR</span>
                   )}
                 </button>
 

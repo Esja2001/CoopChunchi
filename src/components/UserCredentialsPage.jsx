@@ -254,8 +254,8 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
     return (
       <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" style={backgroundStyle}>
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 left-10 w-32 h-32 bg-blue-600/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-20 right-10 w-40 h-40 bg-indigo-600/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }}></div>
+          <div className="absolute top-20 left-10 w-32 h-32 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(20,83,45,0.1)' }}></div>
+          <div className="absolute bottom-20 right-10 w-40 h-40 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(180,83,9,0.08)', animationDelay: "2s" }}></div>
         </div>
 
         <div className="min-h-screen flex items-center justify-center p-6 relative z-10">
@@ -274,16 +274,16 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
             </div>
 
             <div className="backdrop-blur-xl bg-white/95 rounded-2xl p-6 shadow-2xl border border-white/50 relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600"></div>
+              <div className="absolute top-0 left-0 w-full h-0.5" style={{ background: 'linear-gradient(to right, #14532D, #22c55e, #16a34a)' }}></div>
               
               <div className="text-center mb-6 relative z-10">
                 <div className="w-24 h-24 mx-auto mb-4"><img src="/assets/images/isocoaclasnaves.png" alt="Logo" className="w-full h-full object-contain" /></div>
                 <h2 className="text-2xl font-bold text-slate-800 mb-1">Términos y Condiciones</h2>
-                <div className="w-12 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full mx-auto mb-2"></div>
+                <div className="w-12 h-0.5 rounded-full mx-auto mb-2" style={{ background: 'linear-gradient(to right, #14532D, #22c55e)' }}></div>
                 <p className="text-slate-600 text-xs font-medium">Paso 2 de 4: Aceptar términos del servicio</p>
                 {registrationData.clienteData && (
-                  <div className="mt-4 bg-blue-50/90 border border-blue-200/70 rounded-xl p-3">
-                    <p className="text-blue-900 text-sm font-bold">
+                  <div className="mt-4 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                    <p className="text-emerald-900 text-sm font-bold">
                       <span className="font-bold">{registrationData.clienteData.nomcli} {registrationData.clienteData.apecli}</span> • Cédula: {registrationData.cedula}
                     </p>
                   </div>
@@ -292,12 +292,12 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
 
               {alert && (
                 <div className="mb-4 relative z-10">
-                  <div className={`p-3 rounded-lg border transition-all duration-500 backdrop-blur-sm ${
-                    alert.type === "success" ? "bg-blue-50/80 border-blue-200/60 text-blue-800" : "bg-red-50/80 border-red-200/60 text-red-800"
+                  <div className={`p-3 rounded-lg border transition-all duration-500 ${
+                    alert.type === "success" ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-red-50 border-red-200 text-red-800"
                   }`}>
                     <div className="flex items-center">
-                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center mr-2 backdrop-blur-sm ${
-                        alert.type === "success" ? "bg-blue-100/80" : "bg-red-100/80"
+                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center mr-2 ${
+                        alert.type === "success" ? "bg-emerald-100" : "bg-red-100"
                       }`}>
                         <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
                           {alert.type === "success" ? <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /> : <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />}
@@ -370,8 +370,8 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
                         </p>
                       </section>
 
-                      <div className="mt-6 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                        <p className="text-xs text-blue-800">
+                      <div className="mt-6 p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                        <p className="text-xs text-emerald-800">
                           <strong>Última actualización:</strong> Octubre 2025<br/>
                           <strong>Contacto:</strong> info@lasnaves.coop
                         </p>
@@ -387,7 +387,8 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
                     type="checkbox"
                     checked={acceptedTerms}
                     onChange={(e) => setAcceptedTerms(e.target.checked)}
-                    className="mt-1 h-5 w-5 text-blue-600 focus:ring-blue-500 border-slate-300 rounded-md shadow-sm"
+                    className="mt-1 h-5 w-5 border-slate-300 rounded-md shadow-sm"
+                    style={{ accentColor: '#14532D' }}
                   />
                   <span className="text-slate-800 text-sm font-medium">
                     He leído y acepto los <strong>términos y condiciones</strong> de uso de los servicios digitales de Las Naves Cooperativa de Ahorro y Crédito.
@@ -399,7 +400,23 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
                 <button
                   onClick={handleTermsSubmit}
                   disabled={!acceptedTerms}
-                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 hover:from-blue-700 hover:via-blue-800 hover:to-indigo-800 focus:outline-none focus:ring-4 focus:ring-blue-500/50 transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
+                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white focus:outline-none transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
+                  style={{
+                    backgroundColor: !acceptedTerms ? '#94a3b8' : '#14532D',
+                    boxShadow: !acceptedTerms ? 'none' : '0 4px 14px 0 rgba(20, 83, 45, 0.4)'
+                  }}
+                  onMouseEnter={(e) => {
+                    if (acceptedTerms) {
+                      e.target.style.backgroundColor = '#0f3a21';
+                      e.target.style.boxShadow = '0 6px 20px 0 rgba(20, 83, 45, 0.5)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (acceptedTerms) {
+                      e.target.style.backgroundColor = '#14532D';
+                      e.target.style.boxShadow = '0 4px 14px 0 rgba(20, 83, 45, 0.4)';
+                    }
+                  }}
                 >
                   CONTINUAR CON CREDENCIALES
                 </button>
@@ -415,8 +432,8 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
   return (
     <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" style={backgroundStyle}>
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-blue-600/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-indigo-600/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }}></div>
+        <div className="absolute top-20 left-10 w-32 h-32 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(20,83,45,0.1)' }}></div>
+        <div className="absolute bottom-20 right-10 w-40 h-40 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(180,83,9,0.08)', animationDelay: "2s" }}></div>
       </div>
 
       <div className="min-h-screen flex items-center justify-center p-6 relative z-10">
@@ -460,14 +477,14 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
 
             {alert && (
               <div className="mb-4 relative z-10">
-                <div className={`p-3 rounded-lg border transition-all duration-500 backdrop-blur-sm ${
+                <div className={`p-3 rounded-lg border transition-all duration-500 ${
                   alert.type === "success"
-                    ? "bg-blue-50/80 border-blue-200/60 text-blue-800"
-                    : "bg-red-50/80 border-red-200/60 text-red-800"
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                    : "bg-red-50 border-red-200 text-red-800"
                 }`}>
                   <div className="flex items-center">
-                    <div className={`w-6 h-6 rounded-lg flex items-center justify-center mr-2 backdrop-blur-sm ${
-                      alert.type === "success" ? "bg-blue-100/80" : "bg-red-100/80"
+                    <div className={`w-6 h-6 rounded-lg flex items-center justify-center mr-2 ${
+                      alert.type === "success" ? "bg-emerald-100" : "bg-red-100"
                     }`}>
                       <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
                         {alert.type === "success" ? (

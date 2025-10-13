@@ -591,18 +591,18 @@ const LoginPage = ({
                     disabled={isLoading}
                     className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white focus:outline-none transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
                     style={{
-                      background: 'linear-gradient(to right, #14532D, #166534, #22c55e)',
+                      backgroundColor: '#14532D',
                       boxShadow: isLoading ? 'none' : '0 4px 14px 0 rgba(20, 83, 45, 0.4)'
                     }}
                     onMouseEnter={(e) => {
                       if (!isLoading) {
-                        e.target.style.background = 'linear-gradient(to right, #0f3a21, #14532D, #166534)';
+                        e.target.style.backgroundColor = '#0f3a21';
                         e.target.style.boxShadow = '0 6px 20px 0 rgba(20, 83, 45, 0.5)';
                       }
                     }}
                     onMouseLeave={(e) => {
                       if (!isLoading) {
-                        e.target.style.background = 'linear-gradient(to right, #14532D, #166534, #22c55e)';
+                        e.target.style.backgroundColor = '#14532D';
                         e.target.style.boxShadow = '0 4px 14px 0 rgba(20, 83, 45, 0.4)';
                       }
                     }}
