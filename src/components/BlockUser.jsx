@@ -247,6 +247,40 @@ const BlockUser = ({ onBackToLogin }) => {
             </button>
           </div>
 
+          {/* Progress indicator - Breadcrumbs */}
+          <div className="mb-8">
+            <div className="flex items-center justify-center space-x-4">
+              {['block', 'code'].map((step, index) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
+                    internalView === step
+                      ? 'text-white shadow-lg'
+                      : index < ['block', 'code'].indexOf(internalView)
+                        ? 'text-white'
+                        : 'bg-white/20 text-white/60'
+                  }`} style={{
+                    backgroundColor: internalView === step ? '#14532D' : 
+                                   index < ['block', 'code'].indexOf(internalView) ? '#22c55e' : undefined,
+                    boxShadow: internalView === step ? '0 4px 14px 0 rgba(20, 83, 45, 0.3)' : undefined
+                  }}>
+                    {index < ['block', 'code'].indexOf(internalView) ? (
+                      <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/>
+                      </svg>
+                    ) : (
+                      index + 1
+                    )}
+                  </div>
+                  {index < 1 && (
+                    <div className={`w-12 h-0.5 mx-2 transition-all duration-300`} style={{
+                      backgroundColor: index < ['block', 'code'].indexOf(internalView) ? '#22c55e' : 'rgba(255,255,255,0.2)'
+                    }}></div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Main card - ESTILO ACTUALIZADO COMO LOGINPAGE */}
           <div className="backdrop-blur-xl bg-white/95 rounded-2xl p-6 shadow-2xl border border-white/50 relative overflow-hidden">
             

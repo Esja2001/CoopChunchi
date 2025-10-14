@@ -199,6 +199,31 @@ const RegisterPage = ({ onNext, onBack }) => {
             </button>
           </div>
 
+          {/* Progress indicator - Breadcrumbs */}
+          <div className="mb-8">
+            <div className="flex items-center justify-center space-x-4">
+              {[1, 2, 3, 4].map((step, index) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
+                    step === 1
+                      ? 'text-white shadow-lg'
+                      : 'bg-white/20 text-white/60'
+                  }`} style={{
+                    backgroundColor: step === 1 ? '#14532D' : undefined,
+                    boxShadow: step === 1 ? '0 4px 14px 0 rgba(20, 83, 45, 0.3)' : undefined
+                  }}>
+                    {step}
+                  </div>
+                  {index < 3 && (
+                    <div className={`w-12 h-0.5 mx-2 transition-all duration-300`} style={{
+                      backgroundColor: 'rgba(255,255,255,0.2)'
+                    }}></div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Main card - ESTILO ACTUALIZADO COMO LOGINPAGE */}
           <div className="backdrop-blur-xl bg-white/95 rounded-2xl p-6 shadow-2xl border border-white/50 relative overflow-hidden">
             

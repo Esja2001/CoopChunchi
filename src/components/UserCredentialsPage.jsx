@@ -28,6 +28,8 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
   const [alert, setAlert] = useState(null);
   const [isAnimated, setIsAnimated] = useState(false);
   const [showTermsModal, setShowTermsModal] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const debounceRef = useRef(null);
 
@@ -273,6 +275,40 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
               </button>
             </div>
 
+            {/* Progress indicator - Breadcrumbs */}
+            <div className="mb-8">
+              <div className="flex items-center justify-center space-x-4">
+                {[1, 2, 3, 4].map((step, index) => (
+                  <div key={step} className="flex items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
+                      step === 2
+                        ? 'text-white shadow-lg'
+                        : step === 1
+                          ? 'text-white'
+                          : 'bg-white/20 text-white/60'
+                    }`} style={{
+                      backgroundColor: step === 2 ? '#14532D' : 
+                                     step === 1 ? '#22c55e' : undefined,
+                      boxShadow: step === 2 ? '0 4px 14px 0 rgba(20, 83, 45, 0.3)' : undefined
+                    }}>
+                      {step === 1 ? (
+                        <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/>
+                        </svg>
+                      ) : (
+                        step
+                      )}
+                    </div>
+                    {index < 3 && (
+                      <div className={`w-12 h-0.5 mx-2 transition-all duration-300`} style={{
+                        backgroundColor: index < 1 ? '#22c55e' : 'rgba(255,255,255,0.2)'
+                      }}></div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="backdrop-blur-xl bg-white/95 rounded-2xl p-6 shadow-2xl border border-white/50 relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-0.5" style={{ background: 'linear-gradient(to right, #14532D, #22c55e, #16a34a)' }}></div>
               
@@ -450,10 +486,45 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
             </button>
           </div>
 
+          {/* Progress indicator - Breadcrumbs */}
+          <div className="mb-8">
+            <div className="flex items-center justify-center space-x-4">
+              {[1, 2, 3, 4].map((step, index) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
+                    step === 2
+                      ? 'text-white shadow-lg'
+                      : step === 1
+                        ? 'text-white'
+                        : 'bg-white/20 text-white/60'
+                  }`} style={{
+                    backgroundColor: step === 2 ? '#14532D' : 
+                                   step === 1 ? '#22c55e' : undefined,
+                    boxShadow: step === 2 ? '0 4px 14px 0 rgba(20, 83, 45, 0.3)' : undefined
+                  }}>
+                    {step === 1 ? (
+                      <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/>
+                      </svg>
+                    ) : (
+                      step
+                    )}
+                  </div>
+                  {index < 3 && (
+                    <div className={`w-12 h-0.5 mx-2 transition-all duration-300`} style={{
+                      backgroundColor: index < 1 ? '#22c55e' : 'rgba(255,255,255,0.2)'
+                    }}></div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="backdrop-blur-xl bg-white/95 rounded-2xl p-6 shadow-2xl border border-white/50 relative overflow-hidden">
             
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-transparent to-cyan-50/30 pointer-events-none rounded-2xl"></div>
-            <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600"></div>
+            {/* Efectos de brillo sutiles - COLORES VERDES */}
+            <div className="absolute inset-0 pointer-events-none rounded-2xl" style={{ background: 'linear-gradient(135deg, rgba(245,249,246,0.5) 0%, transparent 50%, rgba(255,247,237,0.3) 100%)' }}></div>
+            <div className="absolute top-0 left-0 w-full h-0.5" style={{ background: 'linear-gradient(to right, #14532D, #22c55e, #16a34a)' }}></div>
             
             <div className="text-center mb-6 relative z-10">
               <div className="w-24 h-24 mx-auto mb-4">
@@ -462,13 +533,13 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
               <h2 className="text-2xl font-bold text-slate-800 mb-1">
                 Crear Credenciales
               </h2>
-              <div className="w-12 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full mx-auto mb-2"></div>
+              <div className="w-12 h-0.5 rounded-full mx-auto mb-2" style={{ background: 'linear-gradient(to right, #14532D, #22c55e)' }}></div>
               <p className="text-slate-600 text-xs font-medium">
                 Paso 2 de 4: Configure su usuario y contraseña
               </p>
               {registrationData.clienteData && (
-                <div className="mt-4 bg-blue-50/90 border border-blue-200/70 rounded-xl p-3">
-                  <p className="text-blue-900 text-sm font-bold">
+                <div className="mt-4 bg-emerald-50/90 border border-emerald-200/70 rounded-xl p-3">
+                  <p className="text-emerald-900 text-sm font-bold">
                     <span className="font-bold">{registrationData.clienteData.nomcli} {registrationData.clienteData.apecli}</span> • Cédula: {registrationData.cedula}
                   </p>
                 </div>
@@ -507,8 +578,8 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
                   Nombre de Usuario
                 </label>
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg className="h-4 w-4 text-slate-500 group-focus-within:text-blue-600 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none group">
+                    <svg className="h-4 w-4 text-slate-500 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor" style={{ color: formData.username ? '#14532D' : '#64748b' }}>
                       <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
                     </svg>
                   </div>
@@ -519,22 +590,28 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
                     onChange={(e) => handleInputChange('username', e.target.value)}
                     placeholder="Mínimo 6 caracteres"
                     disabled={isLoading}
-                    className={`block w-full pl-10 pr-12 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
+                    className={`block w-full pl-10 pr-12 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
                       validationStatus.username.valid === false ? 'border-red-400 ring-2 ring-red-200' :
-                      validationStatus.username.valid === true ? 'border-blue-400 ring-2 ring-blue-200' :
+                      validationStatus.username.valid === true ? 'border-emerald-400 ring-2 ring-emerald-200' :
                       'border-slate-300 hover:border-slate-400'
                     }`}
+                    style={{
+                      ...(document.activeElement?.id === 'username' && !errors.username && validationStatus.username.valid !== true && {
+                        borderColor: '#14532D',
+                        boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                      })
+                    }}
                   />
                   
                   {/* Indicador de validación */}
                   <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                     {validationStatus.username.checking ? (
-                      <svg className="animate-spin h-4 w-4 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <svg className="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" style={{ color: '#14532D' }}>
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
                     ) : validationStatus.username.valid === true ? (
-                      <svg className="h-4 w-4 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+                      <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" style={{ color: '#14532D' }}>
                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/>
                       </svg>
                     ) : validationStatus.username.valid === false ? (
@@ -549,7 +626,7 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
                 {validationStatus.username.message && (
                   <p className={`text-xs mt-1 font-medium ${
                     validationStatus.username.valid === false ? 'text-red-600' :
-                    validationStatus.username.valid === true ? 'text-blue-600' :
+                    validationStatus.username.valid === true ? 'text-emerald-600' :
                     'text-yellow-600'
                   }`}>
                     {validationStatus.username.message}
@@ -569,33 +646,67 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
                 </label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg className="h-4 w-4 text-slate-500 group-focus-within:text-blue-600 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
+                    <svg className="h-4 w-4 text-slate-500 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor" style={{ color: formData.password ? '#14532D' : '#64748b' }}>
                       <path d="M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z"/>
                     </svg>
                   </div>
                   <input
                     id="password"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     value={formData.password}
                     onChange={(e) => handleInputChange('password', e.target.value)}
                     placeholder="Mínimo 8 caracteres con mayúscula, minúscula y número"
                     disabled={isLoading || !formData.username}
-                    className={`block w-full pl-10 pr-12 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
+                    className={`block w-full pl-10 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
+                      validationStatus.password.checking || validationStatus.password.valid !== null 
+                        ? 'pr-20' 
+                        : 'pr-12'
+                    } ${
                       validationStatus.password.valid === false ? 'border-red-400 ring-2 ring-red-200' :
-                      validationStatus.password.valid === true ? 'border-blue-400 ring-2 ring-blue-200' :
+                      validationStatus.password.valid === true ? 'border-emerald-400 ring-2 ring-emerald-200' :
                       'border-slate-300 hover:border-slate-400'
                     }`}
+                    style={{
+                      ...(document.activeElement?.id === 'password' && !errors.password && validationStatus.password.valid !== true && {
+                        borderColor: '#14532D',
+                        boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                      })
+                    }}
                   />
                   
+                  {/* Botón para mostrar/ocultar contraseña */}
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className={`absolute inset-y-0 flex items-center text-slate-400 hover:text-emerald-600 transition-all duration-200 focus:outline-none ${
+                      validationStatus.password.checking || validationStatus.password.valid !== null 
+                        ? 'right-10' 
+                        : 'right-3'
+                    }`}
+                    disabled={isLoading || !formData.username}
+                    tabIndex={-1}
+                  >
+                    {showPassword ? (
+                      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    ) : (
+                      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                      </svg>
+                    )}
+                  </button>
+                  
                   {/* Indicador de validación */}
-                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
+                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                     {validationStatus.password.checking ? (
-                      <svg className="animate-spin h-4 w-4 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <svg className="animate-spin h-4 w-4 text-emerald-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
                     ) : validationStatus.password.valid === true ? (
-                      <svg className="h-4 w-4 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+                      <svg className="h-4 w-4 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/>
                       </svg>
                     ) : validationStatus.password.valid === false ? (
@@ -610,7 +721,7 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
                 {validationStatus.password.message && (
                   <p className={`text-xs mt-1 font-medium ${
                     validationStatus.password.valid === false ? 'text-red-600' :
-                    validationStatus.password.valid === true ? 'text-blue-600' :
+                    validationStatus.password.valid === true ? 'text-emerald-600' :
                     'text-yellow-600'
                   }`}>
                     {validationStatus.password.message}
@@ -625,21 +736,63 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
                 </label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg className="h-4 w-4 text-slate-500 group-focus-within:text-blue-600 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
+                    <svg className="h-4 w-4 text-slate-500 group-focus-within:text-emerald-600 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z"/>
                     </svg>
                   </div>
                   <input
                     id="confirmPassword"
-                    type="password"
+                    type={showConfirmPassword ? "text" : "password"}
                     value={formData.confirmPassword}
                     onChange={(e) => handleInputChange('confirmPassword', e.target.value)}
                     placeholder="Confirme su contraseña"
                     disabled={isLoading || !formData.password}
-                    className={`block w-full pl-10 pr-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
+                    className={`block w-full pl-10 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md ${
+                      formData.password && formData.confirmPassword 
+                        ? 'pr-20' 
+                        : 'pr-12'
+                    } ${
                       errors.confirmPassword ? 'border-red-400 ring-2 ring-red-200' : 'border-slate-300 hover:border-slate-400'
                     }`}
                   />
+                  {/* Toggle confirm password visibility button */}
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className={`absolute inset-y-0 flex items-center text-slate-400 hover:text-emerald-600 transition-all duration-200 focus:outline-none ${
+                      formData.password && formData.confirmPassword 
+                        ? 'right-10' 
+                        : 'right-3'
+                    }`}
+                    disabled={isLoading || !formData.password}
+                    tabIndex={-1}
+                  >
+                    {showConfirmPassword ? (
+                      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    ) : (
+                      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                      </svg>
+                    )}
+                  </button>
+                  
+                  {/* Indicador de coincidencia de contraseñas */}
+                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                    {formData.password && formData.confirmPassword && (
+                      formData.password === formData.confirmPassword ? (
+                        <svg className="h-4 w-4 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/>
+                        </svg>
+                      ) : (
+                        <svg className="h-4 w-4 text-red-600" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd"/>
+                        </svg>
+                      )
+                    )}
+                  </div>
                 </div>
                 {errors.confirmPassword && (
                   <p className="text-red-600 text-xs mt-1 font-medium">{errors.confirmPassword}</p>
@@ -648,7 +801,7 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
                 {/* Password match indicator */}
                 {formData.password && formData.confirmPassword && (
                   <div className={`text-xs mt-1 font-medium ${
-                    formData.password === formData.confirmPassword ? 'text-blue-600' : 'text-red-600'
+                    formData.password === formData.confirmPassword ? 'text-emerald-600' : 'text-red-600'
                   }`}>
                     {formData.password === formData.confirmPassword ? 
                       '✓ Las contraseñas coinciden' : 
@@ -659,7 +812,7 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
               </div>
 
               {/* Password requirements */}
-              <div className="bg-blue-50/80 border-blue-200/60 text-blue-800 rounded-lg p-3 border backdrop-blur-sm">
+              <div className="bg-emerald-50/80 border-emerald-200/60 text-blue-800 rounded-lg p-3 border backdrop-blur-sm">
                 <p className="text-blue-800 text-sm font-bold mb-2">Requisitos de la contraseña:</p>
                 <ul className="text-blue-700 text-xs space-y-1 font-medium">
                   <li>• Al menos 8 caracteres</li>
@@ -675,7 +828,7 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
                 <button
                   type="submit"
                   disabled={isLoading || !formData.username || !formData.password || !formData.confirmPassword}
-                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 hover:from-blue-700 hover:via-blue-800 hover:to-blue-900 focus:outline-none focus:ring-4 focus:ring-blue-500/50 transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
+                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-gradient-to-r from-emerald-600 via-emerald-700 to-emerald-800 hover:from-emerald-700 hover:via-emerald-800 hover:to-emerald-900 focus:outline-none focus:ring-4 focus:ring-emerald-500/50 transition-all duration-300 transform hover:scale-[1.02] disabled:hover:scale-100 shadow-lg hover:shadow-xl disabled:opacity-75 disabled:cursor-not-allowed"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-transparent rounded-lg"></div>
                   {isLoading ? (

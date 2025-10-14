@@ -209,24 +209,9 @@ const InactivityWarningModal = ({
                 focus:outline-none focus:ring-4
                 ${isCritical || isUrgent
                   ? 'bg-white text-gray-800 hover:bg-gray-100 focus:ring-white/50 shadow-lg'
-                  : 'text-white hover:shadow-lg focus:ring-emerald-500/50 shadow-md'
+                  : 'bg-[#14532D] text-white hover:bg-[#0f3a21] hover:shadow-lg focus:ring-emerald-500/50 shadow-md'
                 }
               `}
-              style={{
-                backgroundColor: (!isCritical && !isUrgent) ? '#14532D' : undefined
-              }}
-              onMouseEnter={(e) => {
-                if (!isCritical && !isUrgent) {
-                  e.target.style.backgroundColor = '#0f3a21';
-                  e.target.style.boxShadow = '0 4px 14px 0 rgba(20, 83, 45, 0.5)';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!isCritical && !isUrgent) {
-                  e.target.style.backgroundColor = '#14532D';
-                  e.target.style.boxShadow = '0 4px 14px 0 rgba(20, 83, 45, 0.4)';
-                }
-              }}
             >
               <span className="flex items-center justify-center gap-2">
                 <span>✅</span>
