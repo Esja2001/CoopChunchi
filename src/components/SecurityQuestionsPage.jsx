@@ -4,7 +4,7 @@ import apiService from '../services/apiService.js';
 import backgroundImage from "/public/assets/images/onu.jpg";
 
 const backgroundStyle = {
-  backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.88) 50%, rgba(51, 65, 85, 0.92) 100%), url(${backgroundImage})`,
+  backgroundImage: `linear-gradient(135deg, rgba(20,83,45,0.35) 0%, rgba(22,101,52,0.30) 30%, rgba(34,119,68,0.25) 70%, rgba(46,125,75,0.20) 100%), url(${backgroundImage})`,
   backgroundSize: "cover",
   backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
@@ -170,13 +170,7 @@ const SecurityQuestionsPage = ({ clientData, cedula, onNext, onBack }) => {
 
   return (
     <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" style={backgroundStyle}>
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-32 h-32 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(20,83,45,0.1)' }}></div>
-        <div className="absolute top-1/3 right-16 w-24 h-24 rounded-lg rotate-45 animate-pulse" style={{ backgroundColor: 'rgba(180,83,9,0.05)', animationDelay: '2s' }}></div>
-        <div className="absolute bottom-1/4 left-1/4 w-20 h-20 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(22,101,52,0.12)', animationDelay: '4s' }}></div>
-      </div>
-
+      
 <div className="min-h-screen flex items-center justify-center p-6 relative z-10">
         <div className={`      w-full max-w-2xl transition-all duration-1000 ${
           isAnimated ? 'transform translate-y-0 opacity-100' : 'transform translate-y-8 opacity-0'

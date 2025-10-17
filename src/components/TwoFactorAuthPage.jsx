@@ -287,13 +287,6 @@ const TwoFactorAuthPage = ({ twoFactorData, onTwoFactorSuccess, onBack }) => {
   return (
     <div className="min-h-screen relative overflow-hidden" style={{ ...backgroundStyle, backgroundColor: '#F5F9F6' }}>
       
-      {/* Elementos decorativos sutiles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-32 h-32 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(20,83,45,0.1)' }}></div>
-        <div className="absolute bottom-20 right-10 w-40 h-40 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(180,83,9,0.08)', animationDelay: "2s" }}></div>
-        <div className="absolute top-1/2 left-1/4 w-24 h-24 rounded-full blur-2xl animate-pulse" style={{ backgroundColor: 'rgba(22,101,52,0.12)', animationDelay: "4s" }}></div>
-      </div>
-
       <div className="min-h-screen flex items-center justify-center p-6 relative z-10">
         <div className={`w-full max-w-md transition-all duration-1000 ${
           isAnimated ? 'transform translate-y-0 opacity-100' : 'transform translate-y-8 opacity-0'

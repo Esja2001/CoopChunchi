@@ -357,6 +357,15 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
 
   const handleTransferError = (error) => {
     console.error('❌ [COOP-TRANSFER] Error en transferencia:', error);
+    
+    // Si es un timeout/cancelación automática, regresar al InternaTransferWindow
+    if (error?.code === 'CANCELLED_BY_TIMEOUT') {
+      console.log('⏰ [COOP-TRANSFER] Timeout detectado, regresando a InternaTransferWindow...');
+      onBack();
+      return;
+    }
+    
+    // Para otros errores, mostrar en el formulario
     setError(error.message);
     setCurrentStep('form');
   };
@@ -446,12 +455,12 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
       // Título principal
       doc.setFontSize(11);
       doc.setFont('helvetica', 'bold');
-      doc.text('COOPERATIVA LAS NAVES LTDA', pageWidth / 2, 20, { align: 'center' });
+      doc.text('COOPERATIVA DE AHORRO Y CREDITO CHUNCHI LTDA', pageWidth / 2, 20, { align: 'center' });
 
       // Subtítulo
       doc.setFontSize(8);
       doc.setFont('helvetica', 'normal');
-      doc.text('LAS NAVES - BOLIVAR', pageWidth / 2, 26, { align: 'center' });
+      doc.text('CHUNCHI - CHIMBORAZO', pageWidth / 2, 26, { align: 'center' });
 
       // Fecha
       const currentDate = new Date().toLocaleString('es-EC', {
@@ -535,7 +544,7 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
       );
 
       doc.text(
-        'COOPERATIVA LAS NAVES LTDA - Las Naves, Bolívar',
+        'COOPERATIVA DE AHORRO Y CREDITO CHUNCHI LTDA - Chunchi, Chimborazo',
         pageWidth / 2,
         finalY + 22,
         { align: 'center' }
@@ -602,8 +611,8 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
     return (
       <div className="p-6 h-full bg-[#F5F9F6] overflow-auto">
         <div className="max-w-2xl mx-auto">
-          <div className="bg-white border border-green-200/60 rounded-2xl p-8 text-center shadow-lg">
-            <div className="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-500/20">
+          <div className="bg-white border border-emerald-200/60 rounded-2xl p-8 text-center shadow-lg">
+            <div className="w-20 h-20 bg-[#14532D] rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/20">
               <svg className="w-10 h-10 text-white" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" />
               </svg>
@@ -612,7 +621,7 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
             <div className="mb-4">
               <img src="/assets/images/logolasnaves_c.png" alt="Las Naves" className="mx-auto h-16" />
             </div>
-            <h2 className="text-2xl font-bold text-green-900 mb-4">¡Transferencia Exitosa!</h2>
+            <h2 className="text-2xl font-bold text-[#14532D] mb-4">¡Transferencia Exitosa!</h2>
             <p className="text-gray-600 mb-6">Tu transferencia se ha procesado correctamente</p>
 
             {transferResult && (
@@ -664,7 +673,7 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
               </button>
               <button
                 onClick={handleNewTransfer}
-                className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 shadow-md shadow-green-500/20"
+                className="w-full bg-[#14532D] hover:bg-[#0f3a21] text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-500/50"
               >
                 Nueva Transferencia
               </button>
@@ -700,13 +709,13 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
 
         {/* Título y Stepper */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-green-900">Transferencia Local</h1>
+          <h1 className="text-2xl font-bold text-[#14532D]">Transferencia Local</h1>
           {/* Stepper */}
           <div className="flex items-center">
             {/* Paso 1 - ACTIVO */}
-            <div className="flex items-center text-green-600">
-              <div className="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center font-bold text-sm">1</div>
-              <span className="ml-2 text-sm font-medium text-green-600">Formulario</span>
+            <div className="flex items-center text-emerald-600">
+              <div className="w-8 h-8 rounded-full bg-[#14532D] text-white flex items-center justify-center font-bold text-sm shadow-md shadow-emerald-500/20">1</div>
+              <span className="ml-2 text-sm font-medium text-emerald-600">Formulario</span>
             </div>
 
             {/* Línea conectora 1-2 */}
@@ -785,8 +794,8 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
                     value={formData.beneficiary}
                     onChange={handleInputChange}
                     disabled={groupedBeneficiaries.length === 0 || Boolean(lockedBeneficiaryId)}
-                    className={`w-full px-4 py-2 bg-white border rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.beneficiary ? 'border-red-500' : 'border-gray-300'
-                      } ${preselectedContact || lockedBeneficiaryId ? 'border-green-400 bg-green-50/20' : ''}`}
+                    className={`w-full px-4 py-2 bg-white border-2 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.beneficiary ? 'border-red-500' : 'border-gray-300'
+                      } ${preselectedContact || lockedBeneficiaryId ? 'border-[#14532D] bg-emerald-50/20' : ''}`}
                   >
                     <option value="">
                       {groupedBeneficiaries.length === 0
@@ -875,7 +884,7 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
                           onChange={handleInputChange}
                           placeholder="0.00"
                           disabled={!formData.beneficiary}
-                          className={`w-full pl-7 pr-4 py-2 bg-white border rounded-md text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.amount ? 'border-red-500' : 'border-gray-300'}`}
+                          className={`w-full pl-7 pr-4 py-2 bg-white border-2 rounded-md text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.amount ? 'border-red-500' : 'border-gray-300'}`}
                         />
                       </div>
                       {errors.amount && (
@@ -892,7 +901,7 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
                         name="fromAccount"
                         value={formData.fromAccount}
                         onChange={handleInputChange}
-                        className={`w-full px-4 py-2 bg-white border rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.fromAccount ? 'border-red-500' : 'border-gray-300'}`}
+                        className={`w-full px-4 py-2 bg-white border-2 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 ${errors.fromAccount ? 'border-red-500' : 'border-gray-300'}`}
                       >
                         <option value="">Selecciona una opción</option>
                         {accounts.map((account) => (
@@ -919,7 +928,7 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
                       onChange={handleInputChange}
                       placeholder="Transferencia Local"
                       maxLength="40"
-                      className={`w-full px-4 py-2 bg-white border rounded-md text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.description ? 'border-red-500' : 'border-gray-300'}`}
+                      className={`w-full px-4 py-2 bg-white border-2 rounded-md text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 ${errors.description ? 'border-red-500' : 'border-gray-300'}`}
                     />
                     {errors.description && (
                       <p className="text-red-500 text-sm mt-1">{errors.description}</p>
@@ -940,7 +949,7 @@ const TransferCoopint = ({ onBack, preselectedContact = null, onShowAddAccount }
                       hasInsufficientFundsError() ||
                       beneficiaries.length === 0
                     }
-                    className="w-full md:w-auto flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white font-medium py-2 px-6 rounded-md transition-all duration-300 flex items-center justify-center"
+                    className="w-full md:w-auto flex-1 bg-[#14532D] hover:bg-[#0f3a21] disabled:bg-gray-400 text-white font-medium py-2 px-6 rounded-md transition-all duration-300 flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-emerald-500/50"
                   >
                     {validatingFunds ? (
                       <>

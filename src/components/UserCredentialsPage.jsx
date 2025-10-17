@@ -4,7 +4,7 @@ import apiService from '../services/apiService.js';
 import backgroundImage from "/public/assets/images/onu.jpg";
 
 const backgroundStyle = {
-  backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.88) 50%, rgba(51, 65, 85, 0.92) 100%), url(${backgroundImage})`,
+  backgroundImage: `linear-gradient(135deg, rgba(20,83,45,0.35) 0%, rgba(22,101,52,0.30) 30%, rgba(34,119,68,0.25) 70%, rgba(46,125,75,0.20) 100%), url(${backgroundImage})`,
   backgroundSize: "cover",
   backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
@@ -255,11 +255,7 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
   if (currentStep === 'terms') {
     return (
       <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" style={backgroundStyle}>
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 left-10 w-32 h-32 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(20,83,45,0.1)' }}></div>
-          <div className="absolute bottom-20 right-10 w-40 h-40 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(180,83,9,0.08)', animationDelay: "2s" }}></div>
-        </div>
-
+        
         <div className="min-h-screen flex items-center justify-center p-6 relative z-10">
           <div className={`w-full max-w-xl transition-all duration-1000 ${
             isAnimated ? 'transform translate-y-0 opacity-100' : 'transform translate-y-8 opacity-0'
@@ -467,11 +463,7 @@ const UserCredentialsPage = ({ registrationData, onNext, onBack }) => {
   // STEP 2: CREDENCIALES
   return (
     <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" style={backgroundStyle}>
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-32 h-32 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(20,83,45,0.1)' }}></div>
-        <div className="absolute bottom-20 right-10 w-40 h-40 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(180,83,9,0.08)', animationDelay: "2s" }}></div>
-      </div>
-
+      
       <div className="min-h-screen flex items-center justify-center p-6 relative z-10">
         <div className="w-full max-w-md">
           

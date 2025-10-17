@@ -18,6 +18,10 @@ const CodeSecurityInternalTransfer = ({
   const [resendCooldown, setResendCooldown] = useState(0);
   const [transferExecuting, setTransferExecuting] = useState(false);
   
+  // ✅ SISTEMA DE 3 INTENTOS
+  const [attemptCount, setAttemptCount] = useState(0);
+  const MAX_ATTEMPTS = 3;
+  
   // ✅ NUEVO ESTADO PARA CONTROLAR LA ANIMACIÓN DE ÉXITO
   const [showSuccessAnimation, setShowSuccessAnimation] = useState(false);
   const [transferResult, setTransferResult] = useState(null);
@@ -178,16 +182,33 @@ const CodeSecurityInternalTransfer = ({
         
         // ✅ MANEJO ESPECÍFICO DE ERRORES
         if (result.error.code === 'INVALID_OTP_CODE') {
-          setError('Código incorrecto. Verifica e intenta nuevamente');
+          const newAttemptCount = attemptCount + 1;
+          setAttemptCount(newAttemptCount);
+          
+          console.log(`⚠️ [ATTEMPT] Intento ${newAttemptCount} de ${MAX_ATTEMPTS}`);
+          
+          if (newAttemptCount >= MAX_ATTEMPTS) {
+            console.log('🚨 [MAX-ATTEMPTS] Se alcanzó el máximo de intentos');
+            setErrorMessage('Has alcanzado el máximo de intentos. La transferencia ha sido cancelada por seguridad.');
+            setShowErrorAnimation(true);
+            return; // No llamar onTransferError hasta que termine la animación
+          }
+          
+          setError(`Código incorrecto. Te quedan ${MAX_ATTEMPTS - newAttemptCount} intentos`);
           setOtpCode(['', '', '', '', '', '']);
           inputRefs.current[0]?.focus();
+          return; // No llamar onTransferError, permitir reintentar
         } else if (result.error.code === 'EXPIRED_OTP_CODE') {
           setError('El código ha expirado. Solicita uno nuevo');
           setResendCooldown(0); // Permitir reenvío inmediato
+          setAttemptCount(0); // Resetear intentos
+          return;
         } else if (result.error.code === 'INVALID_OTP_SESSION') {
           setError('La sesión de seguridad ha expirado. Solicita un nuevo código');
           setOtpCode(['', '', '', '', '', '']);
           setResendCooldown(0);
+          setAttemptCount(0); // Resetear intentos
+          return;
         } else if (result.error.code === 'SERVER_ERROR' || result.error.code === 'NETWORK_ERROR' || result.error.code === 'TIMEOUT_ERROR') {
           // ✅ ERRORES GRAVES - MOSTRAR ANIMACIÓN DE CANCELACIÓN
           console.log('🚨 [TRANSFER-ERROR] Error grave detectado, mostrando animación de cancelación');
@@ -218,11 +239,13 @@ const CodeSecurityInternalTransfer = ({
     if (resendCooldown > 0) return;
     
     console.log('🔄 [OTP-RESEND] 🟡 Reenviando código OTP...');
+    console.log('🔄 [ATTEMPT-RESET] Reseteando contador de intentos');
     
     setResendLoading(true);
     setOtpCode(['', '', '', '', '', '']);
     setIdemsg(null);
     setError(null);
+    setAttemptCount(0); // ✅ RESETEAR INTENTOS AL REENVIAR
     
     // ✅ RESETEAR EL FLAG Y SOLICITAR NUEVO CÓDIGO
     otpRequestedRef.current = false;
@@ -413,7 +436,7 @@ const CodeSecurityInternalTransfer = ({
             {/* ✅ ESTADO DE CARGA INICIAL */}
             {loading && !idemsg && (
               <div className="text-center py-12">
-                <div className="w-16 h-16 bg-gradient-to-r from-[#166534] to-[#14532D] rounded-2xl flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg shadow-green-500/20">
+                <div className="w-16 h-16 bg-[#14532D] rounded-2xl flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg shadow-emerald-500/20">
                   <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/>
                   </svg>
@@ -427,7 +450,7 @@ const CodeSecurityInternalTransfer = ({
             {!loading && idemsg && (
               <div className="space-y-6">
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-gradient-to-r from-[#166534] to-[#14532D] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-green-500/20">
+                  <div className="w-16 h-16 bg-[#14532D] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/20">
                     <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/>
                     </svg>
@@ -451,7 +474,7 @@ const CodeSecurityInternalTransfer = ({
                       onChange={e => handleInputChange(index, e.target.value)}
                       onKeyDown={e => handleKeyDown(index, e)}
                       onPaste={handlePaste}
-                      className="w-12 h-12 text-center text-xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 hover:border-gray-300"
+                      className="w-12 h-12 text-center text-xl font-bold bg-white border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-200 hover:border-gray-400"
                       disabled={transferExecuting}
                     />
                   ))}
@@ -481,7 +504,7 @@ const CodeSecurityInternalTransfer = ({
                     <button
                       onClick={handleResendCode}
                       disabled={resendLoading || transferExecuting}
-                      className="text-sm text-green-600 hover:text-green-800 font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors bg-green-50 hover:bg-green-100 px-4 py-2 rounded-lg"
+                      className="text-sm text-emerald-600 hover:text-emerald-800 font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors bg-emerald-50/80 hover:bg-emerald-100/80 px-4 py-2 rounded-lg backdrop-blur-sm"
                     >
                       {resendLoading ? 'Enviando nuevo código...' : '📱 Reenviar código'}
                     </button>
@@ -492,7 +515,7 @@ const CodeSecurityInternalTransfer = ({
                 <button
                   onClick={executeTransfer}
                   disabled={transferExecuting || otpCode.join('').length !== 6 || !idemsg}
-                  className="w-full bg-gradient-to-r from-[#166534] to-[#14532D] text-white py-4 px-6 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:from-green-700 hover:to-green-800 transition-all duration-200 flex items-center justify-center space-x-2 text-lg shadow-lg shadow-green-500/20"
+                  className="w-full bg-[#14532D] text-white py-4 px-6 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#0f3a21] focus:outline-none focus:ring-4 focus:ring-emerald-500/50 transition-all duration-200 flex items-center justify-center space-x-2 text-lg shadow-lg"
                 >
                   {transferExecuting ? (
                     <>
@@ -535,7 +558,7 @@ const CodeSecurityInternalTransfer = ({
                     otpRequestedRef.current = false;
                     requestOTPCode();
                   }}
-                  className="bg-[#166534] hover:bg-[#14532D] text-white font-medium py-3 px-6 rounded-xl transition-colors"
+                  className="bg-[#14532D] hover:bg-[#0f3a21] text-white font-medium py-3 px-6 rounded-xl transition-colors focus:outline-none focus:ring-4 focus:ring-emerald-500/50"
                 >
                   Reintentar envío
                 </button>

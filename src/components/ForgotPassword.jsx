@@ -6,7 +6,7 @@ import backgroundImage from "/public/assets/images/onu.jpg";
 
 // Match RegisterPage overlay: dark gradient + background image for opacity/dim effect
 const backgroundStyle = {
-  backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.88) 50%, rgba(51, 65, 85, 0.92) 100%), url(${backgroundImage})`,
+  backgroundImage: `linear-gradient(135deg, rgba(20,83,45,0.35) 0%, rgba(22,101,52,0.30) 30%, rgba(34,119,68,0.25) 70%, rgba(46,125,75,0.20) 100%), url(${backgroundImage})`,
   backgroundSize: "cover",
   backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
@@ -36,6 +36,10 @@ const ForgotPassword = ({ onBackToLogin }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [alert, setAlert] = useState(null);
   const [isAnimated, setIsAnimated] = useState(false);
+  
+  // Estados para mostrar/ocultar contraseñas
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // Estados de validación automática
   const [usernameStatus, setUsernameStatus] = useState('idle'); // 'idle', 'checking', 'valid', 'invalid'
@@ -366,13 +370,7 @@ const ForgotPassword = ({ onBackToLogin }) => {
 
   return (
     <div className="min-h-screen relative overflow-hidden" style={backgroundStyle}>
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-32 h-32 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(20,83,45,0.1)' }}></div>
-        <div className="absolute top-1/3 right-16 w-24 h-24 rounded-lg rotate-45 animate-pulse" style={{ backgroundColor: 'rgba(180,83,9,0.05)', animationDelay: '2s' }}></div>
-        <div className="absolute bottom-1/4 left-1/4 w-20 h-20 rounded-full blur-3xl animate-pulse" style={{ backgroundColor: 'rgba(22,101,52,0.12)', animationDelay: '4s' }}></div>
-      </div>
-
+      
       <div className="min-h-screen flex items-center justify-center p-6 relative z-10">
         <div className={`w-full max-w-md transition-all duration-1000 ${
           isAnimated ? 'transform translate-y-0 opacity-100' : 'transform translate-y-8 opacity-0'
@@ -535,42 +533,78 @@ const ForgotPassword = ({ onBackToLogin }) => {
                       <label htmlFor="newPassword" className="block text-xs font-bold text-slate-700 tracking-wide uppercase">
                         Nueva Contraseña
                       </label>
-                      <input
-                        id="newPassword"
-                        name="newPassword"
-                        type="password"
-                        value={formData.newPassword}
-                        onChange={handleInputChange}
-                        placeholder="Ingrese su nueva contraseña"
-                        className="block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
-                        style={{
-                          ...(document.activeElement?.id === 'newPassword' && {
-                            borderColor: '#14532D',
-                            boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
-                          })
-                        }}
-                      />
+                      <div className="relative">
+                        <input
+                          id="newPassword"
+                          name="newPassword"
+                          type={showNewPassword ? "text" : "password"}
+                          value={formData.newPassword}
+                          onChange={handleInputChange}
+                          placeholder="Ingrese su nueva contraseña"
+                          className="block w-full px-3 py-3 pr-10 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
+                          style={{
+                            ...(document.activeElement?.id === 'newPassword' && {
+                              borderColor: '#14532D',
+                              boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                            })
+                          }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowNewPassword(!showNewPassword)}
+                          className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 transition-colors duration-200"
+                          tabIndex="-1"
+                        >
+                          {showNewPassword ? (
+                            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z" />
+                            </svg>
+                          ) : (
+                            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.07,15.5 22.27,13.86 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z" />
+                            </svg>
+                          )}
+                        </button>
+                      </div>
                     </div>
 
                     <div className="space-y-2">
                       <label htmlFor="confirmPassword" className="block text-xs font-bold text-slate-700 tracking-wide uppercase">
                         Confirmar Nueva Contraseña
                       </label>
-                      <input
-                        id="confirmPassword"
-                        name="confirmPassword"
-                        type="password"
-                        value={formData.confirmPassword}
-                        onChange={handleInputChange}
-                        placeholder="Confirme su nueva contraseña"
-                        className="block w-full px-3 py-3 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
-                        style={{
-                          ...(document.activeElement?.id === 'confirmPassword' && {
-                            borderColor: '#14532D',
-                            boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
-                          })
-                        }}
-                      />
+                      <div className="relative">
+                        <input
+                          id="confirmPassword"
+                          name="confirmPassword"
+                          type={showConfirmPassword ? "text" : "password"}
+                          value={formData.confirmPassword}
+                          onChange={handleInputChange}
+                          placeholder="Confirme su nueva contraseña"
+                          className="block w-full px-3 py-3 pr-10 border-2 rounded-lg bg-white text-slate-800 placeholder-slate-500 focus:outline-none transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md border-slate-300 hover:border-slate-400"
+                          style={{
+                            ...(document.activeElement?.id === 'confirmPassword' && {
+                              borderColor: '#14532D',
+                              boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)'
+                            })
+                          }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                          className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 transition-colors duration-200"
+                          tabIndex="-1"
+                        >
+                          {showConfirmPassword ? (
+                            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z" />
+                            </svg>
+                          ) : (
+                            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.07,15.5 22.27,13.86 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z" />
+                            </svg>
+                          )}
+                        </button>
+                      </div>
                     </div>
 
                     {/* Indicador de coincidencia de contraseñas */}
@@ -733,7 +767,7 @@ const ForgotPassword = ({ onBackToLogin }) => {
                       onClick={handleBack}
                       className="flex-1 py-3 px-4 border-2 border-slate-300 text-sm font-medium rounded-lg text-slate-700 bg-white hover:bg-slate-50 hover:border-slate-400 transition-all duration-200 shadow-sm hover:shadow-md"
                     >
-                      ← VOLVER
+                      REGRESAR
                     </button>
                     <button
                       type="submit"

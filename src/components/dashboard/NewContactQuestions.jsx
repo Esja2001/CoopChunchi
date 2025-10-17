@@ -258,7 +258,7 @@ const NewContactQuestions = ({ beneficiaryData, onSecurityValidated, onBack, onC
                     onKeyPress={handleKeyPress}
                     placeholder="Ingresa tu respuesta"
                     disabled={isValidating}
-                    className="w-full px-4 py-3 bg-white/90 border border-gray-300 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 disabled:opacity-50"
+                    className="w-full px-4 py-3 bg-white/90 border-2 border-gray-300 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 disabled:opacity-50"
                     autoFocus
                   />
                   {validationAttempts > 0 && (
@@ -286,7 +286,7 @@ const NewContactQuestions = ({ beneficiaryData, onSecurityValidated, onBack, onC
                   type="button"
                   onClick={handleValidateAnswer}
                   disabled={isValidating || !userAnswer.trim()}
-                  className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center shadow-md shadow-green-500/20"
+                  className="flex-1 bg-[#14532D] hover:bg-[#0f3a21] disabled:bg-gray-400 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-500/50"
                 >
                   {isValidating ? (
                     <>

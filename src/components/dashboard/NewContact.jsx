@@ -801,7 +801,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                     onChange={handleBankSearchChange}
                     onFocus={() => setShowBankDropdown(true)}
                     placeholder="Buscar banco (ej: Pich, Las Naves)..."
-                    className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.bankDestination ? 'border-red-500' : 'border-gray-300'
+                    className={`w-full px-4 py-3 bg-white/90 border-2 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 ${errors.bankDestination ? 'border-red-500' : 'border-gray-300'
                       }`}
                   />
 
@@ -853,7 +853,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                   name="accountType"
                   value={formData.accountType}
                   onChange={handleInputChange}
-                  className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.accountType ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full px-4 py-3 bg-white/90 border-2 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 ${errors.accountType ? 'border-red-500' : 'border-gray-300'
                     }`}
                 >
                   <option value="">Selecciona una opción</option>
@@ -879,7 +879,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                   value={formData.accountNumber}
                   onChange={handleInputChange}
                   placeholder="Ingresa el número de cuenta"
-                  className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.accountNumber ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full px-4 py-3 bg-white/90 border-2 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 ${errors.accountNumber ? 'border-red-500' : 'border-gray-300'
                     }`}
                 />
                 {errors.accountNumber && (
@@ -936,7 +936,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                     placeholder={`Ingresa el ${getSelectedIdTypeInfo()?.name.toLowerCase() || 'número de identificación'}`}
                     disabled={!formData.identificationType}
                     maxLength={getSelectedIdTypeInfo()?.validationLength?.max || 20}
-                    className={`flex-1 px-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.identificationNumber ? 'border-red-500' : 'border-gray-300'
+                    className={`flex-1 px-4 py-3 bg-white/90 border-2 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${errors.identificationNumber ? 'border-red-500' : 'border-gray-300'
                       }`}
                   />
                   {isValidatingId && (
@@ -990,7 +990,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                     value={formData.beneficiaryName}
                     onChange={handleInputChange}
                     placeholder="Ingresa el nombre completo"
-                    className={`w-full px-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.beneficiaryName ? 'border-red-500' : 'border-gray-300'
+                    className={`w-full px-4 py-3 bg-white/90 border-2 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 ${errors.beneficiaryName ? 'border-red-500' : 'border-gray-300'
                       }`}
                   />
                   {errors.beneficiaryName && (
@@ -1015,7 +1015,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="ejemplo@correo.com"
-                      className={`w-full pl-10 pr-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.email ? 'border-red-500' : 'border-gray-300'
+                      className={`w-full pl-10 pr-4 py-3 bg-white/90 border-2 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 ${errors.email ? 'border-red-500' : 'border-gray-300'
                         }`}
                     />
                   </div>
@@ -1036,7 +1036,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                       <button
                         type="button"
                         onClick={() => setShowCountryDropdown(!showCountryDropdown)}
-                        className="flex items-center space-x-2 px-3 py-3 bg-white/90 border border-gray-300 rounded-xl hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 min-w-[120px]"
+                        className="flex items-center space-x-2 px-3 py-3 bg-white/90 border-2 border-gray-300 rounded-xl hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 min-w-[120px]"
                       >
                         <span className="text-lg">{getSelectedCountry()?.flag || '🌍'}</span>
                         <span className="text-gray-700 font-medium text-sm">{getSelectedCountry()?.country.split(' ')[0]}</span>
@@ -1082,7 +1082,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="999 999 999"
-                      className={`flex-1 px-4 py-3 bg-white/90 border rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-400/50 transition-all duration-300 ${errors.phone ? 'border-red-500' : 'border-gray-300'
+                      className={`flex-1 px-4 py-3 bg-white/90 border-2 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-300 ${errors.phone ? 'border-red-500' : 'border-gray-300'
                         }`}
                     />
                   </div>
@@ -1112,7 +1112,7 @@ const NewContact = ({ onBack, onContactCreated, onProceedToTransfer }) => {
                   type="button"
                   onClick={handleContinue}
                   disabled={isCreating}
-                  className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center shadow-md shadow-green-500/20"
+                  className="flex-1 bg-[#14532D] hover:bg-[#0f3a21] disabled:bg-gray-400 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-500/50"
                 >
                   {isCreating ? (
                     <>

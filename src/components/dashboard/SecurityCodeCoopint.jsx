@@ -17,6 +17,10 @@ const SecurityquestionCoopint = ({
   const [resendCooldown, setResendCooldown] = useState(0);
   const [transferExecuting, setTransferExecuting] = useState(false);
   
+  // ✅ CONTADOR DE INTENTOS (máximo 3)
+  const [attemptCount, setAttemptCount] = useState(0);
+  const MAX_ATTEMPTS = 3;
+  
   // ✅ NUEVO ESTADO PARA CONTROLAR LA ANIMACIÓN DE ÉXITO
   const [showSuccessAnimation, setShowSuccessAnimation] = useState(false);
   const [transferResult, setTransferResult] = useState(null);
@@ -166,6 +170,9 @@ const SecurityquestionCoopint = ({
       if (result.success) {
         console.log('✅ [COOP-TRANSFER-SUCCESS] Transferencia cooperativa ejecutada exitosamente');
         
+        // ✅ RESETEAR INTENTOS EN CASO DE ÉXITO
+        setAttemptCount(0);
+        
         // ✅ GUARDAR EL RESULTADO Y MOSTRAR ANIMACIÓN
         setTransferResult(result.data);
         setShowSuccessAnimation(true);
@@ -174,18 +181,39 @@ const SecurityquestionCoopint = ({
       } else {
         console.error('❌ [COOP-TRANSFER-ERROR] Error ejecutando transferencia cooperativa:', result.error);
         
-        // ✅ MANEJO ESPECÍFICO DE ERRORES
+        // ✅ MANEJO ESPECÍFICO DE ERRORES CON CONTADOR DE INTENTOS
         if (result.error.code === 'INVALID_OTP_CODE') {
-          setError('Código incorrecto. Verifica e intenta nuevamente');
-          setOtpCode(['', '', '', '', '', '']);
-          inputRefs.current[0]?.focus();
+          const newAttemptCount = attemptCount + 1;
+          setAttemptCount(newAttemptCount);
+          
+          console.log(`🔢 [COOP-OTP-ATTEMPTS] Intento ${newAttemptCount} de ${MAX_ATTEMPTS}`);
+          
+          if (newAttemptCount >= MAX_ATTEMPTS) {
+            // ✅ SE ALCANZÓ EL MÁXIMO DE INTENTOS - CANCELAR TRANSFERENCIA
+            console.log('🚨 [COOP-OTP-ATTEMPTS] Máximo de intentos alcanzado, cancelando transferencia');
+            setErrorMessage('Has superado el número máximo de intentos. Por seguridad, la transferencia ha sido cancelada.');
+            setShowErrorAnimation(true);
+            return; // No ejecutar onTransferError aún, esperar animación
+          } else {
+            // ✅ AÚN HAY INTENTOS DISPONIBLES - NO LLAMAR onTransferError
+            const remainingAttempts = MAX_ATTEMPTS - newAttemptCount;
+            setError(`Código incorrecto. Te quedan ${remainingAttempts} ${remainingAttempts === 1 ? 'intento' : 'intentos'}.`);
+            setOtpCode(['', '', '', '', '', '']);
+            inputRefs.current[0]?.focus();
+            console.log('✅ [COOP-OTP-ATTEMPTS] Usuario puede intentar de nuevo');
+            return; // ✅ IMPORTANTE: Salir sin llamar onTransferError
+          }
         } else if (result.error.code === 'EXPIRED_OTP_CODE') {
           setError('El código ha expirado. Solicita uno nuevo');
           setResendCooldown(0); // Permitir reenvío inmediato
+          setAttemptCount(0); // Resetear intentos si el código expiró
+          onTransferError(result.error);
         } else if (result.error.code === 'INVALID_OTP_SESSION') {
           setError('La sesión de seguridad ha expirado. Solicita un nuevo código');
           setOtpCode(['', '', '', '', '', '']);
           setResendCooldown(0);
+          setAttemptCount(0); // Resetear intentos si la sesión expiró
+          onTransferError(result.error);
         } else if (result.error.code === 'SERVER_ERROR' || result.error.code === 'NETWORK_ERROR' || result.error.code === 'TIMEOUT_ERROR') {
           // ✅ ERRORES GRAVES - MOSTRAR ANIMACIÓN DE CANCELACIÓN
           console.log('🚨 [COOP-TRANSFER-ERROR] Error grave detectado, mostrando animación de cancelación');
@@ -194,9 +222,8 @@ const SecurityquestionCoopint = ({
           return; // No ejecutar onTransferError aún
         } else {
           setError(result.error.message || 'Error al procesar la transferencia cooperativa');
+          onTransferError(result.error);
         }
-        
-        onTransferError(result.error);
       }
     } catch (error) {
       console.error('💥 [COOP-TRANSFER-CRASH] Error inesperado:', error);
@@ -236,6 +263,10 @@ const SecurityquestionCoopint = ({
     setOtpCode(['', '', '', '', '', '']);
     setIdemsg(null);
     setError(null);
+    
+    // ✅ RESETEAR CONTADOR DE INTENTOS AL SOLICITAR NUEVO CÓDIGO
+    setAttemptCount(0);
+    console.log('🔢 [COOP-OTP-ATTEMPTS] Contador de intentos reseteado');
     
     // Resetear el flag y solicitar nuevo código
     otpRequestedRef.current = false;
@@ -326,9 +357,9 @@ const SecurityquestionCoopint = ({
       <div className="flex-1 h-px bg-emerald-300 mx-4"></div>
       
       {/* Paso 2 - ACTIVO */}
-      <div className="flex items-center text-blue-600">
-        <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-blue-500/20">2</div>
-        <span className="ml-2 text-sm font-medium text-blue-600">Código Seguridad</span>
+      <div className="flex items-center text-emerald-600">
+        <div className="w-8 h-8 rounded-full bg-[#14532D] text-white flex items-center justify-center font-bold text-sm shadow-md shadow-emerald-500/20">2</div>
+        <span className="ml-2 text-sm font-medium text-emerald-600">Código Seguridad</span>
       </div>
       
       {/* Línea conectora 2-3 */}
@@ -350,7 +381,7 @@ const SecurityquestionCoopint = ({
         <div className="lg:w-1/2">
           <div className="bg-white/90 rounded-2xl shadow-lg border border-slate-200/60 p-6 h-fit backdrop-blur-sm">
             <div className="flex items-center mb-4">
-              <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full flex items-center justify-center mr-3 shadow-md shadow-blue-500/20">
+              <div className="w-10 h-10 bg-[#14532D] rounded-full flex items-center justify-center mr-3 shadow-md shadow-emerald-500/20">
                 <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12,2A3,3 0 0,1 15,5V7H16A2,2 0 0,1 18,9V19A2,2 0 0,1 16,21H8A2,2 0 0,1 6,19V9A2,2 0 0,1 8,7H9V5A3,3 0 0,1 12,2M12,4A1,1 0 0,0 11,5V7H13V5A1,1 0 0,0 12,4Z"/>
                 </svg>
@@ -359,28 +390,28 @@ const SecurityquestionCoopint = ({
             </div>
             
             <div className="space-y-4">
-              <div className="bg-blue-50/80 rounded-lg p-4 backdrop-blur-sm">
+              <div className="bg-emerald-50/80 rounded-lg p-4 backdrop-blur-sm">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-sm font-medium text-blue-700">Cuenta Origen:</span>
+                  <span className="text-sm font-medium text-emerald-700">Cuenta Origen:</span>
                 </div>
-                <div className="text-sm font-mono text-blue-800 bg-white/80 p-2 rounded border backdrop-blur-sm">
+                <div className="text-sm font-mono text-emerald-800 bg-white/80 p-2 rounded border backdrop-blur-sm">
                   {formatAccountNumber(transferData.cuentaOrigen)}
                 </div>
               </div>
               
                 <div className="flex justify-center">
-                <div className="w-8 h-8 bg-gradient-to-r from-blue-100 to-sky-100 rounded-full flex items-center justify-center">
-                  <svg className="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                <div className="w-8 h-8 bg-emerald-100/80 rounded-full flex items-center justify-center">
+                  <svg className="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M4,15V9H12L7.5,4.5L9,3L16,10L9,17L7.5,15.5L12,11H4Z"/>
                   </svg>
                 </div>
               </div>
               
-              <div className="bg-blue-50/80 rounded-lg p-4 backdrop-blur-sm">
+              <div className="bg-emerald-50/80 rounded-lg p-4 backdrop-blur-sm">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-sm font-medium text-blue-700">Beneficiario:</span>
+                  <span className="text-sm font-medium text-emerald-700">Beneficiario:</span>
                 </div>
-                <div className="text-sm font-semibold text-blue-800 bg-white/80 p-2 rounded border backdrop-blur-sm">
+                <div className="text-sm font-semibold text-emerald-800 bg-white/80 p-2 rounded border backdrop-blur-sm">
                   {transferData.beneficiario?.name}
                 </div>
                 <div className="text-xs text-emerald-600 mt-1">
@@ -391,15 +422,15 @@ const SecurityquestionCoopint = ({
               <div className="border-t border-slate-200/60 pt-4">
                 <div className="flex justify-between items-center mb-3">
                   <span className="text-base font-medium text-slate-800">Monto a transferir:</span>
-                  <span className="text-2xl font-bold text-blue-600">
+                  <span className="text-2xl font-bold text-emerald-600">
                     {formatCurrency(transferData.monto)}
                   </span>
                 </div>
                 
                 {transferData.descripcion && (
-                  <div className="mt-3 p-3 bg-blue-50/80 rounded-lg backdrop-blur-sm">
-                    <span className="text-sm font-medium text-blue-800">Descripción:</span>
-                    <p className="text-sm text-blue-700 mt-1">{transferData.descripcion}</p>
+                  <div className="mt-3 p-3 bg-emerald-50/80 rounded-lg backdrop-blur-sm">
+                    <span className="text-sm font-medium text-emerald-800">Descripción:</span>
+                    <p className="text-sm text-emerald-700 mt-1">{transferData.descripcion}</p>
                   </div>
                 )}
 
@@ -420,7 +451,7 @@ const SecurityquestionCoopint = ({
             {/* Estado de carga inicial */}
                 {loading && !idemsg && (
               <div className="text-center py-12">
-                <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg shadow-blue-500/20">
+                <div className="w-16 h-16 bg-[#14532D] rounded-2xl flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg shadow-emerald-500/20">
                   <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/>
                   </svg>
@@ -434,7 +465,7 @@ const SecurityquestionCoopint = ({
             {!loading && idemsg && (
               <div className="space-y-6">
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-500/20">
+                  <div className="w-16 h-16 bg-[#14532D] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/20">
                     <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/>
                     </svg>
@@ -458,7 +489,7 @@ const SecurityquestionCoopint = ({
                       onChange={e => handleInputChange(index, e.target.value)}
                       onKeyDown={e => handleKeyDown(index, e)}
                       onPaste={handlePaste}
-                      className="w-12 h-12 text-center text-xl font-bold bg-white/90 border-2 border-slate-200/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all duration-200 hover:border-slate-300/60 backdrop-blur-sm shadow-sm"
+                      className="w-12 h-12 text-center text-xl font-bold bg-white/90 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14532D] transition-all duration-200 hover:border-gray-400 backdrop-blur-sm shadow-sm"
                       disabled={transferExecuting}
                     />
                   ))}
@@ -488,7 +519,7 @@ const SecurityquestionCoopint = ({
                     <button
                       onClick={handleResendCode}
                       disabled={resendLoading || transferExecuting}
-                      className="text-sm text-blue-600 hover:text-blue-800 font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors bg-blue-50/80 hover:bg-blue-100/80 px-4 py-2 rounded-lg backdrop-blur-sm"
+                      className="text-sm text-emerald-600 hover:text-emerald-800 font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors bg-emerald-50/80 hover:bg-emerald-100/80 px-4 py-2 rounded-lg backdrop-blur-sm"
                     >
                       {resendLoading ? 'Enviando nuevo código...' : 'Reenviar código'}
                     </button>
@@ -499,7 +530,7 @@ const SecurityquestionCoopint = ({
                 <button
                   onClick={executeTransfer}
                   disabled={transferExecuting || otpCode.join('').length !== 6 || !idemsg}
-                  className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 px-6 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:from-blue-700 hover:to-blue-800 transition-all duration-200 flex items-center justify-center space-x-2 text-lg shadow-lg shadow-blue-500/20"
+                  className="w-full bg-[#14532D] hover:bg-[#0f3a21] text-white py-4 px-6 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center space-x-2 text-lg shadow-lg shadow-emerald-500/20 focus:outline-none focus:ring-4 focus:ring-emerald-500/50"
                 >
                   {transferExecuting ? (
                     <>
@@ -542,7 +573,7 @@ const SecurityquestionCoopint = ({
                     otpRequestedRef.current = false;
                     requestOTPCode();
                   }}
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-xl transition-colors shadow-md shadow-blue-500/20"
+                  className="bg-[#14532D] hover:bg-[#0f3a21] text-white font-medium py-3 px-6 rounded-xl transition-colors shadow-md shadow-emerald-500/20 focus:outline-none focus:ring-4 focus:ring-emerald-500/50"
                 >
                   Reintentar envío
                 </button>
